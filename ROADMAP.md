@@ -10,7 +10,7 @@ Hedgerow is a calm garden on the cliffs above Old Leigh. You look after the feed
 - **Gentle problems only.** Problems are small, visible and quick to fix: an empty feeder, a frozen bath, a dug-up lawn. Fixing them is satisfying, never stressful.
 - **One file.** Everything stays in a single `index.html` that works offline on an iPhone.
 
-## Phase 1: the living garden (this release)
+## Phase 1: the living garden (shipped)
 
 - **Slower pace.** A Calm day lasts about 30 minutes, and nights pass faster. Food lasts about three times longer: a full seed feeder feeds a busy garden for around 10 minutes.
 - **Seasons.** Spring, summer, autumn and winter each change the day length, the tree's leaves, the hedge, the lawn, the flowers, the fields and the weather odds. Some birds are seasonal: siskins don't come in summer, and feeders are quieter when there's natural food about.
@@ -21,19 +21,23 @@ Hedgerow is a calm garden on the cliffs above Old Leigh. You look after the feed
 - **Nest box.** In spring a pair of blue tits or great tits moves in. They build, sit on eggs, then shuttle caterpillars to cheeping chicks, until fluffy fledglings pile out onto the branches.
 - **Hedgehog house and bat box.** Hedgehogs come more often and sleep in the house over winter. The bat box brings more bats, which you can watch leave it at dusk.
 
-## Phase 2: hands in the soil
+## Phase 2: hands in the soil (this release)
 
-- **Flower bed.** Plant seed packets in the border: sunflower, lavender, foxglove, teasel, ox-eye daisy and honeysuckle. Each grows over a few days and flowers in its proper season. Seedheads feed goldfinches in autumn.
-- **Watering can.** Plants need water after a few dry days. Rain does the job for you, and a water butt fills up when it rains.
-- **Pollinators.** Bees and butterflies (peacock, red admiral, brimstone) visit flowering plants in spring and summer. Moths gather at the fairy lights on summer nights.
-- **Wear and weather.** Gales can blow a feeder off its hook or lift the table roof. A grey squirrel raids the seed feeder and sometimes chews it; tap to shoo it away. Repairs earn acorns.
-- **More feeders.** A nyjer feeder for goldfinches and siskins, a peanut feeder, a ground-feeding tray and a squirrel-proof cage.
+- **A wider garden.** The garden is now two screens wide. Swipe sideways, or tap the arrow at the edge of the screen, to move between the feeders and the flower bed. The view across the estuary moves more slowly behind, which gives a sense of depth, and Hadleigh Castle sits on the downs behind the bed. The buttons at the bottom change to suit whichever side you're on. On an iPad in landscape or a computer, you see both sides at once. A number on the edge arrow shows how many birds are on the other side, and a "!" means something there needs you.
+- **Flower bed.** A raised bed with six plots. Plant sunflowers, foxgloves, lavender, ox-eye daisies, teasels and Michaelmas daisies; seeds cost a few acorns in Grow a garden. Each one grows from a seedling, flowers in its proper season, and droops when it's thirsty. Sunflower and teasel heads go to seed in autumn, and goldfinches, greenfinches and siskins cling on to pick them clean. Sunflowers are annuals, so their plots come free again each spring. Tap a plant to see how it's doing, or to dig it up.
+- **Water butt and watering can.** Rain waters the bed and fills the water butt by the shed. In a dry spell, tap Water bed (or the butt) and the can makes a pass along the bed. Watering a thirsty plant earns an acorn.
+- **Pollinators.** Buff-tailed bumblebees and peacock, red admiral and brimstone butterflies visit whatever is in flower on warm, dry days. Each insect has its favourite flowers: bees love lavender and foxglove, and red admirals love the autumn Michaelmas daisies. Large yellow underwing moths flutter round the fairy lights on summer and autumn nights.
+- **The feeder pole.** A pole by the shed holds a nyjer feeder (goldfinches and siskins) and a peanut feeder (tits, nuthatches and woodpeckers).
+- **Grey squirrel.** By day a squirrel may run in across the lawn, up the tree or the pole, and hang upside down to raid a feeder. Tap it to shoo it off. Leave it too long and it chews the feeder, which then leaks seed until you mend it. A squirrel baffle on the pole stops it climbing past.
+- **Gales.** In windy weather a feeder can blow off its hook, spilling seed across the lawn, or the bird table roof can blow off. Tap to put things right. Every repair earns 2 acorns.
+- **Six new log entries:** grey squirrel, buff-tailed bumblebee, peacock, red admiral, brimstone and large yellow underwing.
 
 ## Phase 3: a wider world
 
 - **Pond.** Frogs, newts and damselflies, with frogspawn in March. It's a bath for blackbirds and a drink for the hedgehog.
 - **Seasonal migrants.** Swallows and house martins in summer, with swifts screaming overhead. In winter come redwings and fieldfares on the holly berries, waxwings in an irruption year, and the odd brambling or blackcap. Black-headed gulls work the lawn after rain.
 - **More homes.** An open-fronted box for robins, a sparrow terrace and a house martin cup. A log pile brings wrens and toads.
+- **More to grow and feed.** Honeysuckle up the shed for moths, a ground-feeding tray, and a squirrel-proof cage around the seed feeder.
 - **The year book.** Notes on each season with your best photos, broods raised, first and last dates, and a garden "list" to beat each year.
 - **Old Leigh comes alive.** Boats go out on the high tide and come back with the catch. The train runs to a timetable. There are Christmas lights in winter and a regatta in summer.
 
