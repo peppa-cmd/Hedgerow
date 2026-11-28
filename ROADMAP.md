@@ -31,6 +31,7 @@ Hedgerow is a calm garden on the cliffs above Old Leigh. You look after the feed
 - **Grey squirrel.** By day a squirrel may run in across the lawn, up the tree or the pole, and hang upside down to raid a feeder. Tap it to shoo it off. Leave it too long and it chews the feeder, which then leaks seed until you mend it. A squirrel baffle on the pole stops it climbing past.
 - **Gales.** In windy weather a feeder can blow off its hook, spilling seed across the lawn, or the bird table roof can blow off. Tap to put things right. Every repair earns 2 acorns.
 - **Six new log entries:** grey squirrel, buff-tailed bumblebee, peacock, red admiral, brimstone and large yellow underwing.
+- **Garden journal.** The log is now a field notebook. A creature only goes in the journal when you tap it to identify it; arrivals you haven't identified get a hint showing their silhouette and where they are. Each entry has a pencil-and-watercolour sketch, handwritten notes on the season, day, time, place and weather you first saw it, and how many you've seen.
 
 ## Phase 3: a wider world
 
