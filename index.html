@@ -3794,7 +3794,7 @@ function famParse(t){t=(t||'').trim();const m=t.match(/#v=([\w-]+)/);
 const famInvite=()=>location.origin+location.pathname+'#v='+b64u(JSON.stringify({r:FAM.cfg.r,k:FAM.cfg.k}));
 async function famJoin(cfg){
   const was=FAM.cfg;FAM.cfg=cfg;FAM.err='';FAM.state='busy';famUI();
-  try{const r=await gh('GET','');if(r.status!==200)throw famErr('repo',`That key can't open ${cfg.r}. Check the repository is chosen under Repository access on the key.`);}
+  try{const r=await gh('GET','');if(r.status!==200)throw famErr('repo',`That key can't open ${cfg.r}. Check that repository exists, and that it's chosen under Repository access on the key.`);}
   catch(e){FAM.cfg=was;FAM.state=was?'ok':'off';FAM.err=e.code==='offline'?"No connection. Try again when you're online.":e.code==='key'?"That key doesn't work. Check you copied all of it, and that it hasn't run out.":e.message;famUI();return false;}
   if(!was||was.r!==cfg.r){FAM.sha={};FAM.del={};FAM.dirty={};}
   try{localStorage.setItem(FKEY,JSON.stringify(cfg));}catch(e){}
@@ -3809,7 +3809,7 @@ function famLine(){if(!FAM.cfg)return'';if(FAM.state==='busy')return'Saving to t
 // the sheet lives on the map before you go in, and over the garden after
 var famOpen=false;
 function famUI(){
-  const vf=$('vFam');if(vf){vf.textContent=FAM.cfg?famLine():'Share the village with your family';vf.classList.toggle('bad',FAM.state==='error');}
+  const vf=$('vFam');if(vf){const bad=FAM.state==='error'||(!FAM.cfg&&!!FAM.err);vf.textContent=FAM.cfg?famLine():FAM.err?"Couldn't join the family village. Tap to see why.":'Share the village with your family';vf.classList.toggle('bad',bad);}
   if(!famOpen)return;const on=!!FAM.cfg,dead=on&&FAM.state==='error'&&FAM.code==='key';
   $('famJoin').hidden=on&&!dead;$('famIn').hidden=!on;$('famShare').hidden=$('famSync').hidden=dead;$('famStatus').classList.toggle('bad',FAM.state==='error');
   $('famText').textContent=on?(FAM.justJoined?"You're in. Everyone's gardens are on the village map, and anyone can go into any of them.":'Everyone in the family sees the same village. Gardens save online as you play, so a new phone or a cleared browser loses nothing.')
@@ -3817,9 +3817,9 @@ function famUI(){
   $('famStatus').textContent=on?(FAM.state==='ok'&&FAM.last?`Saved ${famAgo(FAM.last)}. ${village.gardens.length} garden${village.gardens.length===1?'':'s'} in the village.`:famLine()):'';
   $('famErr').textContent=!on&&FAM.err?FAM.err:'';$('famErr').hidden=on||!FAM.err;
   $('famGo').disabled=FAM.state==='busy';$('famGo').textContent=FAM.state==='busy'?'Checking the key…':dead?'Use this key':'Join the village';}
-function openFam(){const f=$('famS'),intro=$('intro');FAM.justJoined=false;
+function openFam(e,keep){const f=$('famS'),intro=$('intro');FAM.justJoined=false;
   if(intro&&!started){intro.appendChild(f);vSheet(null,false);$('vScrim').classList.add('on');}else{document.body.appendChild(f);closeMenu();}
-  famOpen=true;$('famKey').value='';FAM.err=FAM.cfg?FAM.err:'';famUI();requestAnimationFrame(()=>showSheet(f,true));if(started)syncScrim();}
+  famOpen=true;$('famKey').value=!FAM.cfg&&famParse(location.hash)?location.href:'';if(!keep&&!(e&&e.currentTarget&&e.currentTarget.id==='vFam'))FAM.err=FAM.cfg?FAM.err:'';famUI();requestAnimationFrame(()=>showSheet(f,true));if(started)syncScrim();}
 function closeFam(){famOpen=false;showSheet($('famS'),false);if(started)syncScrim();else if($('vScrim'))$('vScrim').classList.remove('on');}
 $('famGo').onclick=async()=>{const cfg=famParse($('famKey').value);if(!cfg){FAM.err="That doesn't look like a family key or invite link. A key starts github_pat_.";famUI();$('famKey').classList.add('need');setTimeout(()=>$('famKey').classList.remove('need'),900);return;}
   if(await famJoin(cfg)){FAM.justJoined=true;famUI();}};
@@ -3835,7 +3835,10 @@ $('vFam').onclick=openFam;$('menuFam').onclick=openFam;
 setInterval(()=>{if(FAM.cfg&&started&&!document.hidden){persist();famSync();}},150000);
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&FAM.cfg&&started){persist();famSync(true);}});
 // an invite link joins this phone to the village
-{const inv=famParse(location.hash);if(inv&&(!FAM.cfg||FAM.cfg.k!==inv.k||FAM.cfg.r!==inv.r))famJoin(inv).then(ok=>{if(ok&&!started){openFam();FAM.justJoined=true;famUI();}});else if(FAM.cfg)famSync();}
+function famFromLink(){const inv=famParse(location.hash);if(!inv||(FAM.cfg&&FAM.cfg.k===inv.k&&FAM.cfg.r===inv.r&&FAM.state!=='error'))return false;
+  famJoin(inv).then(ok=>{if(started){if(!ok)toast('Family village',FAM.err);return;}openFam(null,true);if(ok){FAM.justJoined=true;famUI();}});return true;}
+if(!famFromLink()&&FAM.cfg)famSync();
+addEventListener('hashchange',famFromLink);
 famUI();
 
 try{const ent=sessionStorage.getItem('hedgerow.enter');if(ent){sessionStorage.removeItem('hedgerow.enter');const g=village.gardens.find(g=>g.id===ent);if(g)enterGarden(g);}}catch(e){}
