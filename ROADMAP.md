@@ -21,7 +21,7 @@ Hedgerow is a calm garden on the cliffs above Old Leigh. You look after the feed
 - **Nest box.** In spring a pair of blue tits or great tits moves in. They build, sit on eggs, then shuttle caterpillars to cheeping chicks, until fluffy fledglings pile out onto the branches.
 - **Hedgehog house and bat box.** Hedgehogs come more often and sleep in the house over winter. The bat box brings more bats, which you can watch leave it at dusk.
 
-## Phase 2: hands in the soil (this release)
+## Phase 2: hands in the soil (shipped)
 
 - **A wider garden.** The garden is now two screens wide. Swipe sideways, or tap the arrow at the edge of the screen, to move between the feeders and the flower bed. The view across the estuary moves more slowly behind, which gives a sense of depth, and Hadleigh Castle sits on the downs behind the bed. The buttons at the bottom change to suit whichever side you're on. On an iPad in landscape or a computer, you see both sides at once. A number on the edge arrow shows how many birds are on the other side, and a "!" means something there needs you.
 - **Flower bed.** A raised bed with six plots. Plant sunflowers, foxgloves, lavender, ox-eye daisies, teasels and Michaelmas daisies; seeds cost a few acorns in Grow a garden. Each one grows from a seedling, flowers in its proper season, and droops when it's thirsty. Sunflower and teasel heads go to seed in autumn, and goldfinches, greenfinches and siskins cling on to pick them clean. Sunflowers are annuals, so their plots come free again each spring. Tap a plant to see how it's doing, or to dig it up.
@@ -32,6 +32,19 @@ Hedgerow is a calm garden on the cliffs above Old Leigh. You look after the feed
 - **Gales.** In windy weather a feeder can blow off its hook, spilling seed across the lawn, or the bird table roof can blow off. Tap to put things right. Every repair earns 2 acorns.
 - **Six new log entries:** grey squirrel, buff-tailed bumblebee, peacock, red admiral, brimstone and large yellow underwing.
 - **Garden journal.** The log is now a field notebook. A creature only goes in the journal when you tap it to identify it; arrivals you haven't identified get a hint showing their silhouette and where they are. Each entry has a pencil-and-watercolour sketch, handwritten notes on the season, day, time, place and weather you first saw it, and how many you've seen.
+
+## Phase 2.5: a slower, fuller year (this release)
+
+- **A calmer pace.** Fewer birds arrive at once and they stay longer. Every launch starts at Calm.
+- **Earn and upgrade.** Acorns now come slowly: a few from visitors, five for each new species identified, one for each repair. A new garden starts with basic kit that you upgrade as you go: the seed feeder in three sizes, a feeding tray that becomes a roofed bird table, a dustbin-lid birdbath that becomes a stone one, and a flower bed that grows from two plots to six. Existing gardens keep what they had, with acorns capped at 100.
+- **Flower pots.** Buy up to three terracotta pots to grow things in.
+- **Seven more flowers:** snowdrop, primrose, bluebell, forget-me-not, poppy, cornflower and pot marigold, for thirteen in all, with something in flower in every season.
+- **Pressed flowers.** Tap a plant in flower and press one into the journal. Its hand-drawn page is replaced by the pressed flower, taped in. The plant flowers again a day later.
+- **Palmerston.** A rare black and white cat, named after the Foreign Office's Chief Mouser. Every bird leaves when he arrives. Tap him to shoo him off.
+- **The robin.** Now a regular, and it flies down to check the soil whenever you plant or dig.
+- **Seasons you can see.** May blossom on the hedge, red haws in autumn, bare twigs in winter. The downs across the creek turn from spring green with a field of rapeseed to summer gold, autumn bracken and winter olive. The sea changes colour too.
+- **Snow.** It snows more often in winter and lies longer, and the hills, fields and rooftops of Leigh turn white with the garden.
+- **Rainbows.** A new weather, sunny showers, brings a rainbow over the estuary when the sun is low.
 
 ## Phase 3: a wider world
 
