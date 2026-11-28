@@ -46,7 +46,19 @@ Hedgerow is a calm garden on the cliffs above Old Leigh. You look after the feed
 - **Snow.** It snows more often in winter and lies longer, and the hills, fields and rooftops of Leigh turn white with the garden.
 - **Rainbows.** A new weather, sunny showers, brings a rainbow over the estuary when the sun is low.
 
-## Phase 2.8: a bigger village (this release)
+## Phase 2.9: the pond (this release)
+
+- **A third page.** Swipe past the flower bed to a wildlife pond, a vegetable patch and the potting shed, now full size. A compost bin stands where the shed was.
+- **Fish.** Goldfish, shubunkins, golden orfe and koi, bought with acorns in Grow a garden (free play starts with six). Tap Feed fish, or tap the water, and they rise for the pellets. The pond freezes in a hard winter.
+- **Pond life.** Mallards drop in to dabble, frogs sit by the water in spring and summer with frogspawn early in the year, and southern hawker dragonflies patrol on summer days. A grey heron sometimes comes for the fish: tap it to shoo it away.
+- **Vegetables.** Ten crops from radishes to pumpkins, each with its own growing seasons. Slugs and snails head for them, mostly at night and after rain; tap them to send them packing, and a passing hedgehog will eat them. Pick ripe crops to sell for acorns, and sell bunches of flowers from the flower bed too.
+- **Fox cubs.** Cubs are born in March and April, so from late spring the fox may bring one or two with her. In summer they are bigger, and by autumn only a nearly grown youngster tags along.
+- **Wood mice** come out from under the compost bin at night to pick up spilled seed.
+- **Thunderstorms.** Rare storms bring lightning and thunder. Once in a while a strike hits the garden: it can smash a fence panel, blow the fairy lights, bring down a branch or knock a feeder off. Tap the damage to mend it.
+- **Lights.** The fence lights are white, and red, green and blue for Christmas in winter.
+- **The view.** Old Leigh now stands on its foreshore rather than in the water, and St Clement's sits on the cliff top above it, in the garden view and on the village map.
+
+## Phase 2.8: a bigger village (shipped)
 
 - **The village grows.** The map now has as many rows of plots as it needs, up to 40 gardens, and always keeps at least two plots free. It scrolls, with Broadway, Elm Road and more running between the rows.
 - **Nothing gets lost when two people share a garden.** If two phones play the same garden, birds identified, flowers pressed and broods raised on both are combined rather than one save overwriting the other.
