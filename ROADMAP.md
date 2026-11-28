@@ -57,6 +57,7 @@ Hedgerow is a calm garden on the cliffs above Old Leigh. You look after the feed
 - **Thunderstorms.** Rare storms bring lightning and thunder. Once in a while a strike hits the garden: it can smash a fence panel, blow the fairy lights, bring down a branch or knock a feeder off. Tap the damage to mend it.
 - **Lights.** The fence lights are white, and red, green and blue for Christmas in winter.
 - **The view.** Old Leigh now stands on its foreshore rather than in the water, and St Clement's sits on the cliff top above it, in the garden view and on the village map.
+- **Buttons that always answer.** The next-screen arrows and the buttons along the bottom now act the moment your finger lifts. Before, the phone could ignore a tap if another finger or a thumb was resting on the screen, if the finger slid a little, or if a second tap came quickly. The arrows are a little bigger with a wider area round them for fingers, and the whole bottom bar is tappable, including the gaps between buttons. The garden itself also keeps responding to taps and swipes when a thumb is resting on the glass.
 
 ## Phase 2.8: a bigger village (shipped)
 
