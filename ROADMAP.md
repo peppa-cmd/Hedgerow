@@ -33,7 +33,7 @@ Hedgerow is a calm garden on the cliffs above Old Leigh. You look after the feed
 - **Six new log entries:** grey squirrel, buff-tailed bumblebee, peacock, red admiral, brimstone and large yellow underwing.
 - **Garden journal.** The log is now a field notebook. A creature only goes in the journal when you tap it to identify it; arrivals you haven't identified get a hint showing their silhouette and where they are. Each entry has a pencil-and-watercolour sketch, handwritten notes on the season, day, time, place and weather you first saw it, and how many you've seen.
 
-## Phase 2.5: a slower, fuller year (this release)
+## Phase 2.5: a slower, fuller year (shipped)
 
 - **A calmer pace.** Fewer birds arrive at once and they stay longer. Every launch starts at Calm.
 - **Earn and upgrade.** Acorns now come slowly: a few from visitors, five for each new species identified, one for each repair. A new garden starts with basic kit that you upgrade as you go: the seed feeder in three sizes, a feeding tray that becomes a roofed bird table, a dustbin-lid birdbath that becomes a stone one, and a flower bed that grows from two plots to six. Existing gardens keep what they had, with acorns capped at 100.
@@ -45,6 +45,19 @@ Hedgerow is a calm garden on the cliffs above Old Leigh. You look after the feed
 - **Seasons you can see.** May blossom on the hedge, red haws in autumn, bare twigs in winter. The downs across the creek turn from spring green with a field of rapeseed to summer gold, autumn bracken and winter olive. The sea changes colour too.
 - **Snow.** It snows more often in winter and lies longer, and the hills, fields and rooftops of Leigh turn white with the garden.
 - **Rainbows.** A new weather, sunny showers, brings a rainbow over the estuary when the sun is low.
+
+## Phase 2.6: the village (this release)
+
+- **The village map.** The game opens on a hand-drawn map of the gardens on the cliff above Old Leigh, with St Clement's, Church Hill and the estuary. Tap an empty plot, name your garden and choose how to play. Everyone's gardens show on the map with how many species they've found. Press and hold a garden to remove it.
+- **A journal for each garden.** Every garden keeps its own visitors, pressed flowers, acorns and kit. "Start this garden again" in the menu clears it, journal and all. A garden from before the village moves in as "First garden".
+- **A fine start.** Free play and new gardens start in spring, and every visit opens on a clear morning. A Grow a garden resumes its season.
+- **Pressed flowers you can tell apart.** Flowers you haven't grown are greyed out in the journal. Grown ones are drawn in colour, and pressings are mounted on card with photo corners and marked in red.
+- **Move the pots.** Press and hold a pot to pick it up, then drag it around the lawn.
+- **Fast-forward on and off.** The clock button now just switches between Calm and Brisk without touching the time of day. Live time is in the menu.
+- **Who lives in the boxes.** Tap the nest box to see the pair, the eggs, chicks gaping from the hole or the young once they've fledged, with how many there are. The bat box and hedgehog house show their residents too.
+- **Feed more, see more.** The fuller the feeders and the more seed on the lawn, the more birds come. In Grow a garden, full feeders and a garden full of plants make every visit worth more acorns.
+- **Drag pop-ups down** to put them away.
+- **Fixed:** the game could freeze when a gale knocked down the suet, nyjer or peanut feeder.
 
 ## Phase 3: a wider world
 
