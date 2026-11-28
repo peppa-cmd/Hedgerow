@@ -272,6 +272,18 @@ svg{display:block}
 #intro .pickm small{display:block;font:400 17px/1.2 var(--hand);color:var(--pencil);margin-top:2px}
 .paper .hbtn{margin-top:16px;width:100%;justify-content:center}
 #gOptDel{border-color:rgba(176,64,46,.45);color:var(--rpen)}
+input{-webkit-user-select:text;user-select:text}
+#vFam{pointer-events:auto;display:block;margin:0 auto 3px;background:none;border:0;padding:4px 8px;font:700 18px/1.2 var(--hand);color:var(--pen);text-decoration:underline;text-decoration-color:rgba(39,48,74,.35);text-underline-offset:3px}
+#vFam.bad{color:var(--rpen)}
+#famS .ftext{font:400 19px/1.3 var(--hand);color:var(--pencil);margin:4px 0 2px;max-width:none}
+#famS .fstat.bad{color:var(--rpen)}
+#famKey{width:100%;font:500 15px/1.3 var(--round);color:var(--pen);background:rgba(255,255,255,.4);border:1.5px solid rgba(39,48,74,.3);border-radius:12px;padding:11px 12px;outline:none;-webkit-appearance:none}
+#famKey:focus{border-color:var(--pen)}
+#famKey.need{border-color:var(--rpen)}
+#famS .ferr{font:400 18px/1.25 var(--hand);color:var(--rpen);margin:8px 0 0}
+#famS .fstat{font:700 21px/1.25 var(--hand);color:var(--pen);margin:10px 0 2px}
+#famIn .hbtn{margin-top:10px}
+#famLeave{border-color:rgba(176,64,46,.45);color:var(--rpen)}
 @media (max-height:520px){#vHead{top:calc(env(safe-area-inset-top) + 6px)}#vHead h1{font-size:34px}#vHead p{display:none}#vFoot{display:none}}
 </style>
 </head>
@@ -341,6 +353,7 @@ svg{display:block}
   <div class="setting row"><span>Sound</span><button class="switch" id="soundSw" role="switch" aria-checked="true" aria-label="Sound"><i></i></button></div>
   <div class="actions"><button class="btn" id="menuPhoto">Take a photo</button><button class="btn gold" id="menuShop">Open the shop</button></div>
   <div class="actions"><button class="btn" id="menuVillage">Back to the village</button><button class="btn" id="menuReset">Start this garden again</button></div>
+  <div class="actions"><button class="btn" id="menuFam">Family village</button></div>
 </section>
 
 <section id="shop" class="sheet" aria-hidden="true" aria-label="Garden shop">
@@ -358,11 +371,29 @@ svg{display:block}
   <div class="grid" id="logGrid"></div>
 </section>
 
+<section id="famS" class="sheet paper" aria-hidden="true" aria-label="Family village">
+  <button class="x" data-fclose aria-label="Close"><svg viewBox="0 0 16 16"><path d="M3 3l10 10M13 3 3 13"/></svg></button>
+  <h2 class="vt">Family village</h2>
+  <p class="ftext" id="famText"></p>
+  <div id="famJoin">
+    <label class="hlab" for="famKey">Family key or invite link</label>
+    <input id="famKey" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Paste it here">
+    <p class="ferr" id="famErr" hidden></p>
+    <button class="btn hbtn" id="famGo">Join the village</button>
+  </div>
+  <div id="famIn" hidden>
+    <p class="fstat" id="famStatus"></p>
+    <button class="btn hbtn" id="famShare">Share invite</button>
+    <button class="btn hbtn" id="famSync">Save now</button>
+    <button class="btn hbtn" id="famLeave">Leave on this phone</button>
+  </div>
+</section>
+
 <div id="intro" class="village">
   <canvas id="vCv" aria-hidden="true"></canvas>
   <header id="vHead"><h1>Hedgerow</h1><p>Tap your garden to go in, or choose an empty plot to start a new one.</p></header>
   <div id="vList" class="sr"></div>
-  <footer id="vFoot">Turn your sound up for the birdsong. Press and hold a garden for its options.</footer>
+  <footer id="vFoot"><button id="vFam" type="button"></button><span>Turn your sound up for the birdsong. Press and hold a garden for its options.</span></footer>
   <div id="vScrim"></div>
   <section id="newG" class="sheet paper" aria-hidden="true" aria-label="A new garden">
     <button class="x" data-vclose aria-label="Close"><svg viewBox="0 0 16 16"><path d="M3 3l10 10M13 3 3 13"/></svg></button>
@@ -1396,7 +1427,7 @@ else{addItems(10);ST.table.items.forEach(it=>it.a=1);for(let i=0;i<34;i++)ST.gro
 applyLevels();
 if(SPEEDS[S.speed].live)S.time=realHours();
 function realHours(){const d=new Date();return d.getHours()+d.getMinutes()/60+d.getSeconds()/3600;}
-function persist(){if(window.__noSave||!KEY)return;try{if(save.mode==='garden')save.g={season:SEASON,day:S.day||0,time:S.time};save.levels={tube:ST.tube.level,suet:ST.suet.level,nyjer:ST.nyjer.level,peanut:ST.peanut.level,water:ST.bath.level,table:ST.table.items.length,seeds:ST.ground.seeds.length};save.speed=S.speed;save.sound=AU.on;localStorage.setItem(KEY,JSON.stringify(save));}catch(e){}}
+function persist(){if(window.__noSave||!KEY)return;try{if(save.mode==='garden')save.g={season:SEASON,day:S.day||0,time:S.time};save.levels={tube:ST.tube.level,suet:ST.suet.level,nyjer:ST.nyjer.level,peanut:ST.peanut.level,water:ST.bath.level,table:ST.table.items.length,seeds:ST.ground.seeds.length};save.speed=S.speed;save.sound=AU.on;save.upd=Date.now();localStorage.setItem(KEY,JSON.stringify(save));if(FAM&&FAM.cfg&&CURG)famMark(CURG.id);}catch(e){}}
 
 /* ================================================================
    Bird drawing
@@ -3171,8 +3202,8 @@ function updateDock(force){
   void force;
 }
 {let armed=0;$('menuReset').onclick=()=>{const b=$('menuReset');if(!armed){armed=1;b.textContent='Tap again: the journal starts afresh too';setTimeout(()=>{armed=0;b.textContent='Start this garden again';},4000);return;}
-  try{localStorage.setItem(KEY,JSON.stringify({mode:save.mode,sound:save.sound,swiped:save.swiped}));sessionStorage.setItem('hedgerow.enter',CURG.id);}catch(e){}window.__noSave=1;location.reload();};
- $('menuVillage').onclick=()=>{persist();window.__noSave=1;location.reload();};}
+  try{localStorage.setItem(KEY,JSON.stringify({mode:save.mode,sound:save.sound,swiped:save.swiped,upd:Date.now()}));famMark(CURG.id);sessionStorage.setItem('hedgerow.enter',CURG.id);}catch(e){}window.__noSave=1;location.reload();};
+ $('menuVillage').onclick=async()=>{persist();window.__noSave=1;if(FAM.cfg){$('menuVillage').textContent='Saving…';await Promise.race([famSync(),new Promise(r=>setTimeout(r,6000))]);}location.reload();};}
 function updateHud(){
   const h=Math.floor(S.time),m=Math.floor((S.time-h)*60),txt=pad(h)+':'+pad(m);if(txt!==lastClock){clockEl.textContent=txt;lastClock=txt;}
   const night=E?E.night>.5:false,ic=night?'moon':'sun';if(ic!==lastIco){dayIco.innerHTML=svg(ic);lastIco=ic;}
@@ -3341,7 +3372,7 @@ function identify(id,o,x,y){
 
 // sheets
 const scrim=$('scrim'),card=$('card'),logS=$('log'),menuS=$('menu'),shopS=$('shop'),plantS=$('plantS');let cardOpen=false,logOpen=false,menuOpen=false,shopOpen=false,cardId=null;
-function syncScrim(){scrim.classList.toggle('on',cardOpen||logOpen||menuOpen||shopOpen||plantOpen);}
+function syncScrim(){scrim.classList.toggle('on',cardOpen||logOpen||menuOpen||shopOpen||plantOpen||!!famOpen);}
 function showSheet(el,on){el.classList.toggle('open',on);el.setAttribute('aria-hidden',on?'false':'true');}
 function openMenu(){syncMenu();menuOpen=true;showSheet(menuS,true);syncScrim();}
 function closeMenu(){menuOpen=false;showSheet(menuS,false);syncScrim();}
@@ -3460,7 +3491,7 @@ function openLog(tab){if(tab==='v'||tab==='f')logTab=tab;
     cell.onclick=()=>openCard(e.id,null);grid.appendChild(cell);}
   logOpen=true;logS.classList.add('open');logS.setAttribute('aria-hidden','false');syncScrim();
 }
-function sheetCloser(el){const id=el.id;return id==='card'?closeCard:id==='menu'?closeMenu:id==='shop'?closeShop:id==='plantS'?closePlant:id==='log'?closeLog:()=>vSheet(null,false);}
+function sheetCloser(el){const id=el.id;return id==='card'?closeCard:id==='menu'?closeMenu:id==='shop'?closeShop:id==='plantS'?closePlant:id==='log'?closeLog:id==='famS'?closeFam:()=>vSheet(null,false);}
 document.querySelectorAll('.sheet').forEach(el=>{const gr=document.createElement('i');gr.className='grab';gr.setAttribute('aria-hidden','true');el.prepend(gr);
   let y0=0,x0=0,dy=0,t0=0,arm=false,on=false;
   el.addEventListener('touchstart',e=>{arm=false;if(e.touches.length!==1||!el.classList.contains('open'))return;const t=e.target;if(t.closest&&t.closest('input,textarea,select'))return;
@@ -3476,7 +3507,7 @@ $('tabV').onclick=()=>openLog('v');$('tabF').onclick=()=>openLog('f');
 function closeLog(){logOpen=false;logS.classList.remove('open');logS.setAttribute('aria-hidden','true');syncScrim();}
 $('logBtn').onclick=openLog;
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>{const w=b.dataset.close;w==='card'?closeCard():w==='menu'?closeMenu():w==='shop'?closeShop():w==='plant'?closePlant():closeLog();});
-scrim.onclick=()=>{if(performance.now()-tapGuard<500)return;if(cardOpen)closeCard();else if(plantOpen)closePlant();else if(shopOpen)closeShop();else if(menuOpen)closeMenu();else if(logOpen)closeLog();};
+scrim.onclick=()=>{if(performance.now()-tapGuard<500)return;if(famOpen)closeFam();else if(cardOpen)closeCard();else if(plantOpen)closePlant();else if(shopOpen)closeShop();else if(menuOpen)closeMenu();else if(logOpen)closeLog();};
 
 // photo
 let photoBlob=null,photoURL=null;
@@ -3517,7 +3548,7 @@ function startGame(mode){
   started=true;AU.init();AU.unlock();
   enterMode(mode);fairStart();seedBirds();if(mode==='garden')$('acornCount').textContent=save.acorns||0;
   persist();
-  document.body.classList.remove('pre');$('intro').classList.add('gone');setTimeout(()=>{const i=$('intro');if(i)i.remove();},1000);
+  document.body.classList.remove('pre');$('intro').classList.add('gone');setTimeout(()=>{const f=$('famS');if(f&&f.parentNode!==document.body){famOpen=false;showSheet(f,false);document.body.appendChild(f);}const i=$('intro');if(i)i.remove();},1000);
   if(TQ.length&&!toastBusy)setTimeout(nextToast,700);
   if(!save.swiped&&camMax>0)setTimeout(()=>{if(!save.swiped&&page()===0)toast('Tip','Swipe left to visit the flower bed');},9000);
 }
@@ -3646,7 +3677,8 @@ function createGarden(){const name=($('gName').value||'').trim().slice(0,24);if(
   vSheet(null,false);enterGarden(g,vMode);}
 function openGardenOptions(g){vOptG=g;$('gOptName').textContent=g.name;const b=$('gOptDel');b.textContent='Remove this garden';b.dataset.armed='';vSheet('gOpt',true);}
 function removeGarden(){const b=$('gOptDel');if(!b.dataset.armed){b.dataset.armed='1';b.textContent='Tap again to remove it for good';setTimeout(()=>{b.dataset.armed='';b.textContent='Remove this garden';},4000);return;}
-  village.gardens=village.gardens.filter(x=>x!==vOptG);saveVillage();try{localStorage.removeItem('hedgerow.garden.'+vOptG.id);}catch(e){}vSheet(null,false);drawVillage();}
+  village.gardens=village.gardens.filter(x=>x!==vOptG);saveVillage();try{localStorage.removeItem('hedgerow.garden.'+vOptG.id);}catch(e){}vSheet(null,false);drawVillage();
+  if(FAM.cfg){FAM.del[vOptG.id]=1;delete FAM.dirty[vOptG.id];famKeep();famSync();}}
 function enterGarden(g,mode){bootGarden(g);startGame(mode||save.mode||'garden');}
 {const cv=$('vCv');let t0=0,x0=0,y0=0,lp=null,fired=false,vTap=0;
   cv.addEventListener('touchend',e=>{if(e.cancelable)e.preventDefault();},{passive:false});
@@ -3656,7 +3688,7 @@ function enterGarden(g,mode){bootGarden(g);startGame(mode||save.mode||'garden');
   cv.addEventListener('pointerup',e=>{clearTimeout(lp);vTap=performance.now();if(fired||Math.hypot(e.clientX-x0,e.clientY-y0)>10)return;
     if($('newG').classList.contains('open')||$('gOpt').classList.contains('open')){vSheet(null,false);return;}
     const s=vHit(e.clientX,e.clientY);if(!s)return;if(s.g)enterGarden(s.g);else openNewGarden(s.i);});
-  $('vScrim').onclick=()=>{if(performance.now()-vTap<500)return;vSheet(null,false);};
+  $('vScrim').onclick=()=>{if(performance.now()-vTap<500)return;vSheet(null,false);if(famOpen)closeFam();};
   document.querySelectorAll('#newG .pickm button').forEach(b=>b.onclick=()=>{vMode=b.dataset.m;syncVMode();});
   $('gGo').onclick=createGarden;$('gName').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();createGarden();}});
   $('gOptGo').onclick=()=>{vSheet(null,false);enterGarden(vOptG);};$('gOptDel').onclick=removeGarden;
@@ -3689,10 +3721,127 @@ function frame(now){
   requestAnimationFrame(frame);
 }
 updateHud();requestAnimationFrame(frame);
+/* ================================================================
+   Family village: every garden is also kept as a file in a private
+   GitHub repository, so the whole family sees one village.
+   ================================================================ */
+var FAM={cfg:null,sha:{},dirty:{},del:{},busy:false,last:0,err:'',state:'off'};
+const FKEY='hedgerow.family',FREPO='peppa-cmd/hedgerow-village';
+try{FAM.cfg=JSON.parse(localStorage.getItem(FKEY)||'null');const st=JSON.parse(localStorage.getItem(FKEY+'.state')||'{}');FAM.sha=st.sha||{};FAM.dirty=st.dirty||{};FAM.del=st.del||{};}catch(e){}
+function famKeep(){try{localStorage.setItem(FKEY+'.state',JSON.stringify({sha:FAM.sha,dirty:FAM.dirty,del:FAM.del}));}catch(e){}}
+function famMark(id){if(!FAM.cfg||!id||FAM.dirty[id])return;FAM.dirty[id]=1;famKeep();}
+const b64e=t=>btoa(unescape(encodeURIComponent(t))),b64d=t=>decodeURIComponent(escape(atob(String(t).replace(/\s/g,''))));
+const b64u=t=>b64e(t).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''),b64ud=t=>b64d(t.replace(/-/g,'+').replace(/_/g,'/'));
+function famErr(code,msg){const e=new Error(msg);e.code=code;return e;}
+async function gh(method,path,body,keep){
+  const txt=body?JSON.stringify(body):undefined;
+  let r;try{r=await fetch(`https://api.github.com/repos/${FAM.cfg.r}${path}`,{method,cache:'no-store',keepalive:!!(keep&&txt&&txt.length<60000),
+    headers:Object.assign({Authorization:'Bearer '+FAM.cfg.k,Accept:'application/vnd.github+json'},txt?{'Content-Type':'application/json'}:{}),body:txt});}
+  catch(e){throw famErr('offline','No connection');}
+  if(r.status===401)throw famErr('key','The family key no longer works. It may have run out or been deleted.');
+  return r;}
+const slotGet=id=>{try{return JSON.parse(localStorage.getItem('hedgerow.garden.'+id)||'null');}catch(e){return null;}};
+const slotSet=(id,d)=>{try{localStorage.setItem('hedgerow.garden.'+id,JSON.stringify(d));}catch(e){}};
+const playing=id=>started&&CURG&&CURG.id===id;
+function famFixSpots(){const gs=village.gardens.slice().sort((a,b)=>(a.created||0)-(b.created||0)),used={},move=[];
+  for(const g of gs){if(g.spot>=0&&g.spot<SPOTS.length&&!used[g.spot])used[g.spot]=1;else move.push(g);}
+  for(const g of move){const f=SPOTS.findIndex((_,i)=>!used[i]);if(f>=0){g.spot=f;used[f]=1;famMark(g.id);}}}
+async function famPush(g,keep){
+  if(playing(g.id))persist();
+  const body={message:`${g.name}, ${new Date().toISOString().slice(0,16).replace('T',' ')}`,content:b64e(JSON.stringify({meta:{id:g.id,name:g.name,spot:g.spot,created:g.created},save:slotGet(g.id)||{}}))};
+  if(FAM.sha[g.id])body.sha=FAM.sha[g.id];
+  let r=await gh('PUT',`/contents/gardens/${g.id}.json`,body,keep);
+  if(r.status===409||r.status===422){// changed elsewhere since we last looked: ours is the newer save, so it goes on top
+    const f=await gh('GET',`/contents/gardens/${g.id}.json`);if(f.status===200)body.sha=(await f.json()).sha;else delete body.sha;
+    r=await gh('PUT',`/contents/gardens/${g.id}.json`,body,keep);}
+  if(r.status===403||r.status===404)throw famErr('write',"The key can read the village but can't save to it. Set Contents to read and write on the key.");
+  if(r.status!==200&&r.status!==201)throw famErr('http','GitHub said '+r.status);
+  FAM.sha[g.id]=(await r.json()).content.sha;delete FAM.dirty[g.id];}
+async function famSync(keep){
+  if(!FAM.cfg||FAM.busy)return FAM.busy;let changed=false;FAM.busy=true;FAM.state='busy';famUI();
+  const job=(async()=>{try{
+    const r=await gh('GET','/contents/gardens');let list=[];
+    if(r.status===200)list=(await r.json()).filter(f=>f.type==='file'&&f.name.endsWith('.json'));
+    else if(r.status===403||r.status===404){const rr=await gh('GET','');if(rr.status!==200)throw famErr('repo',`The key can't open ${FAM.cfg.r}. Choose it under Repository access on the key.`);}
+    else throw famErr('http','GitHub said '+r.status);
+    const remote={};for(const f of list)remote[f.name.slice(0,-5)]=f.sha;
+    // bring in what's changed elsewhere
+    for(const id in remote){if(FAM.del[id]||remote[id]===FAM.sha[id])continue;
+      const fr=await gh('GET',`/contents/gardens/${id}.json`);if(fr.status!==200)continue;const fj=await fr.json();let d;try{d=JSON.parse(b64d(fj.content));}catch(e){continue;}
+      const loc=slotGet(id);FAM.sha[id]=fj.sha;
+      if(playing(id)||(FAM.dirty[id]&&loc&&(loc.upd||0)>((d.save&&d.save.upd)||0))){FAM.dirty[id]=1;continue;}
+      slotSet(id,d.save||{});delete FAM.dirty[id];const m=d.meta||{},g=village.gardens.find(x=>x.id===id);
+      if(g)Object.assign(g,{name:m.name||g.name,spot:m.spot,created:m.created||g.created});else village.gardens.push({id,name:m.name||'A garden',spot:m.spot,created:m.created||Date.now()});
+      changed=true;}
+    // gardens someone else removed
+    for(const g of village.gardens.slice()){if(remote[g.id]||!FAM.sha[g.id]||FAM.dirty[g.id])continue;
+      if(playing(g.id)){delete FAM.sha[g.id];FAM.dirty[g.id]=1;continue;}
+      village.gardens=village.gardens.filter(x=>x!==g);try{localStorage.removeItem('hedgerow.garden.'+g.id);}catch(e){}delete FAM.sha[g.id];changed=true;}
+    for(const g of village.gardens)if(!remote[g.id]&&!FAM.sha[g.id])FAM.dirty[g.id]=1;
+    famFixSpots();
+    // gardens removed on this phone
+    for(const id of Object.keys(FAM.del)){if(!remote[id]){delete FAM.del[id];continue;}
+      const dr=await gh('DELETE',`/contents/gardens/${id}.json`,{message:'Removed a garden',sha:remote[id]},keep);if(dr.status===200||dr.status===404||dr.status===409)delete FAM.del[id];}
+    // and send ours
+    for(const id of Object.keys(FAM.dirty)){const g=village.gardens.find(x=>x.id===id);if(!g){delete FAM.dirty[id];continue;}await famPush(g,keep);}
+    FAM.last=Date.now();FAM.err='';FAM.state='ok';FAM.code='';
+  }catch(e){FAM.err=e.message||'Something went wrong';FAM.state=e.code==='offline'?'offline':'error';FAM.code=e.code;}
+  finally{FAM.busy=false;saveVillage();famKeep();famUI();if(changed&&!started&&$('vCv'))drawVillage();}})();
+  FAM.busy=job;return job;}
+function famParse(t){t=(t||'').trim();const m=t.match(/#v=([\w-]+)/);
+  if(m){try{const o=JSON.parse(b64ud(m[1]));if(o&&o.k)return{r:o.r||FREPO,k:o.k};}catch(e){}return null;}
+  if(/^(github_pat_|ghp_)\w+$/.test(t))return{r:FREPO,k:t};return null;}
+const famInvite=()=>location.origin+location.pathname+'#v='+b64u(JSON.stringify({r:FAM.cfg.r,k:FAM.cfg.k}));
+async function famJoin(cfg){
+  const was=FAM.cfg;FAM.cfg=cfg;FAM.err='';FAM.state='busy';famUI();
+  try{const r=await gh('GET','');if(r.status!==200)throw famErr('repo',`That key can't open ${cfg.r}. Check the repository is chosen under Repository access on the key.`);}
+  catch(e){FAM.cfg=was;FAM.state=was?'ok':'off';FAM.err=e.code==='offline'?"No connection. Try again when you're online.":e.code==='key'?"That key doesn't work. Check you copied all of it, and that it hasn't run out.":e.message;famUI();return false;}
+  if(!was||was.r!==cfg.r){FAM.sha={};FAM.del={};FAM.dirty={};}
+  try{localStorage.setItem(FKEY,JSON.stringify(cfg));}catch(e){}
+  for(const g of village.gardens)if(!FAM.sha[g.id])FAM.dirty[g.id]=1;famKeep();
+  FAM.joined=Date.now();await famSync();return true;}
+function famLeave(){FAM.cfg=null;FAM.sha={};FAM.dirty={};FAM.del={};FAM.state='off';FAM.err='';try{localStorage.removeItem(FKEY);localStorage.removeItem(FKEY+'.state');}catch(e){}
+  try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}famUI();}
+function famAgo(t){const s=(Date.now()-t)/1000;return s<50?'just now':s<3000?`${Math.round(s/60)} min ago`:s<86400?`${Math.round(s/3600)} hr ago`:'a while ago';}
+function famLine(){if(!FAM.cfg)return'';if(FAM.state==='busy')return'Saving to the family village…';
+  if(FAM.state==='offline')return"Offline. Gardens will catch up when you're back online.";if(FAM.state==='error')return FAM.err;
+  return FAM.last?`Family village saved ${famAgo(FAM.last)}.`:'Family village';}
+// the sheet lives on the map before you go in, and over the garden after
+var famOpen=false;
+function famUI(){
+  const vf=$('vFam');if(vf){vf.textContent=FAM.cfg?famLine():'Share the village with your family';vf.classList.toggle('bad',FAM.state==='error');}
+  if(!famOpen)return;const on=!!FAM.cfg,dead=on&&FAM.state==='error'&&FAM.code==='key';
+  $('famJoin').hidden=on&&!dead;$('famIn').hidden=!on;$('famShare').hidden=$('famSync').hidden=dead;$('famStatus').classList.toggle('bad',FAM.state==='error');
+  $('famText').textContent=on?(FAM.justJoined?"You're in. Everyone's gardens are on the village map, and anyone can go into any of them.":'Everyone in the family sees the same village. Gardens save online as you play, so a new phone or a cleared browser loses nothing.')
+    :'Share one village with the family. Paste the family key to join, or open an invite link someone has sent you.';
+  $('famStatus').textContent=on?(FAM.state==='ok'&&FAM.last?`Saved ${famAgo(FAM.last)}. ${village.gardens.length} garden${village.gardens.length===1?'':'s'} in the village.`:famLine()):'';
+  $('famErr').textContent=!on&&FAM.err?FAM.err:'';$('famErr').hidden=on||!FAM.err;
+  $('famGo').disabled=FAM.state==='busy';$('famGo').textContent=FAM.state==='busy'?'Checking the key…':dead?'Use this key':'Join the village';}
+function openFam(){const f=$('famS'),intro=$('intro');FAM.justJoined=false;
+  if(intro&&!started){intro.appendChild(f);vSheet(null,false);$('vScrim').classList.add('on');}else{document.body.appendChild(f);closeMenu();}
+  famOpen=true;$('famKey').value='';FAM.err=FAM.cfg?FAM.err:'';famUI();requestAnimationFrame(()=>showSheet(f,true));if(started)syncScrim();}
+function closeFam(){famOpen=false;showSheet($('famS'),false);if(started)syncScrim();else if($('vScrim'))$('vScrim').classList.remove('on');}
+$('famGo').onclick=async()=>{const cfg=famParse($('famKey').value);if(!cfg){FAM.err="That doesn't look like a family key or invite link. A key starts github_pat_.";famUI();$('famKey').classList.add('need');setTimeout(()=>$('famKey').classList.remove('need'),900);return;}
+  if(await famJoin(cfg)){FAM.justJoined=true;famUI();}};
+$('famKey').addEventListener('keydown',e=>{if(e.key==='Enter')$('famGo').click();});
+$('famShare').onclick=async()=>{const url=famInvite();
+  try{if(navigator.share){await navigator.share({title:'Hedgerow',text:'Come and join our village in Hedgerow',url});return;}}catch(e){if(e&&e.name==='AbortError')return;}
+  try{await navigator.clipboard.writeText(url);$('famStatus').textContent='Invite link copied. Paste it into a message.';}catch(e){$('famStatus').textContent=url;}};
+$('famSync').onclick=()=>{if(started)persist();famSync();};
+{let armed=0;$('famLeave').onclick=()=>{const b=$('famLeave');if(!armed){armed=1;b.textContent='Tap again to leave on this phone';setTimeout(()=>{armed=0;b.textContent='Leave on this phone';},4000);return;}armed=0;b.textContent='Leave on this phone';famLeave();};}
+document.querySelectorAll('[data-fclose]').forEach(b=>b.onclick=closeFam);
+$('vFam').onclick=openFam;$('menuFam').onclick=openFam;
+// keep saving while you play, and when the phone goes to sleep
+setInterval(()=>{if(FAM.cfg&&started&&!document.hidden){persist();famSync();}},150000);
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&FAM.cfg&&started){persist();famSync(true);}});
+// an invite link joins this phone to the village
+{const inv=famParse(location.hash);if(inv&&(!FAM.cfg||FAM.cfg.k!==inv.k||FAM.cfg.r!==inv.r))famJoin(inv).then(ok=>{if(ok&&!started){openFam();FAM.justJoined=true;famUI();}});else if(FAM.cfg)famSync();}
+famUI();
+
 try{const ent=sessionStorage.getItem('hedgerow.enter');if(ent){sessionStorage.removeItem('hedgerow.enter');const g=village.gardens.find(g=>g.id===ent);if(g)enterGarden(g);}}catch(e){}
 
 // small hook for testing in a desktop browser console
-window.HEDGEROW={newGarden:(name,mode)=>{vNewSpot=[0,1,2,3,4,5,6,7].find(i=>!village.gardens.some(g=>g.spot===i));$('gName').value=name;vMode=mode||'garden';createGarden();},village:()=>village,vmap:()=>VMAP,fn:{openHome,openLog,openFlowerCard,potXY,foodScore,plantFrac,pressFlower,closeCard,closeLog,openShop},enter:i=>enterGarden(village.gardens[i]),snowNow:v=>{S.snow=v;},cat:()=>{S.catCool=0;catStart();},G,seen:()=>save.seen,identify:(id)=>{const b=S.birds.find(b=>b.sp.id===id);identify(id,b||null,0,0);},squirrel:()=>{S.sqCool=0;sqStart();return S.sq&&S.sq.target;},gale:()=>galeHit(),knock:k=>k==='roof'?blowRoof():knockDown(k),bugs:()=>S.bugs.map(b=>b.kind+':'+b.state),moths:()=>S.moths.length,bed:()=>bedArr(),water:()=>waterBed(),grow:h=>{for(const pl of bedArr())if(pl)pl.age+=h;},thirst:()=>{for(const pl of bedArr())if(pl)pl.w=.05;},pan:p=>{camT=p&&camMax>0?camMax:0;cam=camT;},cam:()=>({cam,camMax,NWW,W,SW,WX0}),S,ST,setSeason,save:()=>save,owned,fledge:()=>fledge(save.nest),setTime:h=>{S.time=h;},setWeather:k=>{if(WX[k]){S.wxKey=k;S.wxHold=S.T+600;}},spawn:id=>spawnBird(BYID[id],0),hawk:spawnHawk,refill};
+window.HEDGEROW={newGarden:(name,mode)=>{vNewSpot=[0,1,2,3,4,5,6,7].find(i=>!village.gardens.some(g=>g.spot===i));$('gName').value=name;vMode=mode||'garden';createGarden();},village:()=>village,vmap:()=>VMAP,fam:{sync:()=>famSync(),invite:()=>famInvite(),state:()=>FAM,open:openFam},fn:{openHome,openLog,openFlowerCard,potXY,foodScore,plantFrac,pressFlower,closeCard,closeLog,openShop},enter:i=>enterGarden(village.gardens[i]),snowNow:v=>{S.snow=v;},cat:()=>{S.catCool=0;catStart();},G,seen:()=>save.seen,identify:(id)=>{const b=S.birds.find(b=>b.sp.id===id);identify(id,b||null,0,0);},squirrel:()=>{S.sqCool=0;sqStart();return S.sq&&S.sq.target;},gale:()=>galeHit(),knock:k=>k==='roof'?blowRoof():knockDown(k),bugs:()=>S.bugs.map(b=>b.kind+':'+b.state),moths:()=>S.moths.length,bed:()=>bedArr(),water:()=>waterBed(),grow:h=>{for(const pl of bedArr())if(pl)pl.age+=h;},thirst:()=>{for(const pl of bedArr())if(pl)pl.w=.05;},pan:p=>{camT=p&&camMax>0?camMax:0;cam=camT;},cam:()=>({cam,camMax,NWW,W,SW,WX0}),S,ST,setSeason,save:()=>save,owned,fledge:()=>fledge(save.nest),setTime:h=>{S.time=h;},setWeather:k=>{if(WX[k]){S.wxKey=k;S.wxHold=S.T+600;}},spawn:id=>spawnBird(BYID[id],0),hawk:spawnHawk,refill};
 })();
 </script>
 </body>

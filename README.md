@@ -11,6 +11,16 @@ The game opens on a map of the village. Tap an empty plot to start your own gard
 
 The garden is two screens wide: swipe sideways to go between the feeders and the flower bed. Tap a bird, insect or animal to identify it: only then does it go in your garden journal, with a pencil sketch and notes on when and where you first saw it. Tap a feeder to refill it, tap the lawn to scatter seed, and tap an empty plot to plant something. Tap a squirrel, or Palmerston the cat, to shoo it off, and tap anything the wind or the badger has damaged to fix it. Tap a plant in flower to press one into the journal. Press and hold a flower pot to move it, tap the nest box to see who's living there, and drag any pop-up down to close it. On iPhone, open the link in Safari and choose Share, then Add to Home Screen to play full screen.
 
+## Family village
+
+Gardens can be shared with the family through a private GitHub repository, `peppa-cmd/hedgerow-village`, with one file per garden in `gardens/`.
+
+1. Make a fine-grained personal access token with access to only that repository and **Contents: Read and write**.
+2. In Hedgerow, tap **Family village** (on the map, or in the menu), paste the key and join. Gardens already on that phone are uploaded.
+3. Tap **Share invite** and send the link. Whoever opens it joins on their phone. To keep Hedgerow on the home screen, add it from the invite page, or paste the invite link into Family village in the home-screen copy.
+
+Anyone with the invite link can change the village's gardens, but nothing else on the GitHub account. The key is never stored in this repository. If it runs out or is deleted, the village says so and asks for a new one.
+
 Everything (drawing, birdsong, weather, seasons) lives in `index.html`. See `ROADMAP.md` for what's next.
 
 The journal's handwriting is [Caveat](https://github.com/googlefonts/caveat) by Impallari Type, embedded under the SIL Open Font License (see `LICENSE-Caveat-OFL.txt`).

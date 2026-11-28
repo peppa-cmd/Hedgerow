@@ -46,7 +46,14 @@ Hedgerow is a calm garden on the cliffs above Old Leigh. You look after the feed
 - **Snow.** It snows more often in winter and lies longer, and the hills, fields and rooftops of Leigh turn white with the garden.
 - **Rainbows.** A new weather, sunny showers, brings a rainbow over the estuary when the sun is low.
 
-## Phase 2.6: the village (this release)
+## Phase 2.7: the family village (this release)
+
+- **One village for the family.** Gardens are also saved to a private GitHub repository (`peppa-cmd/hedgerow-village`), so everyone in the family sees the same map and can go into any garden.
+- **Invite links.** Paste the family key once under Family village, then tap Share invite. Anyone who opens the link joins the village on their phone.
+- **Saved as you play.** Gardens save every couple of minutes, when you go back to the village and when the phone goes to sleep. Offline play catches up later, and two gardens started on the same plot while offline are moved apart.
+- **Nothing lost.** A new phone, or Safari clearing its storage, gets the whole village back from the invite link.
+
+## Phase 2.6: the village (shipped)
 
 - **The village map.** The game opens on a hand-drawn map of the gardens on the cliff above Old Leigh, with St Clement's, Church Hill and the estuary. Tap an empty plot, name your garden and choose how to play. Everyone's gardens show on the map with how many species they've found. Press and hold a garden to remove it.
 - **A journal for each garden.** Every garden keeps its own visitors, pressed flowers, acorns and kit. "Start this garden again" in the menu clears it, journal and all. A garden from before the village moves in as "First garden".
