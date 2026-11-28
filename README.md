@@ -19,6 +19,8 @@ Gardens can be shared with the family through a private GitHub repository, `pepp
 2. In Hedgerow, tap **Family village** (on the map, or in the menu), paste the key and join. Gardens already on that phone are uploaded.
 3. Tap **Share invite** and send the link. Whoever opens it joins on their phone. To keep Hedgerow on the home screen, add it from the invite page, or paste the invite link into Family village in the home-screen copy.
 
+The map grows as gardens are added, up to 40. If two people play the same garden, their discoveries are combined.
+
 Anyone with the invite link can change the village's gardens, but nothing else on the GitHub account. The key is never stored in this repository. If it runs out or is deleted, the village says so and asks for a new one.
 
 Everything (drawing, birdsong, weather, seasons) lives in `index.html`. See `ROADMAP.md` for what's next.

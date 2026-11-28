@@ -46,7 +46,17 @@ Hedgerow is a calm garden on the cliffs above Old Leigh. You look after the feed
 - **Snow.** It snows more often in winter and lies longer, and the hills, fields and rooftops of Leigh turn white with the garden.
 - **Rainbows.** A new weather, sunny showers, brings a rainbow over the estuary when the sun is low.
 
-## Phase 2.7: the family village (this release)
+## Phase 2.8: a bigger village (this release)
+
+- **The village grows.** The map now has as many rows of plots as it needs, up to 40 gardens, and always keeps at least two plots free. It scrolls, with Broadway, Elm Road and more running between the rows.
+- **Nothing gets lost when two people share a garden.** If two phones play the same garden, birds identified, flowers pressed and broods raised on both are combined rather than one save overwriting the other.
+- **Going into a garden fetches its latest copy first**, so playing on a phone that's been idle doesn't wind back someone else's progress.
+- **Fewer saves.** While you play, the garden saves when something you'd notice has changed, or every ten minutes, instead of every two and a half minutes. It still saves when you go back to the village or the phone sleeps.
+- **If GitHub asks the village to slow down**, saving pauses for a few minutes with a calm message instead of blaming the key.
+- **Clearer warnings.** Removing or restarting a garden in the family village says it's for everyone.
+- **Sturdier.** A slip in one frame of the garden can no longer freeze it, and the fledging message now matches the number of chicks in the nest box.
+
+## Phase 2.7: the family village (shipped)
 
 - **One village for the family.** Gardens are also saved to a private GitHub repository (`peppa-cmd/hedgerow-village`), so everyone in the family sees the same map and can go into any garden.
 - **Invite links.** Paste the family key once under Family village, then tap Share invite. Anyone who opens the link joins the village on their phone.
