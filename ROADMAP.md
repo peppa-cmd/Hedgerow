@@ -46,7 +46,14 @@ Hedgerow is a calm garden on the cliffs above Old Leigh. You look after the feed
 - **Snow.** It snows more often in winter and lies longer, and the hills, fields and rooftops of Leigh turn white with the garden.
 - **Rainbows.** A new weather, sunny showers, brings a rainbow over the estuary when the sun is low.
 
-## Phase 2.9: the pond (this release)
+## Phase 2.10: room to breathe (this release)
+
+- **The whole screen.** On iPhones running iOS 26, the home-screen app stopped short of the bottom of the screen and left a dark band under the garden. The garden now runs to the bottom edge.
+- **Bars out of the way.** The bar of feeder buttons sits lower, just above the home bar, and is a little slimmer. The clock and acorn bar sit higher, closer to the status bar. The garden gets the space in between.
+- **More room in the garden.** The fence and hedge sit a little higher, so the lawn is deeper and things on it are less crowded. The pond has moved forward, clear of the vegetable patch.
+- **The vegetable patch is dug in stages**, like the flower bed. In Grow a garden it starts with two rows. A bigger patch with four rows costs 40 acorns and the full patch with six costs 80. Gardens that already had crops further along keep those rows.
+
+## Phase 2.9: the pond (shipped)
 
 - **A third page.** Swipe past the flower bed to a wildlife pond, a vegetable patch and the potting shed, now full size. A compost bin stands where the shed was.
 - **Fish.** Goldfish, shubunkins, golden orfe and koi, bought with acorns in Grow a garden (free play starts with six). Tap Feed fish, or tap the water, and they rise for the pellets. The pond freezes in a hard winter.
