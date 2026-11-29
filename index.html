@@ -236,6 +236,7 @@ svg{display:block}
 .buy .acorn{width:15px;height:15px}
 .buy:disabled{background:rgba(255,255,255,.1);color:var(--ink-faint)}
 .buy.owned{background:none;color:var(--ink-dim);border:1px solid var(--line)}
+.step{display:flex;gap:6px;flex:none}.step .buy{min-width:44px;padding:0;font-size:20px}
 .food.locked .ring{opacity:0}
 .food.locked .well{background:none;border:1.5px dashed rgba(255,255,255,.28)}
 .food.locked .well>svg.ico{opacity:.45}
@@ -339,7 +340,7 @@ input{-webkit-user-select:text;user-select:text}
   <button class="food" data-p="1" data-st="plant" aria-label="Plant something in the flower bed"><span class="well"><svg class="ring" viewBox="0 0 52 52"><circle class="trk" cx="26" cy="26" r="24"/><circle class="lvl" cx="26" cy="26" r="24"/></svg><svg class="ico" viewBox="0 0 24 24"><path d="M12 20.5V11"/><path d="M12 13.5c0-3.4-2.4-5.6-6.2-5.6 0 3.6 2.4 5.6 6.2 5.6z"/><path d="M12 11c0-3.2 2.2-5.4 5.8-5.4 0 3.4-2.2 5.4-5.8 5.4z"/><path d="M6.5 20.5h11"/></svg></span><span class="lbl">Plant</span></button>
   <button class="food" data-p="2" data-st="feedfish" aria-label="Feed the fish"><span class="well"><svg class="ring" viewBox="0 0 52 52"><circle class="trk" cx="26" cy="26" r="24"/><circle class="lvl" cx="26" cy="26" r="24"/></svg><svg class="ico" viewBox="0 0 24 24"><path d="M3.5 13c2.2-3.1 5.7-4.2 8.8-3.1 1.8.6 3.3 1.7 4.3 3.1-1 1.4-2.5 2.5-4.3 3.1-3.1 1.1-6.6 0-8.8-3.1z"/><path d="M16.6 13l3.6-2.9v5.8z"/><path d="M8 12.3h.01" stroke-width="2.4"/><path d="M11 4.6h.01M14.4 3.4h.01M8 3.8h.01" stroke-width="2.4"/></svg></span><span class="lbl">Feed fish</span></button>
   <button class="food" data-p="2" data-st="veg" aria-label="Sow vegetables"><span class="well"><svg class="ring" viewBox="0 0 52 52"><circle class="trk" cx="26" cy="26" r="24"/><circle class="lvl" cx="26" cy="26" r="24"/></svg><svg class="ico" viewBox="0 0 24 24"><path d="M9.5 9.2c-1.6 3.6-2.8 7.4-3.2 11.3 3.6-1.5 6.8-3.9 9.2-7"/><path d="M9.5 9.2l6 4.1"/><path d="M12.6 8.2c.4-2.2 1.8-4 3.9-4.7.3 2.2-.8 4.3-2.6 5.6"/><path d="M14.6 10.4c2-.9 4.3-.7 6 .7-1.8 1.2-4.1 1.4-6 .5"/></svg></span><span class="lbl">Sow</span></button>
-  <button class="food" data-p="2" data-st="fish" aria-label="Buy fish for the pond"><span class="well"><svg class="ring" viewBox="0 0 52 52"><circle class="trk" cx="26" cy="26" r="24"/><circle class="lvl" cx="26" cy="26" r="24"/></svg><svg class="ico" viewBox="0 0 24 24"><path d="M2.8 14c2-2.8 5.2-3.8 8-2.8 1.6.6 3 1.6 3.9 2.8-.9 1.2-2.3 2.2-3.9 2.8-2.8 1-6 0-8-2.8z"/><path d="M14.7 14l3.3-2.6v5.2z"/><path d="M18.5 3.5v5.4M15.8 6.2h5.4"/></svg></span><span class="lbl">Fish</span></button>
+  <button class="food" data-p="2" data-st="fish" aria-label="Fish for the pond"><span class="well"><svg class="ring" viewBox="0 0 52 52"><circle class="trk" cx="26" cy="26" r="24"/><circle class="lvl" cx="26" cy="26" r="24"/></svg><svg class="ico" viewBox="0 0 24 24"><path d="M2.8 14c2-2.8 5.2-3.8 8-2.8 1.6.6 3 1.6 3.9 2.8-.9 1.2-2.3 2.2-3.9 2.8-2.8 1-6 0-8-2.8z"/><path d="M14.7 14l3.3-2.6v5.2z"/><path d="M18.5 3.5v5.4M15.8 6.2h5.4"/></svg></span><span class="lbl">Fish</span></button>
 </nav>
 
 <div id="scrim"></div>
@@ -2355,7 +2356,7 @@ const CB={};
 
 /* ---------- fish */
 const FR=[];
-function fishFromSave(){FR.length=0;const FREEF=['goldfish','goldfish','shubunkin','shubunkin','orfe','koi'];if(save.mode!=='garden'&&!(save.fish&&save.fish.length))save.fish=FREEF.slice();const list=save.fish||[];
+function fishFromSave(){FR.length=0;const FREEF=['goldfish','goldfish','shubunkin','shubunkin','orfe','koi'];if(save.mode!=='garden'&&!(save.fish&&save.fish.length)&&!save.fishPick)save.fish=FREEF.slice();const list=save.fish||[];
   list.forEach((t,i)=>{const a=Math.random()*TAU,d=Math.random()*.6;FR.push({t,fx:Math.cos(a)*d,fy:Math.sin(a)*d,h:Math.random()*TAU,sp:.08+Math.random()*.06,dep:.5+Math.random()*.4,ph:Math.random()*TAU,sd:(i*37+t.length*11)%97,turn:0});});}
 const PELLETS=[];
 function feedFish(x,y){if(!(save.fish||[]).length){toast('Pond','No fish yet. Tap Fish to buy some');return;}
@@ -2367,6 +2368,7 @@ function feedFish(x,y){if(!(save.fish||[]).length){toast('Pond','No fish yet. Ta
 const RIP=[];function ripple2(x,y,s){if(RIP.length<24)RIP.push({x,y,t:0,s:s||1});}
 function heronOver(){const h=S.heron;return h&&(h.state==='stand'||h.state==='strike')?h:null;}
 function updFish(dt){
+  if(save.mode!=='garden'&&!(save.fish&&save.fish.length)&&!save.fishPick)fishFromSave();
   const n=(save.fish||[]).length;if(FR.length!==n)fishFromSave();
   save.ffull=Math.max(0,(save.ffull===undefined?.6:save.ffull)-(S.dh||0)/30);
   for(const p of PELLETS)p.t+=dt;for(let i=PELLETS.length-1;i>=0;i--)if(PELLETS[i].t>40)PELLETS.splice(i,1);
@@ -2667,8 +2669,23 @@ function bulbDead(i){const d=save.dmg&&save.dmg.lights;return d&&i>=d[0]&&i<=d[1
 /* ---------- wiring: drawing order, taps, shop, sounds */
 const PAINTICON='<path d="M5 9.5h11v8.5a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2z"/><path d="M5 9.5c0-1.6 2.5-2.6 5.5-2.6s5.5 1 5.5 2.6"/><path d="M16 12.5h2.2a1.6 1.6 0 0 1 0 3.2H16"/><path d="M9 3.5c0 1.6 1.5 1.8 1.5 3.4"/>';
 const FISHICON='<path d="M2.8 12c2.2-3.2 5.8-4.3 9-3.2 1.9.6 3.4 1.8 4.4 3.2-1 1.4-2.5 2.6-4.4 3.2-3.2 1.1-6.8 0-9-3.2z"/><path d="M16.2 12l3.8-3v6z"/><path d="M7.4 11.3h.01" stroke-width="2.4"/>';
-function buyFish(t){const F=FISH[t];save.fish=save.fish||[];if(save.fish.length>=FISH_MAX||(save.acorns||0)<F.price)return;save.acorns-=F.price;save.fish.push(t);fishFromSave();ripple2(PD.cx,PD.cy,1.4);
-  AU.burst(.4,1600,.8,.06,0);toast('Pond',`A ${F.name.toLowerCase()} is swimming in the pond`);renderShop();updateHud();updateDock(true);persist();}
+function newFishFR(t,i){const a=Math.random()*TAU;return{t,fx:Math.cos(a)*.8,fy:Math.sin(a)*.8,h:a+Math.PI,sp:.08+Math.random()*.06,dep:.2,ph:Math.random()*TAU,sd:(i*37+t.length*11)%97,turn:0};}
+function buyFish(t){const F=FISH[t],g=save.mode==='garden';save.fish=save.fish||[];if(save.fish.length>=FISH_MAX||(g&&(save.acorns||0)<F.price))return;if(g)save.acorns-=F.price;else save.fishPick=1;
+  save.fish.push(t);if(FR.length===save.fish.length-1){const f=newFishFR(t,save.fish.length-1);FR.push(f);const p=pondXY(f.fx,f.fy);ripple2(p.x,p.y,1.4);}else fishFromSave();
+  AU.burst(.4,1600,.8,.06,0);toast('Pond',`A ${F.name.toLowerCase()} is swimming in the pond`);if(shopOpen)renderShop();if(plantOpen&&vegSlot===-2)renderFishList();updateHud();updateDock(true);persist();}
+function releaseFish(t){const fl=save.fish||[],i=fl.lastIndexOf(t);if(i<0)return;fl.splice(i,1);save.fishPick=1;const j=FR.map(f=>f.t).lastIndexOf(t);if(j>=0){const p=pondXY(FR[j].fx,FR[j].fy);ripple2(p.x,p.y,1);FR.splice(j,1);}else fishFromSave();
+  AU.burst(.2,900,1.2,.03,0);toast('Pond',`You let a ${FISH[t].name.toLowerCase()} go to a friend's pond`);if(plantOpen&&vegSlot===-2)renderFishList();updateDock(true);persist();}
+function openFish(){if(page()!==2&&camMax>0)goPage(2);vegSlot=-2;plantSlot=-1;renderFishList();plantOpen=true;showSheet(plantS,true);syncScrim();}
+function renderFishList(){const g=save.mode==='garden',a=save.acorns||0,list=$('plantList'),fl=save.fish||[],nf=fl.length,full=nf>=FISH_MAX;list.innerHTML='';$('plantS').querySelector('.sheet-title').textContent='Fish for the pond';
+  $('plantNote').textContent=`${nf} fish in the pond, with room for ${FISH_MAX}.`+(g?` You have ${a} acorn${a===1?'':'s'}.`:full?' Let one go to make room for another.':' Add any you like.');
+  for(const t of FORDER){const F=FISH[t],have=fl.filter(x=>x===t).length,row=document.createElement('div');row.className='item';
+    const well=document.createElement('span');well.className='well2';const cnv=document.createElement('canvas');cnv.width=cnv.height=92;const x=cnv.getContext('2d');x.fillStyle='#2f4a44';x.fillRect(0,0,92,92);
+    x.setTransform(3/SC,0,0,3/SC,0,0);drawFishOne(x,{t,h:0,ph:1.2,sd:(t.length*11)%97},15.3+3*F.len/21,15.3);well.appendChild(cnv);row.appendChild(well);
+    const d=document.createElement('div');d.innerHTML=`<b>${F.name}</b><small>${F.blurb}${have?` You have ${have}.`:''}</small>`;row.appendChild(d);
+    if(g){const bt=document.createElement('button');bt.className='buy';if(full){bt.textContent='Pond full';bt.disabled=true;}else{bt.innerHTML=ACORN_SVG+F.price;bt.disabled=a<F.price;bt.setAttribute('aria-label',`Buy a ${F.name.toLowerCase()} for ${F.price} acorns`);bt.onclick=()=>buyFish(t);}row.appendChild(bt);}
+    else{const st=document.createElement('span');st.className='step';const m=document.createElement('button'),p=document.createElement('button');m.className=p.className='buy';m.textContent='\u2212';p.textContent='+';
+      m.disabled=!have;p.disabled=full;m.setAttribute('aria-label',`Let a ${F.name.toLowerCase()} go`);p.setAttribute('aria-label',`Add a ${F.name.toLowerCase()}`);m.onclick=()=>releaseFish(t);p.onclick=()=>buyFish(t);st.append(m,p);row.appendChild(st);}
+    list.appendChild(row);}}
 function sellFlowers(i,val){const pl=bedArr()[i];if(!pl)return;pl.cut=save.gh||0;earn(val,plotX(i),plotY(i)-40*SC);for(let j=0;j<4;j++)setTimeout(()=>AU.burst(.08,2400+j*200,1,.03,panOf(plotX(i))),j*70);
   closeCard();toast('Flower bed',`A bunch of ${PL[pl.p].name.toLowerCase()} sold for ${val} acorns`);persist();}
 function drawPage3(c,s,R){drawCompost(c,s,R);if(W<X(2.02))return;drawRaised(c,s,R,VG.x0,VG.x1,VG.yb,VG.yf,VG.face,vegPlots(),vegX);drawShed(c,s,R,SH.k,SH.x1,SH.b,SH.w,SH.r);drawPondStatic(c,s,R);}
@@ -3706,7 +3723,7 @@ function refill(k,quiet){
   else if(k==='plant'){openPlant();}
   else if(k==='feedfish'){if(page()!==2&&camMax>0)goPage(2);feedFish();}
   else if(k==='veg'){openVeg();}
-  else if(k==='fish'){if(save.mode==='garden')openShop();}
+  else if(k==='fish'){openFish();}
   else if(k==='bath'){ST.bath.level=1;ST.bath.frozen=false;S.frost=Math.min(S.frost,.4);for(let i=0;i<4;i++)setTimeout(()=>ripple(G.bath.x+rand(-25,25)*SC,G.bath.rim+rand(-3,3)*SC,18),i*120);AU.burst(.7,700,.6,.06,panOf(G.bath.x));}
   for(const p of S.parts)if(p.t==='throw'&&p.k<0){p.x=p.x0;p.y=p.y0;}
   void quiet;updateDock(true);
@@ -3794,7 +3811,7 @@ let navPage=-1,navWide=null;
 function updateNav(force){
   const p=page(),wide=camMax<=0;if(!force&&p===navPage&&wide===navWide)return;navPage=p;navWide=wide;
   $('edgeR').hidden=wide||p>=NPAGE-1;$('edgeL').hidden=wide||p<=0;dockEl.classList.toggle('wide',wide);
-  dockEl.querySelectorAll('.food').forEach(b=>{b.hidden=(b.dataset.st==='fish'&&save.mode!=='garden')||(wide?(b.dataset.p==='1'&&b.dataset.st==='ground'):+b.dataset.p!==p);});
+  dockEl.querySelectorAll('.food').forEach(b=>{b.hidden=(wide?(b.dataset.p==='1'&&b.dataset.st==='ground'):+b.dataset.p!==p);});
 }
 $('edgeR').onclick=()=>{AU.resume();goPage(page()+1);};$('edgeL').onclick=()=>{AU.resume();goPage(page()-1);};
 // On-screen controls act when the finger lifts instead of waiting for the phone to make a click. Phones drop that

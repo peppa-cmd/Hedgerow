@@ -53,6 +53,7 @@ Hedgerow is a calm garden on the cliffs above Old Leigh. You look after the feed
 - **The heron plays fair.** It only strikes while the pond is on screen, so there's always a chance to shoo it. It never takes the last fish, and in Free play it always misses. While it stands over the pond the fish dive and hide, then come back up once it has gone. A Free play pond that the heron had emptied is restocked.
 - **Quieter arrows.** The next-screen arrows no longer show a count of birds. The ! still appears when something on the next screen needs you.
 - **Hadleigh Castle** is a little larger, and keeps a faint moonlit outline after dark.
+- **Fish in Free play.** Free play ponds now start with six fish (they had been starting empty), and the Fish button on the pond screen lets you add any kind up to eight, or let one go to make room. In Grow a garden the same button buys fish with acorns.
 
 ## Phase 2.10: room to breathe (shipped)
 
