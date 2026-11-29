@@ -46,7 +46,22 @@ Hedgerow is a calm garden on the cliffs above Old Leigh. You look after the feed
 - **Snow.** It snows more often in winter and lies longer, and the hills, fields and rooftops of Leigh turn white with the garden.
 - **Rainbows.** A new weather, sunny showers, brings a rainbow over the estuary when the sun is low.
 
-## Phase 2.13: regatta day (this release)
+## Phase 2.14: things to do (this release)
+
+- **Bug hunt.** A magnifying glass in the dock. Lift a flowerpot, the log pile or the paving slab and move the glass around to find what's hiding underneath. Woodlice (one kind rolls into a ball), centipedes that run from the glass, earthworms, violet ground beetles, black ants carrying their pupae, toads under the logs and, in summer, the stag beetle, for which Essex is one of the strongholds. Each find goes in a new part of the journal, with its own certificate.
+- **Pond dipping.** Sweep a net through the pond, lift it and tip the catch into a white tray. Tap each creature to name it: smooth newts in spring and summer, greater and lesser water boatmen, dragonfly nymphs, great pond snails, frog tadpoles in spring and caddis larvae in their cases. Another new part of the journal and another certificate. Not when the pond is frozen.
+- **Decorate.** A new Decorate page, from the menu or the shop:
+  - **Bunting** along the fence, in rainbow, seaside, pastel or festive colours.
+  - **Solar lights** along the front of the flower bed and veg patch, warm white or slowly changing colour, that come on at dusk.
+  - A **bug hotel**, a **log pile** and a **wildflower corner** to place on the lawn. Press and hold to move them. The bug hotel brings red mason bees on spring days and the wildflowers bring common blue butterflies in summer, both new to the journal. The log pile is a place to hunt for bugs. The wildflowers change with the season: cowslips and campion, then poppies, cornflowers, oxeye daisies and bird's-foot trefoil, then knapweed and scabious, then winter seedheads.
+  - **Birdbath styles**: stone, terracotta, blue glaze or copper.
+  - **A Santa hat** for the gnome at Christmas. The rest of the year he keeps his red one, because otherwise he wouldn't be the same gnome.
+- **The gnome has a lot more to do.** 28 things in all, and still only while nobody's watching. He reads, juggles acorns, has a cup of tea, watches you through binoculars, hides in the long grass, sunbathes in summer, flies a kite on windy days, puts up an umbrella in the rain, builds a snowman (and gives it his hat), goes sledging, sits on a pumpkin in autumn, looks at the stars through a telescope at night, goes fishing at the pond, has a bath in the birdbath with a rubber duck, does headstands, falls over, gets stuck head first in a bucket and digs himself a hole. Sometimes you catch him just as he freezes. He leaves footprints in the snow. Poke him too often and he'll sulk.
+- **Gifts.** In the family village, leave a packet of seeds or a Santa hat for the gnome in someone else's garden, with a note. They unwrap it the next time they visit. Gift seeds are planted free.
+- **The family album.** Add any photo you take to a shared album. Everyone can give their favourites a heart, and the most loved photo of the last seven days is marked as photo of the week. At the garden show, the most loved photo since the last show wins a **Photo of the week** rosette.
+- **Prettiest garden** is a new prize at the show, for decorations and a full flower bed.
+
+## Phase 2.13: regatta day (shipped)
 
 - **Regatta day.** On the middle day of summer, from late morning, a fleet of dinghies and yachts with bright spinnakers races up the estuary. It starts while you're on a screen where you can see the sea, and only on a fair day.
 - **More wildlife.**
@@ -129,7 +144,7 @@ Hedgerow is a calm garden on the cliffs above Old Leigh. You look after the feed
 
 - **Pond.** Frogs, newts and damselflies, with frogspawn in March. It's a bath for blackbirds and a drink for the hedgehog.
 - **Seasonal migrants.** Swallows and house martins in summer, with swifts screaming overhead. In winter come redwings and fieldfares on the holly berries, waxwings in an irruption year, and the odd brambling or blackcap. Black-headed gulls work the lawn after rain.
-- **More homes.** An open-fronted box for robins, a sparrow terrace and a house martin cup. A log pile brings wrens and toads.
+- **More homes.** An open-fronted box for robins, a sparrow terrace and a house martin cup.
 - **More to grow and feed.** Honeysuckle up the shed for moths, a ground-feeding tray, and a squirrel-proof cage around the seed feeder.
 - **The year book.** Notes on each season with your best photos, broods raised, first and last dates, and a garden "list" to beat each year.
 - **Old Leigh comes alive.** Boats go out on the high tide and come back with the catch. The train runs to a timetable. There are Christmas lights in winter and a regatta in summer.
