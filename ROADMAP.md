@@ -46,7 +46,17 @@ Hedgerow is a calm garden on the cliffs above Old Leigh. You look after the feed
 - **Snow.** It snows more often in winter and lies longer, and the hills, fields and rooftops of Leigh turn white with the garden.
 - **Rainbows.** A new weather, sunny showers, brings a rainbow over the estuary when the sun is low.
 
-## Phase 2.11: the gnome (this release)
+## Phase 2.12: the show (this release)
+
+- **Rare visitors** for a finished garden, each with its own hint in the journal. They only turn up while you're looking at the right screen, and the first sighting of each is worth 20 acorns.
+  - A **kingfisher** comes to a pond with at least three fish. It sits on the stick over the water and dives for small fish, most often in autumn and winter.
+  - **Waxwings** arrive in a hard winter, on a frosty or snowy day, when there are apples on the bird table. A trilling flock fills the oak and drops to the hedge for berries.
+  - **Tawny owlets** need the new owl box (90 acorns). On spring evenings they clamber out onto the oak's branch.
+  - **Hoglets** need the hedgehog house. On summer nights they trot out after their mother.
+- **The journal comes in parts**: garden birds, mammals, pond life, minibeasts, rare visitors and pressed flowers. Finish a part and Palmerston signs a certificate with your garden's name on it, which you can save as a picture. Certificates stay in the journal next to each part.
+- **The village garden show.** Every garden in the family village is judged and gets a rosette: Best in show, first and second prizes for most species, the busiest bird garden, best blooms, best crop, best pond and rare finds, or Highly commended. No garden can win more than two prizes, so the rosettes go round. Rosettes show on the village map. The first show is held the next time someone opens Hedgerow, and everyone sees the results once.
+
+## Phase 2.11: the gnome (shipped)
 
 - **A garden gnome** in the shop for 45 acorns. He stands on the lawn by the flower bed and never moves while you're looking. Swipe to another screen or leave the app, and when you come back he may have shuffled a little or changed his pose: waving, pointing at the birds, leaning on a spade, sitting on a toadstool, or holding a lantern that glows after dark. Press and hold him to move him somewhere else.
 - **Paint the shed.** Tap the shed, or choose Shed paint in the shop, for rose pink, heather purple, seaside blue, sage green, slate grey or marmalade orange. Each coat costs 20 acorns.
