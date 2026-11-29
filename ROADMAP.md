@@ -46,7 +46,17 @@ Hedgerow is a calm garden on the cliffs above Old Leigh. You look after the feed
 - **Snow.** It snows more often in winter and lies longer, and the hills, fields and rooftops of Leigh turn white with the garden.
 - **Rainbows.** A new weather, sunny showers, brings a rainbow over the estuary when the sun is low.
 
-## Phase 2.12: the show (this release)
+## Phase 2.13: regatta day (this release)
+
+- **Regatta day.** On the middle day of summer, from late morning, a fleet of dinghies and yachts with bright spinnakers races up the estuary. It starts while you're on a screen where you can see the sea, and only on a fair day.
+- **More wildlife.**
+  - **Collared doves and magpies** come to the feeders and the lawn.
+  - **Sea and sky** is a new part of the journal, with its own certificate. Skeins of **brent geese** fly over the estuary in autumn and winter. **Swifts** race screaming over the garden on summer evenings. A **herring gull** drops onto the fence or the shed roof to look around.
+  - A **red squirrel** is the rarest visitor of all. Red squirrels are nearly gone from southern England, so it only comes for peanuts in autumn and winter, very occasionally, and runs along the fence.
+- **More flowers** for the empty parts of the year: the **Christmas rose** flowers in winter, the **wild daffodil** in early spring, and the **ice plant** in autumn, when red admirals crowd onto it.
+- **The wood mouse is easier to find.** It now comes out from dusk, from cover on whichever screen you're looking at (the hedgehog house, the compost bin or the shed), and shows up properly in the dark.
+
+## Phase 2.12: the show (shipped)
 
 - **Rare visitors** for a finished garden, each with its own hint in the journal. They only turn up while you're looking at the right screen, and the first sighting of each is worth 20 acorns.
   - A **kingfisher** comes to a pond with at least three fish. It sits on the stick over the water and dives for small fish, most often in autumn and winter.
