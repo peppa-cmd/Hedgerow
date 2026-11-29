@@ -46,7 +46,15 @@ Hedgerow is a calm garden on the cliffs above Old Leigh. You look after the feed
 - **Snow.** It snows more often in winter and lies longer, and the hills, fields and rooftops of Leigh turn white with the garden.
 - **Rainbows.** A new weather, sunny showers, brings a rainbow over the estuary when the sun is low.
 
-## Phase 2.10: room to breathe (this release)
+## Phase 2.11: the gnome (this release)
+
+- **A garden gnome** in the shop for 45 acorns. He stands on the lawn by the flower bed and never moves while you're looking. Swipe to another screen or leave the app, and when you come back he may have shuffled a little or changed his pose: waving, pointing at the birds, leaning on a spade, sitting on a toadstool, or holding a lantern that glows after dark. Press and hold him to move him somewhere else.
+- **Paint the shed.** Tap the shed, or choose Shed paint in the shop, for rose pink, heather purple, seaside blue, sage green, slate grey or marmalade orange. Each coat costs 20 acorns.
+- **The heron plays fair.** It only strikes while the pond is on screen, so there's always a chance to shoo it. It never takes the last fish, and in Free play it always misses. While it stands over the pond the fish dive and hide, then come back up once it has gone. A Free play pond that the heron had emptied is restocked.
+- **Quieter arrows.** The next-screen arrows no longer show a count of birds. The ! still appears when something on the next screen needs you.
+- **Hadleigh Castle** is a little larger, and keeps a faint moonlit outline after dark.
+
+## Phase 2.10: room to breathe (shipped)
 
 - **The whole screen.** On iPhones running iOS 26, the home-screen app stopped short of the bottom of the screen and left a dark band under the garden. The garden now runs to the bottom edge.
 - **Bars out of the way.** The bar of feeder buttons sits lower, just above the home bar, and is a little slimmer. The clock and acorn bar sit higher, closer to the status bar. The garden gets the space in between.
