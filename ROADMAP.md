@@ -61,6 +61,7 @@ Hedgerow is a calm garden on the cliffs above Old Leigh. You look after the feed
 - **Insects and spiders.** A new part of the journal with its own certificate. The bug hotel's residents come out: a garden spider in its web, a zebra jumping spider, earwigs after dark, a green lacewing and leafcutter bees. Around the garden there are honeybees, a marmalade hoverfly, a hummingbird hawk-moth, small tortoiseshell, orange-tip, holly blue, comma, large white and gatekeeper butterflies, meadow grasshoppers, crane flies, a large red damselfly, pond skaters and a green shield bug.
 - **Tulips** in red, yellow, pink, white and deep purple, for the spring flower bed.
 - **Winter vegetables.** Seven new crops that keep growing through the cold: lamb's lettuce, garlic, leeks, parsnips, savoy cabbage, Brussels sprouts and purple sprouting broccoli. In winter the sowing list puts the hardy crops first.
+- **Break the ice.** When the pond freezes, tap the ice again and again, fast, to crack it. Stop and it starts to freeze again, and the harder the frost the thicker the ice. Break through and the fish can be fed again until the hole freezes over.
 
 ## Phase 2.16: ladybirds (shipped)
 

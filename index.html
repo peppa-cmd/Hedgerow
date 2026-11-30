@@ -2750,7 +2750,7 @@ function fishFromSave(){FR.length=0;const FREEF=['goldfish','goldfish','shubunki
   list.forEach((t,i)=>{const a=Math.random()*TAU,d=Math.random()*.6;FR.push({t,fx:Math.cos(a)*d,fy:Math.sin(a)*d,h:Math.random()*TAU,sp:.08+Math.random()*.06,dep:.5+Math.random()*.4,ph:Math.random()*TAU,sd:(i*37+t.length*11)%97,turn:0});});}
 const PELLETS=[];
 function feedFish(x,y){if(!(save.fish||[]).length){toast('Pond','No fish yet. Tap Fish to buy some');return;}
-  if(PD.ice>.5){toast('Pond','The pond is frozen over. The fish are resting at the bottom');return;}
+  if(PD.ice>.5&&!PD.hole){toast('Pond','The pond is frozen over. Tap the ice again and again, fast, to break a hole');return;}
   if(heronOver()){toast('Pond','The fish are hiding from the heron. Tap it to send it off');return;}
   const cx=x===undefined?PD.cx:x,cy=y===undefined?PD.cy:y;
   for(let i=0;i<10;i++){const a=rand(0,TAU),d=Math.sqrt(Math.random())*22*SC;let px=cx+Math.cos(a)*d,py=cy+Math.sin(a)*d*.45;if(!inPond(px,py,-6*SC)){px=lerp(px,PD.cx,.4);py=lerp(py,PD.cy,.4);}PELLETS.push({x:px,y:py,t:0});}
@@ -2774,7 +2774,24 @@ function updFish(dt){
     const v=f.sp*(tx!==null?2.2:1)*cold;f.fx+=Math.cos(f.h)*v*dt;f.fy+=Math.sin(f.h)*v*dt*1.6;const r2=Math.hypot(f.fx,f.fy);if(r2>.85){f.fx*=.85/r2;f.fy*=.85/r2;}}
   // ice in a hard frost
   const want=(S.frost>.6||S.snow>.6||(SEASON==='winter'&&E&&E.night>.6&&S.wx.cloud<.4))&&SEASON==='winter'?1:0;PD.ice=lerp(PD.ice||0,want,Math.min(1,dt/40));
+  if(PD.crack>0&&S.T-(PD.lastTap||0)>.7){PD.crack=Math.max(0,PD.crack-dt*.12);if(!PD.crack)PD.cracks=[];}
+  if(PD.hole){if(PD.ice<.3)PD.hole=null;else{PD.hole.r-=dt*want/(E&&E.night>.5?300:720);if(PD.hole.r<=.05){PD.hole=null;if(started&&page()===2)toast('Pond','The hole has frozen over again');}}}
 }
+/* tap the frozen pond to break a hole in the ice: it takes a lot of quick taps, and harder frosts make thicker ice */
+function iceTap(x,y){if((PD.ice||0)<=.5)return false;const H=PD.hole;
+  if(H){const hp=pondXY(H.fx,H.fy),hx=20*SC*H.r;if(Math.hypot((x-hp.x)/hx,(y-hp.y)/(hx*.44))<1.2)return false;}
+  const thick=1+S.frost*.6+S.snow*.4+(H?.5:0);PD.crack=Math.min(1,(PD.crack||0)+.035/thick);PD.lastTap=S.T;
+  PD.cracks=PD.cracks||[];if(PD.cracks.length<16&&!PD.cracks.some(q=>Math.hypot(q.fx-(x-PD.cx)/PD.rx,(q.fy-(y-PD.cy)/PD.ry)*.5)<.12))PD.cracks.push({fx:(x-PD.cx)/PD.rx,fy:(y-PD.cy)/PD.ry,sd:Math.random()*1e6|0});
+  for(let j=0;j<5;j++)S.parts.push({t:'drop',x:x+rand(-3,3)*SC,y:y-2*SC,vx:rand(-30,30)*SC,vy:rand(-90,-40)*SC,life:rand(.3,.5),ty:y+rand(-2,3)*SC});
+  AU.burst(.05,2600+Math.random()*1800,5,.05,panOf(x));
+  if(!S.iceTip){S.iceTip=1;toast('Frozen pond','The ice is thick. Keep tapping, fast, to crack it. Stop and it starts to freeze again');}
+  if(PD.crack>=1)breakIce(x,y);return true;}
+function breakIce(x,y){const fx=clamp((x-PD.cx)/PD.rx,-.55,.55),fy=clamp((y-PD.cy)/PD.ry,-.5,.5);
+  PD.hole={fx,fy,r:1,chunks:[0,1,2,3,4].map(i=>({a:i*1.3+rand(-.3,.3),d:rand(.25,.6),s:rand(1.4,2.8)}))};PD.crack=0;PD.cracks=[];
+  const hp=pondXY(fx,fy);for(let i=0;i<3;i++)setTimeout(()=>ripple2(hp.x,hp.y,1.2),i*200);for(let j=0;j<14;j++)S.parts.push({t:'drop',x:hp.x+rand(-8,8)*SC,y:hp.y,vx:rand(-50,50)*SC,vy:rand(-140,-60)*SC,life:rand(.4,.7),ty:hp.y+rand(-3,4)*SC});
+  AU.burst(.45,900,.7,.12,panOf(hp.x));for(let i=0;i<5;i++)setTimeout(()=>AU.burst(.06,3000+i*400,5,.05,panOf(hp.x)),60+i*70);
+  save.iceBreaks=(save.iceBreaks||0)+1;earn(3,hp.x,hp.y-20*SC);
+  toast('Hole in the ice','The fish can breathe more easily now. In a real pond, melt a hole by standing a pan of hot water on the ice, because banging it can shock the fish');persist();}
 function drawFishOne(c,f,x,y){const F=FISH[f.t],k=SC*F.len/21,ang=Math.atan2(Math.sin(f.h)*.55,Math.cos(f.h)),w=Math.sin(f.ph)*.35;
   c.save();c.translate(x,y);c.rotate(ang);c.scale(k,k*F.slim);
   c.fillStyle=F.fin;c.beginPath();c.moveTo(-7,0);c.quadraticCurveTo(-11,-4+w*3,-14,-4.5+w*4);c.quadraticCurveTo(-11.5,0,-14,4.5+w*4);c.quadraticCurveTo(-11,4+w*3,-7,0);c.fill();
@@ -2797,14 +2814,19 @@ function drawPond(c){
   if(S.wx.rain>.2&&ice<.5&&Math.random()<S.wx.rain*.6){const a=rand(0,TAU),d=Math.sqrt(Math.random());ripple2(cx+Math.cos(a)*d*rx*.9,cy+Math.sin(a)*d*ry*.9,.5);}
   // food pellets floating
   c.fillStyle='#8a5a2a';for(const p of PELLETS){c.beginPath();c.arc(p.x+Math.sin(T+p.t)*.6*SC,p.y,1.1*SC,0,TAU);c.fill();}
-  // frogspawn in early spring
-  if(SEASON==='spring'&&(S.day||0)%3<2){for(const q of[[-.62,.25],[-.48,.42]]){const p=pondXY(q[0],q[1]);c.fillStyle='rgba(225,230,215,0.55)';ell(c,p.x,p.y,9*SC,3.6*SC,0);c.fill();c.fillStyle='#1a1a18';for(let i=0;i<22;i++){ell(c,p.x+(hash(i*1.7+q[0])-.5)*15*SC,p.y+(hash(i*2.3+q[1])-.5)*5*SC,.7*SC,.5*SC,0);c.fill();}}}
   // lily pads, spring to autumn, with flowers in summer
   if(SEASON!=='winter'){for(const pd of PD.pads){const p=pondXY(pd.fx,pd.fy),bob=Math.sin(T*.7+pd.ph)*.5*SC,r=pd.r;c.fillStyle=SEASON==='autumn'?'#7a7a34':'#3f6a34';c.beginPath();c.ellipse(p.x,p.y+bob,r,r*.42,0,pd.rot,pd.rot+TAU-.5);c.lineTo(p.x,p.y+bob);c.fill();
       c.fillStyle='rgba(255,255,255,0.12)';ell(c,p.x-r*.2,p.y+bob-r*.1,r*.5,r*.15,0);c.fill();
       if(pd.fl&&SEASON==='summer'){c.fillStyle='#f6eef0';for(let j=0;j<6;j++){const a=j/6*TAU;ell(c,p.x+Math.cos(a)*2.4*SC,p.y+bob-2*SC+Math.sin(a)*1*SC,2*SC,1*SC,a);c.fill();}c.fillStyle='#f0c43a';ell(c,p.x,p.y+bob-2.4*SC,1.2*SC,.8*SC,0);c.fill();}}}
   // ice
-  if(ice>.02){c.globalAlpha=ice*.85;c.fillStyle='#dfe9ee';c.fillRect(cx-rx,cy-ry,rx*2,ry*2);c.globalAlpha=ice*.5;c.strokeStyle='#a9bcc8';c.lineWidth=.7*SC;c.beginPath();for(let i=0;i<7;i++){const a=hash(i*5.1)*TAU;c.moveTo(cx+Math.cos(a)*rx*.1,cy+Math.sin(a)*ry*.1);c.lineTo(cx+Math.cos(a+.3)*rx*.6,cy+Math.sin(a+.3)*ry*.6);c.lineTo(cx+Math.cos(a)*rx,cy+Math.sin(a)*ry);}c.stroke();c.globalAlpha=1;}
+  if(ice>.02){const H=PD.hole,hr=H?H.r:0,hp=H?pondXY(H.fx,H.fy):null,hx=20*SC*hr,hy=hx*.44;
+    c.globalAlpha=ice*.85;c.fillStyle='#dfe9ee';c.beginPath();c.rect(cx-rx,cy-ry,rx*2,ry*2);if(hr>.05){c.moveTo(hp.x+hx,hp.y);c.ellipse(hp.x,hp.y,hx,hy,0,0,TAU);}c.fill('evenodd');
+    if(PD.crack>0&&PD.cracks&&PD.cracks.length){c.globalAlpha=Math.min(1,.35+.8*PD.crack);c.strokeStyle='#7f9aab';c.lineWidth=.8*SC;c.beginPath();
+      for(const q of PD.cracks){const p0=pondXY(q.fx,q.fy),R=mulberry32(q.sd),n=3+(R()*3|0),len=(5+PD.crack*30)*SC;for(let j=0;j<n;j++){let a=R()*TAU,px=p0.x,py=p0.y;c.moveTo(px,py);for(let st=0;st<3;st++){a+=(R()-.5)*1;px+=Math.cos(a)*len/3;py+=Math.sin(a)*len/3*.45;c.lineTo(px,py);}}}c.stroke();
+      c.fillStyle='rgba(255,255,255,0.6)';for(const q of PD.cracks){const p0=pondXY(q.fx,q.fy);ell(c,p0.x,p0.y,2*SC,.9*SC,0);c.fill();}}
+    if(hr>.05){c.globalAlpha=.9*ice;c.strokeStyle='#f4f8fa';c.lineWidth=1.5*SC;ell(c,hp.x,hp.y,hx,hy,0);c.stroke();c.fillStyle='#e6eef2';
+      for(const ch of H.chunks){const a=ch.a+Math.sin(T*.5+ch.a)*.1,d=ch.d*hr,px=hp.x+Math.cos(a)*hx*d,py=hp.y+Math.sin(a)*hy*d;c.beginPath();c.moveTo(px-ch.s*SC,py);c.lineTo(px,py-ch.s*.4*SC);c.lineTo(px+ch.s*SC,py+ch.s*.1*SC);c.lineTo(px+ch.s*.2*SC,py+ch.s*.4*SC);c.closePath();c.fill();}}
+    c.globalAlpha=ice*.5;c.strokeStyle='#a9bcc8';c.lineWidth=.7*SC;c.beginPath();for(let i=0;i<7;i++){const a=hash(i*5.1)*TAU;c.moveTo(cx+Math.cos(a)*rx*.1,cy+Math.sin(a)*ry*.1);c.lineTo(cx+Math.cos(a+.3)*rx*.6,cy+Math.sin(a+.3)*ry*.6);c.lineTo(cx+Math.cos(a)*rx,cy+Math.sin(a)*ry);}c.stroke();c.globalAlpha=1;}
   c.restore();
 }
 
@@ -3470,7 +3492,7 @@ function pondTap(x,y){
 function vegTap(x,y){
   if(x>VG.x0-6*SC&&x<VG.x1+6*SC&&y<VG.yf+VG.face+6*SC&&y>VG.yb-70*SC){const i=clamp(Math.floor((x-VG.x0)/VG.pw),0,vegPlots()-1),p=vegArr()[i];if(p){openVegCard(i);return true;}if(y>VG.yb-24*SC){openVeg(i);return true;}}
   if(x>SH.x0&&x<SH.x1&&y>SH.r&&y<SH.b){openPaint();return true;}
-  if(inPond(x,y)){feedFish(x,y);return true;}
+  if(inPond(x,y)){if(iceTap(x,y))return true;feedFish(x,y);return true;}
   return false;}
 function drawBoltPath(c,pts,a,w){if(a<=0)return;c.lineCap='round';c.lineJoin='round';c.beginPath();pts.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));
   c.strokeStyle=`rgba(170,185,255,${.3*a})`;c.lineWidth=w*5;c.stroke();c.strokeStyle=`rgba(235,240,255,${.8*a})`;c.lineWidth=w*1.8;c.stroke();c.strokeStyle=`rgba(255,255,255,${a})`;c.lineWidth=w*.8;c.stroke();}
@@ -4582,6 +4604,7 @@ function keepControls(){const B=$('keepBody');B.innerHTML='';
   const btn=(row,label,fn)=>{const b=document.createElement('button');b.textContent=label;b.onclick=()=>fn(b);row.appendChild(b);return b;};
   let r=sec('Weather','For the next quarter of an hour, in this garden only.');
   for(const k of['clear',...Object.keys(SN.wx).filter(k=>k!=='clear')])if(WX[k])btn(r,WX[k].label,()=>{S.wxKey=k;S.wxHold=S.T+900;S.nextWx=900;if(k==='snow'&&SN.snowOK)S.snow=Math.max(S.snow,.35);toast('Weather',WX[k].label);});
+  if(SEASON==='winter')btn(r,'Freeze the pond',()=>{PD.ice=1;S.frost=Math.max(S.frost,.8);PD.hole=null;goPage(2);closeKeep();toast('Pond','Frozen solid');});
   r=sec('Time of day',SPEEDS[S.speed].live?'Live time moves until you reload or press Back to real time.':null);
   for(const[n,h]of[['Dawn',SUNRISE],['Morning',9],['Midday',12.5],['Dusk',SUNSET+.3],['Night',23]])btn(r,n,()=>{if(SPEEDS[S.speed].live)S.tOff=h-realHours();else S.time=h;toast('Time of day',n);keepControls();});
   if(S.tOff)btn(r,'Back to real time',()=>{S.tOff=0;keepControls();});
@@ -4620,7 +4643,7 @@ function noteShow(){const d=NOTE.q;if(!d||!started)return;if(GIFT.cur||GIFT.q.le
   $('noteText').textContent=d.text;$('noteFrom').textContent=`From ${d.from||'the village'}, ${new Date(d.at).toLocaleDateString('en-GB',{day:'numeric',month:'long'})}`;$('noteS').hidden=false;AU.burst(.18,1200,1,.08,0);}
 $('noteOk').onclick=()=>{if(NOTE.q){save.noteSeen=NOTE.q.id;persist();}NOTE.q=null;$('noteS').hidden=true;};
 /* new versions: look when the app is opened, every half hour, and at midnight; reload when nothing is in the middle of happening */
-const BUILD='2026-11-30.2226';
+const BUILD='2026-11-30.2232';
 const UPD={last:0,busy:0,ready:null};
 async function checkUpdate(manual){if(UPD.busy||!/^https?:$/.test(location.protocol))return;if(!manual&&Date.now()-UPD.last<4*6e4)return;UPD.last=Date.now();UPD.busy=1;
   try{const r=await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;const m=(await r.text()).match(/const BUILD='([^']+)'/);
@@ -6186,7 +6209,7 @@ function bootGarden(g){
   for(const k of['tube','suet','nyjer','peanut']){ST[k].down=null;ST[k].chew=0;}ST.table.roofOff=null;
   applyLevels();bedArr.init=0;for(const rt of RT){rt.slots=[];rt.fp=[];}
   AU.on=save.sound!==false;setSoundIcon();S.speed=0;potLift=null;
-  FR.length=0;PELLETS.length=0;RIP.length=0;S.ducks=null;S.heron=null;S.frogs=[];S.drag=[];S.slugs=[];S.trails=[];S.mouse=null;S.bolt=null;S.flash=0;S.ins=[];
+  FR.length=0;PELLETS.length=0;RIP.length=0;PD.hole=null;PD.crack=0;PD.cracks=[];S.ducks=null;S.heron=null;S.frogs=[];S.drag=[];S.slugs=[];S.trails=[];S.mouse=null;S.bolt=null;S.flash=0;S.ins=[];
   const h=document.querySelector('#menu .sheet-title');if(h)h.textContent=g.name;
 }
 // every visit starts on a fine morning
