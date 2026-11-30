@@ -46,11 +46,23 @@ Hedgerow is a calm garden on the cliffs above Old Leigh. You look after the feed
 - **Snow.** It snows more often in winter and lies longer, and the hills, fields and rooftops of Leigh turn white with the garden.
 - **Rainbows.** A new weather, sunny showers, brings a rainbow over the estuary when the sun is low.
 
-## Phase 2.14: things to do (this release)
+## Phase 2.15: a closer look (this release)
 
-- **Bug hunt.** A magnifying glass in the dock. Lift a flowerpot, the log pile or the paving slab and move the glass around to find what's hiding underneath. Woodlice (one kind rolls into a ball), centipedes that run from the glass, earthworms, violet ground beetles, black ants carrying their pupae, toads under the logs and, in summer, the stag beetle, for which Essex is one of the strongholds. Each find goes in a new part of the journal, with its own certificate.
+- **Bug hunting starts in the garden.** Tap the magnifying glass in the dock, then tap a flower pot or the log pile (they glow while you choose). Each one hides its own few creatures for the day, and some hide nothing at all, so finding everything takes a while. Lift the same pot again and the same creatures are there.
+- **Your finger holds the handle.** The magnifying glass and the pond net now sit above your finger, so you can see what you're looking at.
+- **Fewer creatures in the net**, and four dips a day before the pond needs a rest.
+- **A magnifying glass for the whole garden.** Drag the glass up out of the dock and it follows your finger, magnifying whatever is underneath: birds on the feeders, Hadleigh Castle, Old Leigh, the regatta. It's on every page.
+- **Carry things to another page.** Press and hold a pot, the gnome or a decoration, then hold it at the edge of the screen and the garden moves on a page.
+- **The gnome wanders** to other pages on his own now, too.
+- **Decorations live in the shed.** Tap the shed for Garden decorations: shed paint, bunting, solar lights, the bug hotel, log pile and wildflower corner, birdbath styles and the Santa hat. The bug hotel now goes by the pond.
+- **The family album** appears in the menu once someone has added a photo, and every photo now has its garden's name written on it.
+- The kingfisher and waxwing pictures now fit in their journal cards.
+
+## Phase 2.14: things to do (shipped)
+
+- **Bug hunt.** A magnifying glass in the dock. Lift a flowerpot or the log pile and move the glass around to find what's hiding underneath. Woodlice (one kind rolls into a ball), centipedes that run from the glass, earthworms, violet ground beetles, black ants carrying their pupae, toads under the logs and, in summer, the stag beetle, for which Essex is one of the strongholds. Each find goes in a new part of the journal, with its own certificate.
 - **Pond dipping.** Sweep a net through the pond, lift it and tip the catch into a white tray. Tap each creature to name it: smooth newts in spring and summer, greater and lesser water boatmen, dragonfly nymphs, great pond snails, frog tadpoles in spring and caddis larvae in their cases. Another new part of the journal and another certificate. Not when the pond is frozen.
-- **Decorate.** A new Decorate page, from the menu or the shop:
+- **Decorate.** A new Decorate page:
   - **Bunting** along the fence, in rainbow, seaside, pastel or festive colours.
   - **Solar lights** along the front of the flower bed and veg patch, warm white or slowly changing colour, that come on at dusk.
   - A **bug hotel**, a **log pile** and a **wildflower corner** to place on the lawn. Press and hold to move them. The bug hotel brings red mason bees on spring days and the wildflowers bring common blue butterflies in summer, both new to the journal. The log pile is a place to hunt for bugs. The wildflowers change with the season: cowslips and campion, then poppies, cornflowers, oxeye daisies and bird's-foot trefoil, then knapweed and scabious, then winter seedheads.

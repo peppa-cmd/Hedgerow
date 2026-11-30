@@ -71,6 +71,7 @@ svg{display:block}
 /* food dock */
 .dock{position:fixed;z-index:10;left:10px;right:10px;bottom:max(10px,calc(var(--safe-b) - 12px));border-radius:30px;
   display:flex;justify-content:space-around;padding:8px 4px 7px;max-width:520px;margin:0 auto;transition:opacity .6s ease}
+.food[data-st=hunt]{touch-action:none}
 .food{position:relative;display:flex;flex-direction:column;align-items:center;gap:5px;flex:1 1 0;min-width:52px;max-width:110px;transition:transform .15s ease}
 .food::after{content:'';position:absolute;top:-8px;bottom:-7px;left:0;right:0}
 .food:active,.food.press{transform:scale(.92)}
@@ -405,7 +406,9 @@ input{-webkit-user-select:text;user-select:text}
   <button class="food" data-p="1" data-st="ground" aria-label="Scatter seed on the lawn"><span class="well"><svg class="ring" viewBox="0 0 52 52"><circle class="trk" cx="26" cy="26" r="24"/><circle class="lvl" cx="26" cy="26" r="24"/></svg><svg class="ico" viewBox="0 0 24 24"><path d="M3 19.5h18"/><path d="M5.5 15.5h.01M9 12.5h.01M12.5 10.5h.01M16 12h.01M19 15h.01M8 16.8h.01M12 15h.01M15.5 16.6h.01M10.5 7.5h.01M14.5 6.8h.01" stroke-width="2.6"/></svg></span><span class="lbl">Scatter</span></button>
   <button class="food" data-p="1" data-st="can" aria-label="Water the flower bed"><span class="well"><svg class="ring" viewBox="0 0 52 52"><circle class="trk" cx="26" cy="26" r="24"/><circle class="lvl" cx="26" cy="26" r="24"/></svg><svg class="ico" viewBox="0 0 24 24"><path d="M5.5 10.5h9.5v8.5a1.5 1.5 0 0 1-1.5 1.5H7a1.5 1.5 0 0 1-1.5-1.5z"/><path d="M15 12.5l5.2-4.2M19 7.2l2.2 2.4"/><path d="M7.5 10.5V8.6a2.7 2.7 0 0 1 5.4 0v1.9"/></svg></span><span class="lbl" id="canLbl">Water bed</span></button>
   <button class="food" data-p="1" data-st="plant" aria-label="Plant something in the flower bed"><span class="well"><svg class="ring" viewBox="0 0 52 52"><circle class="trk" cx="26" cy="26" r="24"/><circle class="lvl" cx="26" cy="26" r="24"/></svg><svg class="ico" viewBox="0 0 24 24"><path d="M12 20.5V11"/><path d="M12 13.5c0-3.4-2.4-5.6-6.2-5.6 0 3.6 2.4 5.6 6.2 5.6z"/><path d="M12 11c0-3.2 2.2-5.4 5.8-5.4 0 3.4-2.2 5.4-5.8 5.4z"/><path d="M6.5 20.5h11"/></svg></span><span class="lbl">Plant</span></button>
+  <button class="food" data-p="0" data-st="hunt" aria-label="Go on a bug hunt"><span class="well"><svg class="ring" viewBox="0 0 52 52"><circle class="trk" cx="26" cy="26" r="24"/><circle class="lvl" cx="26" cy="26" r="24"/></svg><svg class="ico" viewBox="0 0 24 24"><circle cx="10" cy="10" r="5.8"/><path d="M14.4 14.4 20.5 20.5"/><path d="M7.6 8.4a2.8 2.8 0 0 1 2.6-2"/></svg></span><span class="lbl">Bug hunt</span></button>
   <button class="food" data-p="1" data-st="hunt" aria-label="Go on a bug hunt"><span class="well"><svg class="ring" viewBox="0 0 52 52"><circle class="trk" cx="26" cy="26" r="24"/><circle class="lvl" cx="26" cy="26" r="24"/></svg><svg class="ico" viewBox="0 0 24 24"><circle cx="10" cy="10" r="5.8"/><path d="M14.4 14.4 20.5 20.5"/><path d="M7.6 8.4a2.8 2.8 0 0 1 2.6-2"/></svg></span><span class="lbl">Bug hunt</span></button>
+  <button class="food" data-p="2" data-st="hunt" aria-label="Go on a bug hunt"><span class="well"><svg class="ring" viewBox="0 0 52 52"><circle class="trk" cx="26" cy="26" r="24"/><circle class="lvl" cx="26" cy="26" r="24"/></svg><svg class="ico" viewBox="0 0 24 24"><circle cx="10" cy="10" r="5.8"/><path d="M14.4 14.4 20.5 20.5"/><path d="M7.6 8.4a2.8 2.8 0 0 1 2.6-2"/></svg></span><span class="lbl">Bug hunt</span></button>
   <button class="food" data-p="2" data-st="feedfish" aria-label="Feed the fish"><span class="well"><svg class="ring" viewBox="0 0 52 52"><circle class="trk" cx="26" cy="26" r="24"/><circle class="lvl" cx="26" cy="26" r="24"/></svg><svg class="ico" viewBox="0 0 24 24"><path d="M3.5 13c2.2-3.1 5.7-4.2 8.8-3.1 1.8.6 3.3 1.7 4.3 3.1-1 1.4-2.5 2.5-4.3 3.1-3.1 1.1-6.6 0-8.8-3.1z"/><path d="M16.6 13l3.6-2.9v5.8z"/><path d="M8 12.3h.01" stroke-width="2.4"/><path d="M11 4.6h.01M14.4 3.4h.01M8 3.8h.01" stroke-width="2.4"/></svg></span><span class="lbl">Feed fish</span></button>
   <button class="food" data-p="2" data-st="veg" aria-label="Sow vegetables"><span class="well"><svg class="ring" viewBox="0 0 52 52"><circle class="trk" cx="26" cy="26" r="24"/><circle class="lvl" cx="26" cy="26" r="24"/></svg><svg class="ico" viewBox="0 0 24 24"><path d="M9.5 9.2c-1.6 3.6-2.8 7.4-3.2 11.3 3.6-1.5 6.8-3.9 9.2-7"/><path d="M9.5 9.2l6 4.1"/><path d="M12.6 8.2c.4-2.2 1.8-4 3.9-4.7.3 2.2-.8 4.3-2.6 5.6"/><path d="M14.6 10.4c2-.9 4.3-.7 6 .7-1.8 1.2-4.1 1.4-6 .5"/></svg></span><span class="lbl">Sow</span></button>
   <button class="food" data-p="2" data-st="fish" aria-label="Fish for the pond"><span class="well"><svg class="ring" viewBox="0 0 52 52"><circle class="trk" cx="26" cy="26" r="24"/><circle class="lvl" cx="26" cy="26" r="24"/></svg><svg class="ico" viewBox="0 0 24 24"><path d="M2.8 14c2-2.8 5.2-3.8 8-2.8 1.6.6 3 1.6 3.9 2.8-.9 1.2-2.3 2.2-3.9 2.8-2.8 1-6 0-8-2.8z"/><path d="M14.7 14l3.3-2.6v5.2z"/><path d="M18.5 3.5v5.4M15.8 6.2h5.4"/></svg></span><span class="lbl">Fish</span></button>
@@ -414,7 +417,7 @@ input{-webkit-user-select:text;user-select:text}
 
 <div id="scrim"></div>
 
-<div id="huntS" class="overlay" hidden role="dialog" aria-label="Bug hunt"><div class="ov-card show act"><h2 id="huntTitle">Bug hunt</h2><p class="sub" id="huntSub"></p><div class="chips" id="huntSpots"></div><canvas id="huntCv" class="actcv" aria-label="Under the stone. Drag the magnifying glass to look."></canvas><div class="find" id="huntFind" hidden><canvas width="132" height="132"></canvas><div><b></b><i></i><small></small></div></div><div class="ov-btns"><button class="btn" id="huntDone">Put it back</button></div></div></div>
+<div id="huntS" class="overlay" hidden role="dialog" aria-label="Bug hunt"><div class="ov-card show act"><h2 id="huntTitle">Bug hunt</h2><p class="sub" id="huntSub"></p><canvas id="huntCv" class="actcv" aria-label="Under the stone. Drag the magnifying glass to look."></canvas><div class="find" id="huntFind" hidden><canvas width="132" height="132"></canvas><div><b></b><i></i><small></small></div></div><div class="ov-btns"><button class="btn" id="huntDone">Put it back</button></div></div></div>
 <div id="dipS" class="overlay" hidden role="dialog" aria-label="Pond dipping"><div class="ov-card show act"><h2>Pond dipping</h2><p class="sub" id="dipSub"></p><canvas id="dipCv" class="actcv" aria-label="The pond. Drag the net through the water."></canvas><div class="find" id="dipFind" hidden><canvas width="132" height="132"></canvas><div><b></b><i></i><small></small></div></div><div class="ov-btns"><button class="btn gold2" id="dipLift">Lift the net</button><button class="btn" id="dipAgain" hidden>Dip again</button><button class="btn" id="dipDone">Tip them back</button></div></div></div>
 <div id="giftS" class="overlay" hidden role="dialog" aria-label="Leave a gift"><div class="ov-card show act"><h2>Leave a gift</h2><p class="sub">Choose a garden and a present. They’ll find it the next time they visit.</p><div class="chips" id="giftTo"></div><div class="chips seg" id="giftKind"><button data-v="seeds">Seed packet</button><button data-v="hat">Santa hat</button></div><div class="gopts" id="giftItems"></div><input id="giftNote" maxlength="60" placeholder="Add a note (optional)" autocomplete="off"><p class="sub small" id="giftCost"></p><div class="ov-btns"><button class="btn" id="giftNo">Not now</button><button class="btn gold2" id="giftGo">Leave it</button></div></div></div>
 <div id="gOpenS" class="overlay" hidden role="dialog" aria-label="A gift"><div class="ov-card show act"><h2>A gift for you</h2><p class="sub" id="gOpenSub"></p><canvas id="gOpenCv" width="400" height="400"></canvas><p class="sub" id="gOpenWhat"></p><p class="sub note" id="gOpenNote"></p><div class="ov-btns"><button class="btn gold2" id="gOpenGo">Unwrap it</button></div></div></div>
@@ -452,7 +455,7 @@ input{-webkit-user-select:text;user-select:text}
   <div class="setting"><span>Season</span><div class="segc" id="seasonSeg"><button data-v="spring">Spring</button><button data-v="summer">Summer</button><button data-v="autumn">Autumn</button><button data-v="winter">Winter</button></div><p class="note" id="seasonNote"></p></div>
   <div class="setting row"><span>Sound</span><button class="switch" id="soundSw" role="switch" aria-checked="true" aria-label="Sound"><i></i></button></div>
   <div class="actions"><button class="btn" id="menuPhoto">Take a photo</button><button class="btn gold" id="menuShop">Open the shop</button></div>
-  <div class="actions"><button class="btn" id="menuDeco">Decorate</button><button class="btn" id="menuAlbum">Family album</button></div>
+  <div class="actions"><button class="btn" id="menuAlbum">Family album</button></div>
   <div class="actions"><button class="btn" id="menuVillage">Back to the village</button><button class="btn" id="menuReset">Start this garden again</button></div>
   <div class="actions"><button class="btn" id="menuFam">Family village</button><button class="btn" id="menuGift">Send a gift</button></div>
   <p class="copy">Hedgerow © 2026 Zuton Innovation. All rights reserved.</p>
@@ -465,9 +468,9 @@ input{-webkit-user-select:text;user-select:text}
   <div id="shopList" class="shoplist"></div>
 </section>
 
-<section id="decoS" class="sheet tall" aria-hidden="true" aria-label="Decorate">
+<section id="decoS" class="sheet tall" aria-hidden="true" aria-label="Garden decorations">
   <button class="x" data-close="deco" aria-label="Close"><svg viewBox="0 0 16 16"><path d="M3 3l10 10M13 3 3 13"/></svg></button>
-  <h2 class="sheet-title">Decorate</h2>
+  <h2 class="sheet-title">Garden decorations</h2>
   <p class="summary" id="decoBal"></p>
   <div id="decoList" class="shoplist"></div>
 </section>
@@ -2057,7 +2060,7 @@ const potUV=j=>(save.potPos&&save.potPos[j])||POTS[j];
 const potXY=j=>{if(j==='g')return gnomeXY();if(typeof j==='string')return decoXY(j.slice(2));const p=potUV(j);return{x:X(p.u),y:lerp(L.gTop,L.gBot,p.v)};};
 let potLift=null;
 function potAt(x,y){for(let j=potCount()-1;j>=0;j--){const q=potXY(j),i=NPLOT+j,pl=bedArr()[i];if(Math.abs(x-q.x)>18*SC)continue;const top=pl?(RT[i].top||q.y-50*SC)-8*SC:q.y-34*SC;if(y>top&&y<q.y+6*SC)return j;}return -1;}
-function movePot(j,x,y){if(j==='g'){moveGnome(x,y);return;}if(typeof j==='string'){moveDeco(j.slice(2),x,y);return;}const lo=Math.max(1.03,(cam+22*SC-WX0)/SW),hi=Math.min(1.97,(cam+W-22*SC-WX0)/SW),u=clamp((x-WX0)/SW,lo,hi);
+function movePot(j,x,y){if(j==='g'){moveGnome(x,y);return;}if(typeof j==='string'){moveDeco(j.slice(2),x,y);return;}const lo=Math.max(.04,(cam+22*SC-WX0)/SW),hi=Math.min(2.96,(cam+W-22*SC-WX0)/SW),u=clamp((x-WX0)/SW,lo,hi);
   const v=fixV(u,clamp((y-L.gTop)/(L.gBot-L.gTop),.12,.92));save.potPos=save.potPos||{};save.potPos[j]={u,v};}
 function layoutYard(){
   YD.x0=X(1.1);YD.pw=(X(1.56)-YD.x0)/NPLOT;YD.x1=YD.x0+bedPlots()*YD.pw;
@@ -2719,14 +2722,14 @@ function drawOwlet(c,o,kk){const k=kk||SC*1.32,n=o.moon||0,col=h=>rgb(mix(hex(h)
   c.fillStyle=col('#cbb088');ell(c,-1.6,-.3,1.5,.8,0);c.fill();ell(c,1.8,-.3,1.5,.8,0);c.fill();
   c.restore();}
 function rarePortrait(c,id,S0){
-  if(id==='redsquirrel'){drawSquirrel(c,{x:S0*.56,y:S0*.76,dir:1,ang:0,t:1.3,sit:1,red:1},S0/40);return true;}
+  if(id==='redsquirrel'){drawSquirrel(c,{x:S0*.6,y:S0*.74,dir:1,ang:0,t:1.3,sit:1,red:1},S0/48);return true;}
   if(id==='brentgoose'){drawGoose(c,{x:S0*.46,y:S0*.55,dir:1,t:.3},S0/38);return true;}
   if(id==='swift'){drawSwift(c,{x:S0*.56,y:S0*.5,dir:1,t:.1,glide:1},S0/36);return true;}
   if(id==='herringgull'){drawGull(c,{x:S0*.46,y:S0*.76,dir:1},S0/40);return true;}
-  if(id==='kingfisher'){drawKf(c,{x:S0*.42,y:S0*.73,dir:1},S0/19);return true;}
-  if(id==='waxwing'){drawWax(c,{x:S0*.5,y:S0*.73,dir:1},S0/19);return true;}
+  if(id==='kingfisher'){drawKf(c,{x:S0*.46,y:S0*.7,dir:1},S0/34);return true;}
+  if(id==='waxwing'){drawWax(c,{x:S0*.5,y:S0*.72,dir:1},S0/30);return true;}
   if(id==='owlet'){drawOwlet(c,{x:S0*.36,y:S0*.73,facing:1,turn:.4},S0/36);drawOwlet(c,{x:S0*.66,y:S0*.75,facing:-1,turn:-.3,blink:1},S0/42);return true;}
-  if(id==='hoglet'){drawHog(c,{x:S0*.3,y:S0*.7,dir:1,state:'stand',v:.5},S0/52);drawHog(c,{x:S0*.68,y:S0*.73,dir:1,state:'stand',v:.5},S0/58);return true;}
+  if(id==='hoglet'){drawHog(c,{x:S0*.35,y:S0*.7,dir:1,state:'stand',v:.5},S0/56);drawHog(c,{x:S0*.7,y:S0*.73,dir:1,state:'stand',v:.5},S0/58);return true;}
   return false;}
 function drawGoose(c,o,kk){const k=kk||SC*.55,f=Math.sin((o.t||0)*7+(o.ph||0));c.save();c.translate(o.x,o.y);c.scale((o.dir||1)*k,k);
   c.fillStyle='#3a3836';c.beginPath();c.moveTo(-3,-1);c.quadraticCurveTo(-1,-12*f-2,4,-13*f-2);c.quadraticCurveTo(3,-1,3,0);c.fill();
@@ -2983,20 +2986,7 @@ let vegSlot=-1;
 function firstVegEmpty(){const B=vegArr();for(let i=0;i<vegPlots();i++)if(!B[i])return i;return -1;}
 function openVeg(i){if(i===undefined)i=firstVegEmpty();if(i<0){toast('Vegetable patch',vegPlots()<NVEG&&save.mode==='garden'?'Every row is planted. Dig more in the garden shop':'Every row is planted. Tap a crop to see how it’s doing');return;}
   if(page()!==2&&camMax>0)goPage(2);vegSlot=i;plantSlot=-1;renderVegList();plantOpen=true;showSheet(plantS,true);syncScrim();}
-function openPaint(){if(page()!==2&&camMax>0)goPage(2);vegSlot=-1;plantSlot=-1;renderPaintList();plantOpen=true;showSheet(plantS,true);syncScrim();}
-function renderPaintList(){const g=save.mode==='garden',a=save.acorns||0,list=$('plantList'),cur=SHEDC[save.shed]?save.shed:'green';list.innerHTML='';$('plantS').querySelector('.sheet-title').textContent='Paint the shed';
-  $('plantNote').textContent=g?`Each coat costs ${PAINT} acorns. You have ${a}.`:'Pick a colour for the shed.';
-  for(const id of SHEDO){const P=shedPal(id),row=document.createElement('div');row.className='item';const well=document.createElement('span');well.className='well2';const cnv=document.createElement('canvas');cnv.width=cnv.height=92;
-    const x=cnv.getContext('2d');x.fillStyle=P.wall;x.fillRect(20,38,52,38);x.fillStyle=P.gable;x.beginPath();x.moveTo(20,38);x.lineTo(46,22);x.lineTo(72,38);x.fill();
-    x.fillStyle='#3a403d';x.beginPath();x.moveTo(15,40);x.lineTo(46,18);x.lineTo(77,40);x.lineTo(77,44);x.lineTo(46,23);x.lineTo(15,44);x.closePath();x.fill();
-    x.fillStyle=P.door;x.fillRect(27,48,15,28);x.fillStyle='#e2dac2';x.fillRect(20,38,3,38);x.fillRect(69,38,3,38);x.fillRect(50,46,16,12);x.fillStyle='#24302f';x.fillRect(52,48,12,8);
-    well.appendChild(cnv);row.appendChild(well);
-    const d=document.createElement('div');d.innerHTML=`<b>${SHEDC[id].n}</b><small>${SHEDC[id].d}${id===cur?' On the shed now.':''}</small>`;row.appendChild(d);
-    const bt=document.createElement('button');bt.className='buy'+(id===cur?' owned':'');
-    if(id===cur){bt.textContent='On the shed';bt.disabled=true;}else if(g){bt.innerHTML=ACORN_SVG+PAINT;bt.disabled=a<PAINT;bt.setAttribute('aria-label',`Paint the shed ${SHEDC[id].n.toLowerCase()} for ${PAINT} acorns`);}else bt.textContent='Paint';
-    if(id!==cur)bt.onclick=()=>paintShed(id);row.appendChild(bt);list.appendChild(row);}}
-function paintShed(id){const g=save.mode==='garden';if(g&&(save.acorns||0)<PAINT)return;if(g)save.acorns-=PAINT;save.shed=id;buildStatic();AU.burst(.35,500,.9,.18,panOf(SH.x0));
-  closePlant();toast('Garden shed',`Painted ${SHEDC[id].n.toLowerCase()}`);updateHud();persist();}
+function openPaint(){openDeco();}
 function renderVegList(){const g=save.mode==='garden',a=save.acorns||0,list=$('plantList');list.innerHTML='';$('plantS').querySelector('.sheet-title').textContent='Sow vegetables';
   $('plantNote').textContent=(g?`You have ${a} acorn${a===1?'':'s'}. Sell what you grow for more. `:'')+'Watch out for slugs and snails, and tap them to send them packing.';
   for(const V of VEG){const row=document.createElement('div');row.className='item';const well=document.createElement('span');well.className='well2';const cnv=document.createElement('canvas');cnv.width=cnv.height=92;
@@ -3250,12 +3240,15 @@ function gnomeShuffle(hidden){const g=gnomeState(),e=gnomeEnv(),r=Math.random(),
   else if(r<.85||gW(g.pose,e)<=0){const w=GPOSE.map(p=>p===g.pose?0:(GACT[p].spot&&!okSpot(p))?0:gW(p,e));let t=Math.random()*w.reduce((a,b)=>a+b,0);for(let i=0;i<GPOSE.length;i++){t-=w[i];if(t<=0&&w[i]>0){pose=GPOSE[i];break;}}}
   g.pose=pose;const spot=!!GACT[pose].spot;
   if(spot){if(pose==='fish')g.dir=-(g.side||1);}
-  else if(was||r>.3){for(let t=0;t<14;t++){const u=clamp(g.hu+rand(-.08,.08),.05,2.95),v=fixV(u,clamp(g.hv+rand(-.16,.16),.18,.9));if(gnomeClear(u,v)&&(hidden||!inView(X(u),34*SC))){g.u=u;g.v=v;break;}}}
+  else if(was||r>.3){const roam=Math.random()<.3;for(let t=0;t<16;t++){const u=roam?rand(.06,2.94):clamp(g.hu+rand(-.08,.08),.05,2.95),v=fixV(u,roam?rand(.22,.9):clamp(g.hv+rand(-.16,.16),.18,.9));if(gnomeClear(u,v)&&(hidden||!inView(X(u),34*SC))){g.u=u;g.v=v;if(roam){g.hu=u;g.hv=v;}break;}}}
   if(!spot&&Math.random()<.35)g.dir=-(g.dir||1);
   const nw=gnomeXY(),gv=y=>(y-L.gTop)/(L.gBot-L.gTop);
   g.trail=S.snow>.3&&Math.hypot(nw.x-old.x,nw.y-old.y)>24*SC?{u0:(old.x-WX0)/SW,v0:gv(old.y),u1:(nw.x-WX0)/SW,v1:gv(nw.y),t:Date.now()}:null;
   GNW.fresh=true;persist();}
 const GNW={seen:0,moved:true,hid:0,fresh:false,anim:null,poke:0,pokes:[],grumpy:0,chk:0};
+function liftTick(){const L2=potLift;if(!L2||drag.id===null||camMax<=0)return;const now=performance.now(),m=34,side=L2.sx<m?-1:L2.sx>W-m?1:0,p=page();
+  if(!side||(side<0&&p<=0)||(side>0&&p>=NPAGE-1)){L2.edge=0;}else if(!L2.edge)L2.edge=now;else if(now-L2.edge>420&&Math.abs(camT-cam)<2){goPage(p+side);L2.edge=now+500;AU.burst(.12,520,.6,.05,0);}
+  movePot(L2.j,L2.sx+cam+L2.dx,L2.sy+L2.dy);}
 function gnomeTick(){if(!gnomeOn()||!started)return;const now=performance.now(),q=gnomeXY(),seen=!document.hidden&&!logOpen&&inView(q.x,26*SC),g=gnomeState();
   if(seen||potLift){
     if(seen&&GNW.fresh&&!potLift){GNW.fresh=false;if(GCATCH.has(g.pose)&&Math.random()<.2){GNW.anim={t0:now,dx:(Math.random()<.5?-1:1)*rand(16,26)};g.caught=(g.caught||0)+1;if(g.caught<=3)toast('Garden gnome','Did he just move?');}}
@@ -3554,7 +3547,7 @@ const DECO={bunting:{n:'Bunting',price:25,desc:'Cotton flags strung along the fe
  wild:{n:'Wildflower corner',price:40,move:1,r:36,desc:'A patch of meadow flowers that changes with the seasons. Common blues visit in summer.',on:'Sow it',off:'Dig it up'}};
 const DORDER=['bunting','solar','hotel','logs','wild'],DMOVE=['hotel','logs','wild'];
 const BATHP=15,HATP=10;
-function decoS(){if(!save.deco||typeof save.deco!=='object')save.deco={};return save.deco;}
+function decoS(){if(!save.deco||typeof save.deco!=='object')save.deco={};const d=save.deco;if(!d.hm){d.hm=1;if(d.hotel&&typeof d.hotel==='object'&&d.hotel.u<2&&W>0)decoPlace('hotel');}return d;}
 const decoOwn=k=>save.mode!=='garden'||!!(decoS().own||{})[k];
 const hatOwn=h=>h==='red'||save.mode!=='garden'||!!(save.hats||{})[h];
 function decoBuy(k,price){if(decoOwn(k))return true;if((save.acorns||0)<price)return false;save.acorns-=price;const d=decoS();d.own=d.own||{};d.own[k]=1;return true;}
@@ -3570,7 +3563,8 @@ function decoClear(u,v,me,band){const x=X(u),y=lerp(L.gTop,L.gBot,v),far=(px,py,
   if(gnomeOn()){const q=gnomeXY();if(clash(q.x,q.y,13))return false;}
   if(YD.pole&&clash(YD.pole.x,YD.pole.base,6))return false;
   return far(G.bath.x,G.bath.base,58)&&far(G.table.x,G.table.base,50)&&(!owned('hoghouse')||far(G.hog.x,G.hog.y,48))&&far(YD.canHome.x,YD.canHome.y,36)&&!inPond(x,y,-24*SC);}
-function decoPlace(id){const vlo=Math.max(.06,(cam+34*SC-WX0)/SW),vhi=Math.min(2.94,(cam+W-34*SC-WX0)/SW);
+function decoPlace(id){if(id==='hotel'){for(const band of[74,40]){let best=null,bd=1e9;for(let i=0;i<=16;i++){const u=lerp(2.05,2.93,i/16);for(const v0 of[.78,.88,.62,.5]){const v=fixV(u,v0);if(!decoClear(u,v,id,band))continue;const d=Math.abs(u-2.72)+Math.abs(v-.8)*.5;if(d<bd){bd=d;best={u,v};}}}if(best){decoS().hotel=best;return;}}}
+  const vlo=Math.max(.06,(cam+34*SC-WX0)/SW),vhi=Math.min(2.94,(cam+W-34*SC-WX0)/SW);
   for(const[lo,hi,band]of[[vlo,vhi,74],[vlo,vhi,40],[.06,2.94,74]]){let best=null,bd=1e9;const n=Math.round((hi-lo)*16)+2;
     for(let i=0;i<=n;i++){const u=lerp(lo,hi,i/n);for(const v0 of[.84,.64,.46,.92,.32]){const v=fixV(u,v0);if(!decoClear(u,v,id,band))continue;const d=Math.abs(u-(vlo+vhi)/2)+Math.abs(v-.72)*.4;if(d<bd){bd=d;best={u,v};}}}
     if(best){decoS()[id]=best;return;}}
@@ -3692,21 +3686,27 @@ function decoIcon(cnv,id,sty){const c=cnv.getContext('2d'),S0=cnv.width;c.setTra
   if(id==='hotel'){drawBugHotel(c,30*k,57*k,.92*k);return;}if(id==='logs'){drawLogPile(c,30*k,48*k,1.05*k);return;}if(id==='wild'){drawMeadow(c,30*k,50*k,.95*k,0);return;}
   if(id==='bath'){const B=BATHS[sty||'stone'],g=c.createLinearGradient(8*k,0,52*k,0);g.addColorStop(0,B.b[0]);g.addColorStop(.5,B.b[1]);g.addColorStop(1,B.b[2]);c.fillStyle=B.p[1];c.beginPath();c.moveTo(26*k,32*k);c.lineTo(34*k,32*k);c.lineTo(38*k,52*k);c.lineTo(22*k,52*k);c.closePath();c.fill();
     c.fillStyle=g;c.beginPath();c.moveTo(6*k,24*k);c.quadraticCurveTo(30*k,44*k,54*k,24*k);c.closePath();c.fill();c.fillStyle=B.rim;ell(c,30*k,24*k,24*k,5*k,0);c.fill();c.fillStyle='#7895a1';ell(c,30*k,24.6*k,20*k,3.6*k,0);c.fill();return;}
-  if(id==='hat')gHatAt(c,HATS[sty]||HATS.red,29*k,49*k,0,2*k);}
+  if(id==='hat')gHatAt(c,HATS[sty]||HATS.red,29*k,49*k,0,2*k);
+  if(id==='shed'){const P=shedPal(sty||'green');c.fillStyle=P.wall;c.fillRect(13*k,25*k,34*k,25*k);c.fillStyle=P.gable;c.beginPath();c.moveTo(13*k,25*k);c.lineTo(30*k,14*k);c.lineTo(47*k,25*k);c.fill();c.fillStyle='#3a403d';c.beginPath();c.moveTo(10*k,26*k);c.lineTo(30*k,12*k);c.lineTo(50*k,26*k);c.lineTo(50*k,29*k);c.lineTo(30*k,15*k);c.lineTo(10*k,29*k);c.closePath();c.fill();c.fillStyle=P.door;c.fillRect(18*k,31*k,10*k,19*k);c.fillStyle='#24302f';c.fillRect(33*k,31*k,9*k,6*k);}}
 function renderDeco(){const g=save.mode==='garden',a=save.acorns||0,list=$('decoList');list.innerHTML='';
   $('decoBal').textContent=(g?`You have ${a} acorn${a===1?'':'s'}. `:'')+'Make the garden your own. Press and hold the bug hotel, log pile or wildflowers to move them.';
+
   const redo=()=>{persist();updateHud();renderDeco();};
   const swatches=(id,sty,cur,price,ownK,pick)=>{const row=document.createElement('div');row.className='swrow';for(const s of Object.keys(sty)){const b=document.createElement('button');b.className='swb';const own=ownK(s);b.setAttribute('aria-pressed',String(cur===s));
       const cv=document.createElement('canvas');cv.width=cv.height=72;decoIcon(cv,id,s);b.appendChild(cv);const l=document.createElement('span');l.textContent=sty[s].n;b.appendChild(l);
       if(!own&&price){const p=document.createElement('small');p.innerHTML=ACORN_SVG+price;b.appendChild(p);b.disabled=a<price;}
       b.setAttribute('aria-label',`${sty[s].n}${!own&&price?`, ${price} acorns`:''}`);b.onclick=()=>pick(s,own);row.appendChild(b);}return row;};
+  {const box=document.createElement('div'),row=document.createElement('div');box.className='dgroup';row.className='item';const cur=SHEDC[save.shed]?save.shed:'green';
+    row.innerHTML=`<span class="well2"></span><div><b>Paint the shed</b><small>${g?`A new coat costs ${PAINT} acorns. `:''}It’s ${SHEDC[cur].n.toLowerCase()} now.</small></div>`;const cv=document.createElement('canvas');cv.width=cv.height=92;decoIcon(cv,'shed',cur);row.firstChild.appendChild(cv);box.appendChild(row);
+    const P={};for(const id of SHEDO)P[id]={n:SHEDC[id].n};box.appendChild(swatches('shed',P,cur,0,()=>true,s=>{if(s===cur)return;if(g&&(save.acorns||0)<PAINT){toast('Garden shed',`A new coat costs ${PAINT} acorns`);return;}if(g)save.acorns-=PAINT;save.shed=s;buildStatic();AU.burst(.35,500,.9,.18,0);toast('Garden shed',`Painted ${SHEDC[s].n.toLowerCase()}`);redo();}));
+    list.appendChild(box);}
   for(const id of DORDER){const D=DECO[id],own=decoOwn(id),d=decoS(),on=D.move?!!decoUV(id):!!d[id],box=document.createElement('div');box.className='dgroup';
     const row=document.createElement('div');row.className='item';const well=document.createElement('span');well.className='well2';const cv=document.createElement('canvas');cv.width=cv.height=92;decoIcon(cv,id,D.sty?(d[id]||Object.keys(D.sty)[0]):null);well.appendChild(cv);row.appendChild(well);
     const tx=document.createElement('div');tx.innerHTML=`<b>${D.n}</b><small>${D.desc}</small>`;row.appendChild(tx);
     const bt=document.createElement('button');bt.className='buy'+(own&&on?' owned':'');
     if(!own){bt.innerHTML=ACORN_SVG+D.price;bt.disabled=a<D.price;bt.setAttribute('aria-label',`Buy the ${D.n.toLowerCase()} for ${D.price} acorns`);}else bt.textContent=on?D.off:D.on;
     bt.onclick=()=>{if(!decoBuy(id,D.price))return;const nowOn=!on||!own;
-      if(D.move){if(nowOn){decoPlace(id);toast(D.n,'Press and hold to move it');}else d[id]=null;}
+      if(D.move){if(nowOn){decoPlace(id);toast(D.n,id==='hotel'?'Put out by the pond. Press and hold to move it':'Press and hold to move it');}else d[id]=null;}
       else{d[id]=nowOn?(d['last_'+id]||Object.keys(D.sty)[0]):'';if(d[id])d['last_'+id]=d[id];if(id==='bunting')buildStatic();}
       AU.burst(.3,700,.8,.12,0);redo();};
     row.appendChild(bt);box.appendChild(row);
@@ -3723,12 +3723,12 @@ function renderDeco(){const g=save.mode==='garden',a=save.acorns||0,list=$('deco
     if(gn)box.appendChild(swatches('hat',HATS,cur,g?HATP:0,hatOwn,(s,own)=>{if(!own){if((save.acorns||0)<HATP)return;save.acorns-=HATP;save.hats=save.hats||{};save.hats[s]=1;}gnomeState().hat=s;AU.burst(.25,1400,1,.08,0);redo();}));
     list.appendChild(box);}}
 /* ---------- bug hunt: lift a pot, the log pile or the paving slab and look underneath with a magnifying glass */
-const HUNTW={pot:{woodlouse:9,pillbug:5,centipede:4,earthworm:3,snail:4,slug:3,ant:2},
+const HUNTW={pot:{woodlouse:9,pillbug:6,centipede:4,earthworm:5,snail:4,slug:3,ant:5},
  logs:{woodlouse:9,pillbug:4,centipede:6,groundbeetle:5.5,earthworm:3,stagbeetle:4,toad:3.4,slug:3},
  slab:{woodlouse:7,pillbug:6,earthworm:7,ant:6,centipede:3,groundbeetle:2.5,slug:3}};
 const HSEAS={stagbeetle:['summer'],toad:['spring','summer','autumn'],ant:['spring','summer','autumn'],snail:['spring','summer','autumn']};
 const HSPEED={woodlouse:10,pillbug:6,centipede:24,earthworm:3,groundbeetle:15,stagbeetle:4,toad:0,ant:16,snail:1.6,slug:2.4};
-const HPLACE={pot:'under a flowerpot',logs:'under the log pile',slab:'under the paving slab'};
+const HPLACE={pot:'under a flowerpot',logs:'under the log pile'};
 const ACT={kind:null,on:false,raf:0,cv:null,w:0,h:0,bg:null,cr:[],lens:{x:0,y:0,tx:0,ty:0},net:{x:0,y:0},dist:0,need:1,phase:'',spot:null,last:0,fx:[]};
 function actPick(W,n){const out=[],pool=Object.keys(W).filter(id=>!HSEAS[id]||HSEAS[id].includes(SEASON));
   while(out.length<n&&pool.length){const w=pool.map(id=>W[id]*(save.seen&&save.seen[id]?1:1.8));let t=Math.random()*w.reduce((a,b)=>a+b,0),i=0;for(;i<pool.length;i++){t-=w[i];if(t<=0)break;}out.push(pool.splice(Math.min(i,pool.length-1),1)[0]);}return out;}
@@ -3744,15 +3744,45 @@ function actFind(el,id,fresh,where){const box=$(el);box.hidden=false;const cv=bo
   box.querySelector('b').textContent=e.name;box.querySelector('i').textContent=e.latin;box.querySelector('small').textContent=(fresh?(save.mode==='garden'?`New in your journal! +${e.rare?20:5} acorns. `:'New in your journal! '):'Already in your journal. ')+(e.desc.split('. ')[0])+'.';
   for(let j=0;j<4;j++)setTimeout(()=>AU.burst(.14,[1319,1568,2093,2637][j],1.2,.1,0),j*90);}
 /* the hunt */
-function huntSpotList(){const r=[];if(potCount()>0)r.push(['pot','A flowerpot']);if(decoUV('logs'))r.push(['logs','The log pile']);r.push(['slab','The paving slab']);return r;}
-function openHunt(spot){const L2=huntSpotList();if(!spot||!L2.some(s=>s[0]===spot))spot=L2[0][0];ACT.kind='hunt';$('huntS').hidden=false;
-  const box=$('huntSpots');box.innerHTML='';for(const[s,n]of L2){const b=document.createElement('button');b.textContent=n;b.setAttribute('aria-pressed',String(s===spot));b.onclick=()=>startHunt(s);box.appendChild(b);}
-  startHunt(spot);}
-function startHunt(spot){ACT.spot=spot;$('huntSpots').querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',String(huntSpotList()[i][0]===spot)));$('huntFind').hidden=true;
-  const c=actSize('huntCv'),w=ACT.w,h=ACT.h;ACT.bg=huntBG(spot,w,h);const ids=actPick(HUNTW[spot],SEASON==='winter'?2+(Math.random()<.5?1:0):3+Math.floor(Math.random()*3));
-  ACT.cr=[];for(const id of ids){let x,y,tries=0;do{x=rand(w*.14,w*.86);y=rand(h*.2,h*.88);tries++;}while(tries<30&&ACT.cr.some(q=>Math.hypot(q.x-x,q.y-y)<w*.2));
-    ACT.cr.push({id,x,y,a:rand(0,TAU),t:rand(0,9),dw:0,found:false,curl:false,ox:x,oy:y,k:w/360*(id==='snail'||id==='slug'?.8:1)});}
-  ACT.lens={x:w*.5,y:h*.42,tx:w*.5,ty:h*.42};ACT.fx=[];ACT.moved=0;$('huntTitle').textContent='Bug hunt';$('huntSub').textContent=`Move the magnifying glass to look ${HPLACE[spot]}.`;
+// what lives under each pot and the log pile is fixed for the day, and there isn't much
+function huntDay(){return SPEEDS[S.speed].live?new Date().toDateString():`${S.day}|${SEASON}`;}
+function huntLog(){const k=huntDay();if(!save.hunted||save.hunted.d!==k)save.hunted={d:k,f:{}};return save.hunted;}
+function huntStock(spot){const key=`${(CURG&&CURG.id)||'g'}|${spot}|${huntDay()}`;let h=7;for(const ch of key)h=(h*31+ch.charCodeAt(0))|0;const R=mulberry32(h>>>0),logs=spot==='logs',W=HUNTW[logs?'logs':'pot'];
+  const pool=Object.keys(W).filter(id=>!HSEAS[id]||HSEAS[id].includes(SEASON));let n=logs?1+(R()<.4?1:0):(R()<.35?0:1+(R()<.22?1:0));if(SEASON==='winter'&&R()<.45)n=Math.max(0,n-1);
+  const ids=[];while(ids.length<n&&pool.length){const w=pool.map(id=>W[id]);let t=R()*w.reduce((a,b)=>a+b,0),i=0;for(;i<pool.length;i++){t-=w[i];if(t<=0)break;}ids.push(pool.splice(Math.min(i,pool.length-1),1)[0]);}return{ids,R};}
+const HMODE={on:0,t:0};
+/* drag the magnifying glass up out of the dock to look closer at anything, out to the castle and the boats */
+const MAG={on:0,x:0,y:0,end:0,id:null,sx:0,sy:0,btn:null,cv:null};
+function magMove(e){if(e.pointerId!==MAG.id)return;const dx=e.clientX-MAG.sx,dy=e.clientY-MAG.sy;
+  if(!MAG.on&&(dy<-14||Math.hypot(dx,dy)>26)){MAG.on=1;HMODE.on=0;try{MAG.btn.setPointerCapture(e.pointerId);}catch(_){}if(!save.magUsed){save.magUsed=1;persist();}}
+  if(MAG.on){MAG.x=e.clientX;MAG.y=e.clientY;}}
+function magEnd(e){if(e.pointerId!==MAG.id)return;MAG.id=null;if(MAG.on){MAG.on=0;MAG.end=performance.now();}}
+function drawMag(c){if(!MAG.on)return;const R=Math.min(W,H)*.21,Z=2.1,lx=clamp(MAG.x-R*.35,R*.5,W-R*.5),ly=clamp(MAG.y-R*1.6,R*.4,H-R*.4),src=2*R/Z,px=Math.round(2*R*DPR);
+  if(!MAG.cv)MAG.cv=document.createElement('canvas');const m=MAG.cv;if(m.width!==px){m.width=m.height=px;}const mc=m.getContext('2d');mc.setTransform(1,0,0,1,0,0);mc.imageSmoothingQuality='high';
+  const sx=clamp(lx-src/2,0,W-src),sy=clamp(ly-src/2,0,H-src);mc.clearRect(0,0,px,px);mc.drawImage(cv,sx*DPR,sy*DPR,src*DPR,src*DPR,0,0,px,px);
+  c.save();c.beginPath();c.arc(lx,ly,R,0,TAU);c.save();c.clip();c.drawImage(m,lx-R,ly-R,2*R,2*R);
+  const vg=c.createRadialGradient(lx,ly,R*.72,lx,ly,R);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,0.28)');c.fillStyle=vg;c.fillRect(lx-R,ly-R,2*R,2*R);
+  c.strokeStyle='rgba(255,255,255,0.4)';c.lineWidth=3;c.beginPath();c.arc(lx,ly,R*.8,Math.PI*1.1,Math.PI*1.42);c.stroke();c.restore();
+  const a=Math.atan2(MAG.y-ly,MAG.x-lx),ux=Math.cos(a),uy=Math.sin(a),hx=lx+ux*R,hy=ly+uy*R;c.lineCap='round';
+  c.strokeStyle='#5a3a20';c.lineWidth=R*.2;c.beginPath();c.moveTo(hx+ux*R*.2,hy+uy*R*.2);c.lineTo(MAG.x+ux*R*.3,MAG.y+uy*R*.3);c.stroke();
+  c.strokeStyle='#c9a24a';c.lineWidth=R*.22;c.beginPath();c.moveTo(hx,hy);c.lineTo(hx+ux*R*.22,hy+uy*R*.22);c.stroke();
+  c.strokeStyle='#b8902e';c.lineWidth=R*.1;c.beginPath();c.arc(lx,ly,R,0,TAU);c.stroke();c.strokeStyle='#e8c870';c.lineWidth=R*.03;c.beginPath();c.arc(lx,ly,R*.96,0,TAU);c.stroke();c.restore();}
+function huntMode(){const any=potCount()>0||decoUV('logs');if(!any){toast('Bug hunt',save.mode==='garden'?'You need a flower pot or a log pile to look under. Find them in the shop and by the shed':'Put out a log pile from the shed to look under');return;}
+  HMODE.on=1;HMODE.t=performance.now();toastNow('Bug hunt','Tap a flower pot or the log pile to look underneath',4500);
+  if(!save.magTip){save.magTip=1;persist();setTimeout(()=>toast('Tip','Drag the magnifying glass up from the dock to look closer at anything, even the castle'),4200);}}
+function huntPick(x,y){if(!HMODE.on)return false;if(performance.now()-HMODE.t>30000){HMODE.on=0;return false;}HMODE.on=0;
+  const j=potAt(x,y);if(j>=0){openHunt('pot'+j);return true;}if(decoAt(x,y)==='logs'){openHunt('logs');return true;}return false;}
+function huntRings(c){if(!HMODE.on)return;if(performance.now()-HMODE.t>30000){HMODE.on=0;return;}const p=.5+.5*Math.sin(performance.now()/260),ring=(x,y,w)=>{if(!inView(x,40*SC))return;const sx=x-camS;
+    c.strokeStyle=`rgba(255,226,140,${.55+.4*p})`;c.lineWidth=2.2;c.setLineDash([6,5]);ell(c,sx,y+1*SC,(w+3*p)*SC,(w*.3+1*p)*SC,0);c.stroke();c.setLineDash([]);};
+  for(let j=0;j<potCount();j++){const q=potXY(j);ring(q.x,q.y,22);}const lq=decoXY('logs');if(lq)ring(lq.x,lq.y,30);}
+function openHunt(spot){HMODE.on=0;if(spot!=='logs'&&!/^pot\d$/.test(spot))spot=potCount()>0?'pot0':'logs';ACT.kind='hunt';$('huntS').hidden=false;startHunt(spot);}
+function startHunt(spot){ACT.spot=spot;$('huntFind').hidden=true;const logs=spot==='logs',c=actSize('huntCv'),w=ACT.w,h=ACT.h;ACT.bg=huntBG(logs?'logs':'pot',w,h);
+  const st=huntStock(spot),R=st.R,done=huntLog().f[spot]||[];ACT.cr=[];
+  for(const id of st.ids){let x,y,tries=0;do{x=w*(.16+R()*.68);y=h*(.22+R()*.62);tries++;}while(tries<30&&ACT.cr.some(q=>Math.hypot(q.x-x,q.y-y)<w*.24));
+    const f=done.includes(id);ACT.cr.push({id,x,y,a:R()*TAU,t:R()*9,dw:0,found:f,curl:false,ox:x,oy:y,k:w/360*(id==='snail'||id==='slug'?.8:1)});}
+  ACT.lens={x:w*.5,y:h*.42,tx:w*.5,ty:h*.42,fx:w*.62,fy:h*.85};ACT.fx=[];ACT.moved=0;$('huntTitle').textContent=logs?'Under the log pile':'Under the flowerpot';
+  const left=ACT.cr.filter(q=>!q.found).length;
+  $('huntSub').textContent=!ACT.cr.length?'Move the magnifying glass around. Nothing seems to be living under this one today.':!left?'You’ve already found everything under here today. Try somewhere else, or come back tomorrow.':'Hold the handle and move the magnifying glass to search the soil.';
   if(!ACT.on){ACT.on=true;ACT.last=0;ACT.raf=requestAnimationFrame(actLoop);}c.clearRect(0,0,w,h);}
 function huntBG(spot,w,h){const cv=document.createElement('canvas'),r=Math.min(2,window.devicePixelRatio||1);cv.width=w*r;cv.height=h*r;const c=cv.getContext('2d');c.scale(r,r);const R=mulberry32(Math.floor(Math.random()*1e6));
   c.fillStyle=spot==='slab'?'#4a3a28':'#35271a';c.fillRect(0,0,w,h);
@@ -3789,27 +3819,28 @@ function huntFrame(dt){const c=ACT.cv.getContext('2d'),w=ACT.w,h=ACT.h,L0=ACT.le
   c.save();c.beginPath();c.arc(L0.x,L0.y,R,0,TAU);c.clip();c.translate(L0.x,L0.y);c.scale(M,M);c.translate(-L0.x,-L0.y);c.drawImage(ACT.bg,0,0,w,h);for(const q of ACT.cr)huntCritter(c,q);c.restore();
   const vg=c.createRadialGradient(L0.x,L0.y,R*.7,L0.x,L0.y,R);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,0.35)');c.fillStyle=vg;c.beginPath();c.arc(L0.x,L0.y,R,0,TAU);c.fill();
   c.strokeStyle='rgba(255,255,255,0.35)';c.lineWidth=3;c.beginPath();c.arc(L0.x,L0.y,R*.78,Math.PI*1.1,Math.PI*1.45);c.stroke();
-  const hx=L0.x+R*.72,hy=L0.y+R*.72;c.strokeStyle='#5a3a20';c.lineWidth=R*.2;c.lineCap='round';c.beginPath();c.moveTo(hx+R*.18,hy+R*.18);c.lineTo(hx+R*.9,hy+R*.9);c.stroke();
-  c.strokeStyle='#c9a24a';c.lineWidth=R*.22;c.beginPath();c.moveTo(hx,hy);c.lineTo(hx+R*.2,hy+R*.2);c.stroke();
+  {const a=Math.atan2((L0.fy||L0.y+R*1.5)-L0.y,(L0.fx||L0.x+R*.4)-L0.x),ux=Math.cos(a),uy=Math.sin(a),hx=L0.x+ux*R,hy=L0.y+uy*R;c.strokeStyle='#5a3a20';c.lineWidth=R*.22;c.lineCap='round';c.beginPath();c.moveTo(hx+ux*R*.2,hy+uy*R*.2);c.lineTo(hx+ux*R*1.15,hy+uy*R*1.15);c.stroke();
+  c.strokeStyle='#c9a24a';c.lineWidth=R*.24;c.beginPath();c.moveTo(hx,hy);c.lineTo(hx+ux*R*.22,hy+uy*R*.22);c.stroke();}
   c.strokeStyle='#b8902e';c.lineWidth=R*.12;c.beginPath();c.arc(L0.x,L0.y,R,0,TAU);c.stroke();c.strokeStyle='#e8c870';c.lineWidth=R*.035;c.beginPath();c.arc(L0.x,L0.y,R*.96,0,TAU);c.stroke();
   for(const f of ACT.fx){f.t+=dt;c.strokeStyle=`rgba(255,226,140,${Math.max(0,1-f.t*1.6)})`;c.lineWidth=2;c.beginPath();c.arc(f.x,f.y,10+f.t*60,0,TAU);c.stroke();}ACT.fx=ACT.fx.filter(f=>f.t<.7);}
-function huntGot(q){q.found=true;ACT.fx.push({x:q.x,y:q.y,t:0});const fresh=discover(q.id,HPLACE[ACT.spot]);actFind('huntFind',q.id,fresh);
-  const n=ACT.cr.filter(x=>x.found).length,t=ACT.cr.length;$('huntSub').textContent=n>=t?`You found all ${t}! Put it back gently so they can hide again.`:`Found ${n} of ${t}. Keep looking.`;}
-{const cv=$('huntCv'),mv=e=>{if(ACT.kind!=='hunt')return;ACT.moved=1;const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top,R=ACT.w*.2;ACT.lens.tx=clamp(x-R*.62,R*.3,ACT.w-R*.3);ACT.lens.ty=clamp(y-R*.62,R*.3,ACT.h-R*.3);};
+function huntGot(q){q.found=true;ACT.fx.push({x:q.x,y:q.y,t:0});const lg=huntLog();(lg.f[ACT.spot]=lg.f[ACT.spot]||[]).push(q.id);const fresh=discover(q.id,HPLACE[ACT.spot==='logs'?'logs':'pot']);actFind('huntFind',q.id,fresh);
+  const left=ACT.cr.filter(x=>!x.found).length;$('huntSub').textContent=!left?'That’s everything under here. Put it back gently so they can hide again.':'Keep looking. There’s something else under here.';}
+{const cv=$('huntCv'),mv=e=>{if(ACT.kind!=='hunt')return;ACT.moved=1;const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top,R=ACT.w*.2;ACT.lens.fx=x;ACT.lens.fy=y;ACT.lens.tx=clamp(x-R*.38,R*.15,ACT.w-R*.15);ACT.lens.ty=clamp(y-R*1.55,R*.15,ACT.h-R*.15);};
   cv.addEventListener('pointerdown',e=>{e.preventDefault();try{cv.setPointerCapture(e.pointerId);}catch(_){}mv(e);});cv.addEventListener('pointermove',e=>{if(e.buttons||e.pointerType==='touch')mv(e);});}
-$('huntDone').onclick=()=>{actStop();$('huntS').hidden=true;AU.burst(.2,300,.6,.1,0);certSoon(900);};
+$('huntDone').onclick=()=>{persist();actStop();$('huntS').hidden=true;AU.burst(.2,300,.6,.1,0);certSoon(900);};
 /* ---------- pond dipping: sweep the net through the water, then see what's in the tray */
 const DIPW={newt:[5,['spring','summer']],boatman:[6,['spring','summer','autumn']],lesserboatman:[6],nymph:[5],pondsnail:[6],tadpole:[7,['spring']],caddis:[5]};
 const DSPEED={newt:9,boatman:34,lesserboatman:26,nymph:5,pondsnail:1.5,tadpole:16,caddis:3};
-function openDip(){if((PD.ice||0)>.5){toast('Pond dipping','The pond is frozen over. Try again when it thaws');return;}ACT.kind='dip';$('dipS').hidden=false;startDip();}
-function startDip(){ACT.phase='sweep';ACT.dist=0;ACT.full=0;$('dipFind').hidden=true;const c=actSize('dipCv'),w=ACT.w,h=ACT.h;ACT.need=w*4.2;ACT.net={x:w*.5,y:h*.45,px:w*.5,py:h*.45};ACT.cr=[];ACT.fx=[];
+function dipLog(){const k=huntDay();if(!save.dips||save.dips.d!==k)save.dips={d:k,n:0};return save.dips;}
+function openDip(){if((PD.ice||0)>.5){toast('Pond dipping','The pond is frozen over. Try again when it thaws');return;}if(dipLog().n>=4){toast('Pond dipping','The pond creatures need a rest. Try again tomorrow');return;}ACT.kind='dip';$('dipS').hidden=false;startDip();}
+function startDip(){if(dipLog().n>=4){$('dipSub').textContent='That’s enough dipping for today. The pond creatures need a rest.';$('dipAgain').hidden=true;return;}ACT.phase='sweep';ACT.dist=0;ACT.full=0;$('dipFind').hidden=true;const c=actSize('dipCv'),w=ACT.w,h=ACT.h;ACT.need=w*4.2;ACT.net={x:w*.5,y:h*.4,fx:w*.6,fy:h*.4+w*.24};ACT.cr=[];ACT.fx=[];
   const R=mulberry32(Math.floor(Math.random()*1e6));ACT.weed=[];for(let i=0;i<9;i++)ACT.weed.push({x:R()*w,y:R()*h,len:40+R()*70,a:R()*TAU,ph:R()*TAU});ACT.duck=[];for(let i=0;i<70;i++)ACT.duck.push({x:R()*w,y:R()*h,s:1+R()*1.6});
   $('dipSub').textContent='Sweep the net slowly back and forth through the water.';$('dipLift').hidden=false;$('dipLift').disabled=true;$('dipAgain').hidden=true;
   if(!ACT.on){ACT.on=true;ACT.last=0;ACT.raf=requestAnimationFrame(actLoop);}c.clearRect(0,0,w,h);}
 function dipLift(){const w=ACT.w,h=ACT.h,W2={};for(const id in DIPW){const[wt,se]=DIPW[id];if(!se||se.includes(SEASON)||(id==='tadpole'&&SEASON==='summer'&&(S.day%3)===0))W2[id]=wt;}
-  const n=1+Math.round(Math.min(1,ACT.dist/ACT.need)*(SEASON==='winter'?1.6:2.6)+Math.random()*.6),ids=actPick(W2,n);ACT.phase='tray';ACT.cr=[];
+  const full=ACT.dist>=ACT.need,r=Math.random(),n=r<(full?.25:.45)?0:1+(full&&Math.random()<(SEASON==='winter'?.1:.3)?1:0),ids=actPick(W2,n);ACT.phase='tray';ACT.cr=[];dipLog().n++;persist();
   for(const id of ids){const many=id==='tadpole'?3:1;for(let j=0;j<many;j++){let x,y,tries=0;do{x=rand(w*.2,w*.8);y=rand(h*.24,h*.78);tries++;}while(tries<30&&ACT.cr.some(q=>Math.hypot(q.x-x,q.y-y)<w*.15));ACT.cr.push({id,x,y,a:rand(0,TAU),t:rand(0,9),found:false,k:w/360*(id==='tadpole'?1.3:1.5),grp:j});}}
-  $('dipSub').textContent=ids.length===1?'One creature in the tray. Tap it to find out what it is.':`${ids.length} kinds of creature in the tray. Tap each one to find out what it is.`;$('dipLift').hidden=true;$('dipAgain').hidden=false;AU.burst(.4,240,.5,.2,0);}
+  $('dipSub').textContent=!ids.length?'Just pondweed and a bit of mud this time. Tip it back and try again.':ids.length===1?'Something in the tray! Tap it to find out what it is.':'Two kinds of creature in the tray. Tap each one to find out what it is.';$('dipLift').hidden=true;$('dipAgain').hidden=false;AU.burst(.4,240,.5,.2,0);}
 function dipFrame(dt){const c=ACT.cv.getContext('2d'),w=ACT.w,h=ACT.h,t=performance.now()/1000;c.clearRect(0,0,w,h);
   if(ACT.phase==='sweep'){const g=c.createLinearGradient(0,0,0,h);g.addColorStop(0,'#3a4a2a');g.addColorStop(1,'#26321c');c.fillStyle=g;c.fillRect(0,0,w,h);
     c.globalCompositeOperation='lighter';for(let i=0;i<6;i++){const x=(Math.sin(t*.3+i*1.7)*.5+.5)*w,y=(Math.cos(t*.23+i*2.3)*.5+.5)*h,r=w*.18,gg=c.createRadialGradient(x,y,0,x,y,r);gg.addColorStop(0,'rgba(120,150,80,0.12)');gg.addColorStop(1,'rgba(120,150,80,0)');c.fillStyle=gg;c.fillRect(x-r,y-r,r*2,r*2);}c.globalCompositeOperation='source-over';
@@ -3818,7 +3849,7 @@ function dipFrame(dt){const c=ACT.cv.getContext('2d'),w=ACT.w,h=ACT.h,t=performa
     const st=Math.min(1,ACT.dist/ACT.need);for(let i=0;i<5;i++){const x=(Math.sin(i*2.1+t*.2)*.4+.5)*w,y=(Math.cos(i*1.6+t*.17)*.4+.5)*h,r=w*.26,mg=c.createRadialGradient(x,y,0,x,y,r);mg.addColorStop(0,`rgba(96,76,44,${.08+st*.3})`);mg.addColorStop(1,'rgba(96,76,44,0)');c.fillStyle=mg;c.fillRect(x-r,y-r,r*2,r*2);}
     c.fillStyle='rgba(150,190,70,0.85)';for(const d of ACT.duck){ell(c,d.x,d.y,d.s,d.s*.8,0);c.fill();}
     for(const f of ACT.fx){f.t+=dt;c.strokeStyle=`rgba(220,235,210,${Math.max(0,.5-f.t*.6)})`;c.lineWidth=1.2;ell(c,f.x,f.y,6+f.t*36,(6+f.t*36)*.7,0);c.stroke();}ACT.fx=ACT.fx.filter(f=>f.t<.9);
-    const N=ACT.net,R=w*.15;c.strokeStyle='#7a6a4a';c.lineWidth=7;c.lineCap='round';c.beginPath();c.moveTo(N.x+R*.7,N.y+R*.7);c.lineTo(w+30,h+30);c.stroke();
+    const N=ACT.net,R=w*.15,pa=Math.atan2(N.fy-N.y,N.fx-N.x),pu=Math.cos(pa),pv=Math.sin(pa);c.strokeStyle='#7a6a4a';c.lineWidth=7;c.lineCap='round';c.beginPath();c.moveTo(N.x+pu*R,N.y+pv*R);c.lineTo(N.x+pu*w*1.6,N.y+pv*w*1.6);c.stroke();
     c.save();c.beginPath();c.arc(N.x,N.y,R,0,TAU);c.clip();c.fillStyle='rgba(230,235,220,0.12)';c.fillRect(N.x-R,N.y-R,R*2,R*2);c.strokeStyle='rgba(240,240,230,0.35)';c.lineWidth=.8;for(let i=-R;i<=R;i+=5){c.beginPath();c.moveTo(N.x+i,N.y-R);c.lineTo(N.x+i+R,N.y+R);c.moveTo(N.x+i,N.y-R);c.lineTo(N.x+i-R,N.y+R);c.stroke();}c.restore();
     c.strokeStyle='#c8ccc8';c.lineWidth=3.2;c.beginPath();c.arc(N.x,N.y,R,0,TAU);c.stroke();
     if(st>=.35&&$('dipLift').disabled){$('dipLift').disabled=false;}if(st>=1&&!ACT.full){ACT.full=1;$('dipSub').textContent='The net feels heavy. Lift it out and see what you caught!';}
@@ -3834,7 +3865,7 @@ function dipFrame(dt){const c=ACT.cv.getContext('2d'),w=ACT.w,h=ACT.h,t=performa
     if(q.found&&q.grp===0){c.font='600 12px ui-rounded,-apple-system,sans-serif';c.textAlign='center';c.fillStyle='rgba(30,40,30,0.85)';c.fillText(critName(q.id),q.x,q.y+(BYID[q.id]?CRIT[q.id].len*.5*q.k:14)+14);}}
   for(const f of ACT.fx){f.t+=dt;c.strokeStyle=`rgba(255,214,120,${Math.max(0,1-f.t*1.6)})`;c.lineWidth=2;c.beginPath();c.arc(f.x,f.y,8+f.t*50,0,TAU);c.stroke();}ACT.fx=ACT.fx.filter(f=>f.t<.7);}
 {const cv=$('dipCv'),pos=e=>{const r=cv.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top};};
-  const mv=e=>{if(ACT.kind!=='dip'||ACT.phase!=='sweep')return;const p=pos(e),N=ACT.net,nx=clamp(p.x-ACT.w*.08,0,ACT.w),ny=clamp(p.y-ACT.w*.08,0,ACT.h),d=Math.hypot(nx-N.x,ny-N.y);N.x=nx;N.y=ny;ACT.dist+=Math.min(d,60);if(d>6&&Math.random()<.35)ACT.fx.push({x:nx,y:ny,t:0});if(d>14&&Math.random()<.06)AU.burst(.05,500+Math.random()*300,.5,.12,0);};
+  const mv=e=>{if(ACT.kind!=='dip'||ACT.phase!=='sweep')return;const p=pos(e),N=ACT.net,R=ACT.w*.15,nx=clamp(p.x-R*.45,0,ACT.w),ny=clamp(p.y-R*1.75,0,ACT.h),d=Math.hypot(nx-N.x,ny-N.y);N.x=nx;N.y=ny;N.fx=p.x;N.fy=p.y;ACT.dist+=Math.min(d,60);if(d>6&&Math.random()<.35)ACT.fx.push({x:nx,y:ny,t:0});if(d>14&&Math.random()<.06)AU.burst(.05,500+Math.random()*300,.5,.12,0);};
   cv.addEventListener('pointerdown',e=>{e.preventDefault();try{cv.setPointerCapture(e.pointerId);}catch(_){}if(ACT.kind!=='dip')return;
     if(ACT.phase==='tray'){const p=pos(e);let best=null,bd=1e9;for(const q of ACT.cr){const d=Math.hypot(q.x-p.x,q.y-p.y);if(d<bd){bd=d;best=q;}}
       if(best&&bd<Math.max(26,CRIT[best.id].len*.6*best.k)){const fresh=!best.found&&discover(best.id,'in the pond net');for(const q of ACT.cr)if(q.id===best.id)q.found=true;ACT.fx.push({x:best.x,y:best.y,t:0});actFind('dipFind',best.id,fresh);
@@ -3868,7 +3899,7 @@ $('giftGo').onclick=async()=>{if(!giftReady()||!GIFT.item||GIFT.busy)return;cons
   catch(e){$('giftCost').textContent=e.code==='offline'?'No connection. Try again when you’re online.':(e.message||'Something went wrong')+'. Try again in a minute.';}
   finally{GIFT.busy=false;$('giftGo').disabled=!GIFT.item;}};
 // on arriving in a garden: anything waiting?
-async function giftCheck(){if(!giftReady())return;const id=CURG.id;try{const r=await gh('GET',`/contents/gifts/${id}`);if(r.status!==200)return;const list=(await r.json()).filter(f=>f.type==='file'&&f.name.endsWith('.json'));
+async function giftCheck(){if(!giftReady())return;const id=CURG.id;albumList().then(l=>albumN(l.length)).catch(()=>{});try{const r=await gh('GET',`/contents/gifts/${id}`);if(r.status!==200)return;const list=(await r.json()).filter(f=>f.type==='file'&&f.name.endsWith('.json'));
   const seen=save.giftsSeen||[];for(const f of list.slice(0,6)){if(seen.includes(f.name)||GIFT.q.some(q=>q.f.name===f.name))continue;const fr=await gh('GET',`/contents/gifts/${id}/${f.name}`);if(fr.status!==200)continue;
     try{const d=JSON.parse(b64d((await fr.json()).content));if(d&&(d.kind==='seeds'&&PL[d.item]||d.kind==='hat'&&HATS[d.item]))GIFT.q.push({f,d,g:id});}catch(e){}}
   giftNext();}catch(e){}}
@@ -3895,7 +3926,8 @@ $('gOpenGo').onclick=()=>{const q=GIFT.cur;if(!q)return;if(!GIFT.open){GIFT.open
     gh('DELETE',`/contents/gifts/${q.g}/${q.f.name}`,{message:'Gift opened',sha:q.f.sha}).catch(()=>{});return;}
   $('gOpenS').hidden=true;GIFT.cur=null;setTimeout(giftNext,600);};
 /* ---------- the family photo album */
-const ALB={list:null,likes:null,sha:null,urls:{},shown:16,busy:false};
+const ALB={list:null,likes:null,sha:null,urls:{},shown:16,busy:false,n:+(localStorage.getItem('hedgerow-album-n')||0)};
+function albumN(n){ALB.n=n;try{localStorage.setItem('hedgerow-album-n',String(n));}catch(e){}}
 const albMine=p=>CURG&&(p.g===CURG.id||CURG.id===SHOWBOSS);
 async function albumList(){const r=await gh('GET','/contents/album');if(r.status===404)return[];if(r.status!==200)throw famErr('http','GitHub said '+r.status);
   return(await r.json()).filter(f=>f.type==='file'&&/\.jpe?g$/i.test(f.name)).map(f=>{const m=f.name.match(/^(\d+)_([\w-]+)\.jpe?g$/i);return{name:f.name,sha:f.sha,ts:m?+m[1]:0,g:m?m[2]:''};}).sort((a,b)=>b.ts-a.ts);}
@@ -3907,16 +3939,16 @@ const hearts=(p,lk)=>((lk||ALB.likes||{likes:{}}).likes[p.name]||[]).filter(g=>g
 function albumWeek(list,lk){const wk=Date.now()-7*864e5;let best=null,bn=0;for(const p of list){if(p.ts<wk)continue;const n=hearts(p,lk);if(n>bn){bn=n;best=p;}}return best;}
 async function albumAdd(){if(!photoCv||!giftReady())return;const s=Math.min(1,900/Math.max(photoCv.width,photoCv.height)),cv=document.createElement('canvas');cv.width=Math.round(photoCv.width*s);cv.height=Math.round(photoCv.height*s);
   cv.getContext('2d').drawImage(photoCv,0,0,cv.width,cv.height);const name=`${Date.now()}_${CURG.id}.jpg`;
-  const r=await gh('PUT',`/contents/album/${name}`,{message:`A photo from ${CURG.name}`,content:cv.toDataURL('image/jpeg',.74).split(',')[1]});if(r.status!==201&&r.status!==200)throw famErr('http','GitHub said '+r.status);ALB.list=null;save.photos=(save.photos||0)+1;persist();return name;}
+  const r=await gh('PUT',`/contents/album/${name}`,{message:`A photo from ${CURG.name}`,content:cv.toDataURL('image/jpeg',.74).split(',')[1]});if(r.status!==201&&r.status!==200)throw famErr('http','GitHub said '+r.status);ALB.list=null;albumN(ALB.n+1);save.photos=(save.photos||0)+1;persist();return name;}
 async function albumHeart(p,btn){if(!giftReady()||ALB.busy)return;ALB.busy=true;btn.disabled=true;
   try{for(let i=0;i<3;i++){const lk=await albumLikes(),arr=lk.likes[p.name]||[],me=CURG.id,on=arr.includes(me);lk.likes[p.name]=on?arr.filter(g=>g!==me):arr.concat([me]);
       const body={message:on?'Took back a heart':'A heart for a photo',content:b64e(JSON.stringify(lk))};if(ALB.sha)body.sha=ALB.sha;const r=await gh('PUT','/contents/album.json',body);
       if(r.status===200||r.status===201){ALB.sha=(await r.json()).content.sha;if(!on)AU.burst(.16,1760,1.2,.08,0);break;}if(r.status!==409&&r.status!==422)throw famErr('http','GitHub said '+r.status);}}
   catch(e){toast('Family album',e.code==='offline'?'No connection':'That didn’t work. Try again in a minute');}finally{ALB.busy=false;renderAlbum();}}
-async function albumDel(p){if(!albMine(p)||!confirmDel(p))return;try{const r=await gh('DELETE',`/contents/album/${p.name}`,{message:'Removed a photo',sha:p.sha});if(r.status===200||r.status===404){ALB.list=ALB.list.filter(x=>x!==p);}}catch(e){toast('Family album','That didn’t work. Try again in a minute');}renderAlbum();}
+async function albumDel(p){if(!albMine(p)||!confirmDel(p))return;try{const r=await gh('DELETE',`/contents/album/${p.name}`,{message:'Removed a photo',sha:p.sha});if(r.status===200||r.status===404){ALB.list=ALB.list.filter(x=>x!==p);albumN(ALB.list.length);}}catch(e){toast('Family album','That didn’t work. Try again in a minute');}renderAlbum();}
 function confirmDel(p){const b=document.querySelector(`[data-del="${p.name}"]`);if(b&&b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='Remove it?';setTimeout(()=>{if(b.isConnected){b.dataset.sure='';b.textContent='Remove';}},3000);return false;}return true;}
 async function openAlbum(){if(!giftReady()){toast('Family album','The family album needs the family village');return;}closeMenu();$('albumS').hidden=false;$('albumBig').hidden=true;ALB.shown=16;$('albumSub').textContent='Opening the album…';$('albumGrid').innerHTML='';
-  try{const[l]=await Promise.all([albumList(),albumLikes()]);ALB.list=l;renderAlbum();}catch(e){$('albumSub').textContent=e.code==='offline'?'No connection. Try again when you’re online.':(e.message||'Something went wrong')+'. Try again in a minute.';}}
+  try{const[l]=await Promise.all([albumList(),albumLikes()]);ALB.list=l;albumN(l.length);renderAlbum();}catch(e){$('albumSub').textContent=e.code==='offline'?'No connection. Try again when you’re online.':(e.message||'Something went wrong')+'. Try again in a minute.';}}
 function renderAlbum(){const list=ALB.list||[],grid=$('albumGrid');grid.innerHTML='';const pw=albumWeek(list);
   $('albumSub').textContent=list.length?`${list.length} photo${list.length===1?'':'s'} from the village. Give your favourites a heart. The most loved photo wins a rosette at the garden show.`:'No photos yet. Take a photo from the menu and add it to the album.';
   for(const p of list.slice(0,ALB.shown)){const t=document.createElement('div');t.className='aph'+(p===pw?' pow':'');const im=document.createElement('img');im.alt=`Photo from ${gname(p.g)}`;t.appendChild(im);
@@ -4700,7 +4732,7 @@ function update(dt){
   for(let i=S.birds.length-1;i>=0;i--)if(S.birds[i].dead){if(S.sel===S.birds[i])S.sel=null;S.birds.splice(i,1);}
   if(E&&E.night>.6&&!S.nightToast&&!SPEEDS[S.speed].live){S.nightToast=true;toast('Night','The garden goes quiet');}
   if(E&&E.night<.2)S.nightToast=false;
-  if(E){updOwl(dt);updFox(dt);updHog(dt);updBadger(dt);updBats(dt);updWorms(dt);updNest(dt);updBed(dt);updWild(dt);updDecoLife(dt);updFish(dt);updPondLife(dt);updVeg(dt);updMouse(dt);gnomeTick();updRare(dt);updRegatta(dt);updSky(dt);}
+  if(E){updOwl(dt);updFox(dt);updHog(dt);updBadger(dt);updBats(dt);updWorms(dt);updNest(dt);updBed(dt);updWild(dt);updDecoLife(dt);updFish(dt);updPondLife(dt);updVeg(dt);updMouse(dt);gnomeTick();liftTick();updRare(dt);updRegatta(dt);updSky(dt);}
   S.hawkCool-=dt;if(!S.hawk&&S.hawkCool<=0&&activity(S.time)>.4&&liveCount()>=5&&Math.random()<dt/90){spawnHawk();S.hawkCool=rand(170,300);}
   updHawk(dt);updParts(dt);updPrecip(dt);stormTick(dt);
   // sounds
@@ -4828,6 +4860,7 @@ function render(){
   if(S.sel&&!S.sel.dead&&cardOpen){const b=S.sel,r=15*b.k/1.25+6*SC;c.strokeStyle='rgba(233,185,47,0.95)';c.lineWidth=1.6*SC;c.setLineDash([4*SC,3*SC]);c.lineDashOffset=-S.T*12*SC;ell(c,b.cx,b.cy,r,r,0);c.stroke();c.setLineDash([]);}
   stormOverlay(c);
   SCR();flashOverlay(c);
+  c.setTransform(DPR,0,0,DPR,0,0);huntRings(c);drawMag(c);
 }
 
 /* ================================================================
@@ -4846,7 +4879,7 @@ function refill(k,quiet){
   else if(k==='feedfish'){if(page()!==2&&camMax>0)goPage(2);feedFish();}
   else if(k==='veg'){openVeg();}
   else if(k==='fish'){openFish();}
-  else if(k==='hunt'){openHunt();}
+  else if(k==='hunt'){if(performance.now()-MAG.end<500)return;huntMode();}
   else if(k==='dip'){if(page()!==2&&camMax>0)goPage(2);openDip();}
   else if(k==='bath'){ST.bath.level=1;ST.bath.frozen=false;S.frost=Math.min(S.frost,.4);for(let i=0;i<4;i++)setTimeout(()=>ripple(G.bath.x+rand(-25,25)*SC,G.bath.rim+rand(-3,3)*SC,18),i*120);AU.burst(.7,700,.6,.06,panOf(G.bath.x));}
   for(const p of S.parts)if(p.t==='throw'&&p.k<0){p.x=p.x0;p.y=p.y0;}
@@ -4874,10 +4907,10 @@ cv.addEventListener('pointerdown',e=>{e.preventDefault();if(!started)return;AU.r
   Object.assign(drag,{id:e.pointerId,x0:e.clientX,y0:e.clientY,lx:e.clientX,c0:cam,moved:false,fired:0,vx:0,lt:performance.now(),seen:performance.now()});try{cv.setPointerCapture(e.pointerId);}catch(_){}
   clearTimeout(drag.lp);drag.lp=0;const wx=e.clientX+cam,wy=e.clientY,pj0=potAt(wx,wy),pj=pj0<0&&gnomeAt(wx,wy)?'g':pj0<0&&decoAt(wx,wy)?'d:'+decoAt(wx,wy):pj0;
   if(pj0<0&&typeof pj!=='string'&&showBoss()&&shedDoorAt(wx,wy))drag.lp=setTimeout(()=>{drag.lp=0;if(drag.id===null||drag.moved)return;drag.fired=1;AU.burst(.3,1800,1.2,.1,0);showAsk();},1400);
-  if(typeof pj==='string'||pj>=0)drag.lp=setTimeout(()=>{drag.lp=0;if(drag.id===null||drag.moved)return;const q=potXY(pj);potLift={j:pj,dx:q.x-wx,dy:q.y-wy};if(typeof pj==='number')dropSlots(RT[NPLOT+pj]);
+  if(typeof pj==='string'||pj>=0)drag.lp=setTimeout(()=>{drag.lp=0;if(drag.id===null||drag.moved)return;const q=potXY(pj);potLift={j:pj,dx:q.x-wx,dy:q.y-wy,sx:e.clientX,sy:e.clientY,edge:0};if(typeof pj==='number')dropSlots(RT[NPLOT+pj]);
     AU.burst(.18,420,.6,.04,panOf(q.x));try{if(navigator.vibrate)navigator.vibrate(12);}catch(_){}},420);},{passive:false});
 cv.addEventListener('pointermove',e=>{if(e.pointerId!==drag.id)return;drag.seen=performance.now();const dx=e.clientX-drag.x0,dy=e.clientY-drag.y0;
-  if(potLift){movePot(potLift.j,e.clientX+cam+potLift.dx,e.clientY+potLift.dy);return;}
+  if(potLift){potLift.sx=e.clientX;potLift.sy=e.clientY;movePot(potLift.j,e.clientX+cam+potLift.dx,e.clientY+potLift.dy);return;}
   if(drag.lp&&Math.hypot(dx,dy)>9){clearTimeout(drag.lp);drag.lp=0;}
   if(!drag.moved&&camMax>0&&Math.abs(dx)>10&&Math.abs(dx)>Math.abs(dy)*1.1)drag.moved=true;
   if(drag.moved){cam=clamp(drag.c0-dx,0,camMax);camT=cam;const now=performance.now(),dtm=Math.max(8,now-drag.lt);drag.vx=lerp(drag.vx,(e.clientX-drag.lx)/dtm,.6);drag.lx=e.clientX;drag.lt=now;}});
@@ -4892,9 +4925,10 @@ window.addEventListener('pointerup',e=>{if(e.pointerId===drag.id&&e.target!==cv)
 document.addEventListener('visibilitychange',()=>{if(document.hidden)dropDrag();});window.addEventListener('blur',dropDrag);
 function goPage(p){p=clamp(p,0,NPAGE-1);camT=pageCam(p);if(p&&!save.swiped){save.swiped=true;persist();}
   if(p===1&&!save.pondTip&&camMax>0){save.pondTip=1;setTimeout(()=>toast('Tip','Swipe on for the pond and veg patch'),5200);}
-  if(p===1&&!save.potTip&&potCount()>0){save.potTip=1;setTimeout(()=>toast('Tip','Press and hold a pot to move it around the lawn'),1600);}updateNav(true);}
+  if(p===1&&!save.potTip&&potCount()>0){save.potTip=1;setTimeout(()=>toast('Tip','Press and hold a pot to move it. Hold it at the edge of the screen to carry it to another page'),1600);}updateNav(true);}
 function tapAt(x,y){
   tapGuard=performance.now();
+  if(huntPick(x,y))return;
   const b=hitBird(x,y);if(b){identify(b.sp.id,b,x,y);return;}
   if(S.owl&&Math.hypot(x-S.owl.x,y-(S.owl.y-28*SC))<32*SC){identify('owl',S.owl,x,y);return;}
   if(S.fox&&Math.hypot(x-S.fox.x,y-(S.fox.y-16*SC))<44*SC){identify('fox',S.fox,x,y);return;}
@@ -4938,7 +4972,7 @@ let navPage=-1,navWide=null;
 function updateNav(force){
   const p=page(),wide=camMax<=0;if(!force&&p===navPage&&wide===navWide)return;navPage=p;navWide=wide;
   $('edgeR').hidden=wide||p>=NPAGE-1;$('edgeL').hidden=wide||p<=0;dockEl.classList.toggle('wide',wide);
-  dockEl.querySelectorAll('.food').forEach(b=>{b.hidden=(wide?(b.dataset.p==='1'&&b.dataset.st==='ground'):+b.dataset.p!==p);});
+  dockEl.querySelectorAll('.food').forEach(b=>{b.hidden=(wide?((b.dataset.p==='1'&&b.dataset.st==='ground')||(b.dataset.st==='hunt'&&b.dataset.p!=='1')):+b.dataset.p!==p);});
 }
 $('edgeR').onclick=()=>{AU.resume();goPage(page()+1);};$('edgeL').onclick=()=>{AU.resume();goPage(page()-1);};
 // On-screen controls act when the finger lifts instead of waiting for the phone to make a click. Phones drop that
@@ -4991,6 +5025,8 @@ soundSw.onclick=()=>{AU.init();AU.unlock();AU.setOn(!AU.on);setSoundIcon();persi
 function setPace(i){S.speed=i;if(SPEEDS[i].live){S.time=realHours();if(save.mode!=='garden'&&SEASON!==realSeason())setSeason(realSeason());}updateHud();syncMenu();persist();}
 $('clockBtn').onclick=()=>setPace(S.speed===0?1:0);
 $('wxBtn').onclick=()=>{let i=WX_ORDER.indexOf(S.wxKey);do{i=(i+1)%WX_ORDER.length;}while(WX_ORDER[i]==='snow'&&!SN.snowOK);S.wxKey=WX_ORDER[i];S.wxHold=S.T+240;S.nextWx=rand(120,200);updateHud();};
+dockEl.querySelectorAll('.food[data-st="hunt"]').forEach(b=>{b.addEventListener('pointerdown',e=>{MAG.id=e.pointerId;MAG.sx=e.clientX;MAG.sy=e.clientY;MAG.btn=b;MAG.on=0;});b.addEventListener('pointermove',magMove);b.addEventListener('pointerup',magEnd);b.addEventListener('pointercancel',magEnd);b.addEventListener('lostpointercapture',magEnd);});
+window.addEventListener('pointermove',magMove);window.addEventListener('pointerup',magEnd);
 dockEl.querySelectorAll('.food').forEach(b=>b.addEventListener('click',()=>{AU.resume();if(!owned(b.dataset.st)){openShop();return;}refill(b.dataset.st);}));
 
 // toasts
@@ -4998,7 +5034,9 @@ const toastEl=$('toast'),toastPic=$('toastPic'),TQ=[];let toastBusy=false;
 function toast(kicker,text,id,sil){if(TQ.length>4)return;TQ.push({kicker,text,id,sil});if(!toastBusy&&started)nextToast();}
 function nextToast(){const t=TQ.shift();if(!t){toastBusy=false;return;}toastBusy=true;$('toastKicker').textContent=t.kicker;$('toastText').textContent=t.text;
   if(t.id){drawPortrait(toastPic,t.id,!t.sil);toastPic.style.display='';toastEl.classList.remove('noimg');}else{toastPic.style.display='none';toastEl.classList.add('noimg');}
-  toastEl.classList.add('show');setTimeout(()=>{toastEl.classList.remove('show');setTimeout(nextToast,420);},3100);}
+  const tok=++toastTok;toastEl.classList.add('show');setTimeout(()=>{if(tok!==toastTok)return;toastEl.classList.remove('show');setTimeout(()=>{if(tok===toastTok)nextToast();},420);},t.dur||3100);}
+// for instructions that answer a tap: shown straight away, ahead of anything waiting
+let toastTok=0;function toastNow(kicker,text,dur){TQ.unshift({kicker,text,dur});if(started)nextToast();}
 function registerVisit(id,silent,x,y,o){
   save.visits++;save.today.n++;const sp2=BYID[id]&&BYID[id].special;
   save.af=(save.af||0)+(BUGS[id]?.5:sp2?1:(.12+.38*foodScore())*(1+.5*plantFrac()));if(save.af>=1){const n=Math.floor(save.af);save.af-=n;earn(n,x,y);}
@@ -5074,7 +5112,7 @@ const SKETCH={};
 function vnoise(x,y,s,seed){const X0=Math.floor(x/s),Y0=Math.floor(y/s),fx=x/s-X0,fy=y/s-Y0,u=fx*fx*(3-2*fx),v=fy*fy*(3-2*fy),h=(a,b)=>hash(a*12.9898+b*78.233+seed);
   return lerp(lerp(h(X0,Y0),h(X0+1,Y0),u),lerp(h(X0,Y0+1),h(X0+1,Y0+1),u),v);}
 const GROUNDED={fox:1,hedgehog:1,badger:1,squirrel:1,palmerston:1,mallard:1,frog:1,woodmouse:1,snail:1,slug:1};
-const ZOOM={heron:1,palmerston:1.05,fox:1,badger:1.06,hedgehog:1.1,squirrel:1,owl:1.05,sparrowhawk:1.1,woodpigeon:1.08,bat:1,moth:.95,bumblebee:.78,peacock:.84,redadmiral:.84,brimstone:.84};
+const ZOOM={kingfisher:1,waxwing:1,redsquirrel:1,owlet:1,hoglet:1,brentgoose:1,swift:1,herringgull:1,heron:1,palmerston:1.05,fox:1,badger:1.06,hedgehog:1.1,squirrel:1,owl:1.05,sparrowhawk:1.1,woodpigeon:1.08,bat:1,moth:.95,bumblebee:.78,peacock:.84,redadmiral:.84,brimstone:.84};
 for(const id in CRIT)ZOOM[id]=1;
 function sketchLayers(id,seen,S0){
   const key=id+(seen?'+':'-')+S0;if(SKETCH[key])return SKETCH[key];
@@ -5151,7 +5189,7 @@ function identify(id,o,x,y){
 const scrim=$('scrim'),card=$('card'),logS=$('log'),menuS=$('menu'),shopS=$('shop'),plantS=$('plantS');let cardOpen=false,logOpen=false,menuOpen=false,shopOpen=false,cardId=null;
 function syncScrim(){scrim.classList.toggle('on',cardOpen||logOpen||menuOpen||shopOpen||plantOpen||decoOpen||!!famOpen);}
 function showSheet(el,on){el.classList.toggle('open',on);el.setAttribute('aria-hidden',on?'false':'true');}
-function openMenu(){$('menuAlbum').hidden=$('menuGift').hidden=!FAM.cfg;syncMenu();menuOpen=true;showSheet(menuS,true);syncScrim();}
+function openMenu(){$('menuGift').hidden=!FAM.cfg;$('menuAlbum').hidden=!FAM.cfg||!(ALB.n>0);syncMenu();menuOpen=true;showSheet(menuS,true);syncScrim();}
 function closeMenu(){menuOpen=false;showSheet(menuS,false);syncScrim();}
 function syncMenu(){
   const g=save.mode==='garden';
@@ -5190,8 +5228,6 @@ function renderShop(){
     row.appendChild(bt);list.appendChild(row);}
   {const row=document.createElement('div');row.className='item';row.innerHTML=`<span class="well2"><svg viewBox="0 0 24 24" aria-hidden="true">${PAINTICON}</svg></span><div><b>Shed paint</b><small>Six colours for the shed by the pond, ${PAINT} acorns a coat. Now ${(SHEDC[save.shed]||SHEDC.green).n.toLowerCase()}.</small></div>`;
     const bt=document.createElement('button');bt.className='buy';bt.textContent='Colours';bt.onclick=()=>{closeShop();openPaint();};row.appendChild(bt);list.appendChild(row);}
-  {const row=document.createElement('div');row.className='item';row.innerHTML=`<span class="well2"></span><div><b>Decorations</b><small>Bunting, solar lights, a bug hotel, a log pile, a wildflower corner, birdbath styles and a Santa hat for the gnome.</small></div>`;const cv=document.createElement('canvas');cv.width=cv.height=92;decoIcon(cv,'bunting','rainbow');row.firstChild.appendChild(cv);
-    const bt=document.createElement('button');bt.className='buy';bt.textContent='Decorate';bt.onclick=()=>{closeShop();openDeco();};row.appendChild(bt);list.appendChild(row);}
   const nf=(save.fish||[]).length;for(const t of FORDER){const F=FISH[t],row=document.createElement('div');row.className='item';
     row.innerHTML=`<span class="well2"><svg viewBox="0 0 24 24" aria-hidden="true">${FISHICON}</svg></span><div><b>${F.name}</b><small>${F.blurb} You have ${nf} fish in the pond, with room for ${FISH_MAX}.</small></div>`;
     const bt=document.createElement('button');bt.className='buy';if(nf>=FISH_MAX){bt.textContent='Pond full';bt.disabled=true;}else{bt.innerHTML=ACORN_SVG+F.price;bt.disabled=a<F.price;bt.setAttribute('aria-label',`Buy a ${F.name.toLowerCase()} for ${F.price} acorns`);bt.onclick=()=>buyFish(t);}
@@ -5356,14 +5392,15 @@ $('camBtn').onclick=()=>{
   c.fillStyle='#2a2b26';c.font=`italic ${Math.round(pw*.046)}px ui-serif, "New York", Georgia, serif`;c.textBaseline='middle';
   c.fillText(names.length?names.join(', '):'The garden, quiet for now',pad2,ph+pad2+bot*.42);
   c.fillStyle='#77786f';c.font=`${Math.round(pw*.032)}px ui-rounded, -apple-system, sans-serif`;
-  c.fillText(`Hedgerow, ${pad(h)}:${pad(m)}`,pad2,ph+pad2+bot*.72);
+  c.fillText(`Hedgerow, ${SEASON}, ${pad(h)}:${pad(m)}`,pad2,ph+pad2+bot*.72);
+  if(CURG&&CURG.name){c.fillStyle='#2a3350';c.textAlign='right';c.font=`${Math.round(pw*.058)}px ${HANDF}`;c.fillText(CURG.name,out.width-pad2,ph+pad2+bot*.6);c.textAlign='left';}
   photoCv=out;{const ab=$('photoAlbum');ab.hidden=!giftReady();ab.disabled=false;ab.textContent='Add to family album';}
   out.toBlob(bl=>{if(!bl)return;photoBlob=bl;if(photoURL)URL.revokeObjectURL(photoURL);photoURL=URL.createObjectURL(bl);$('photoImg').src=photoURL;
     let canShare=false;try{canShare=window.top===window.self&&!!(navigator.canShare&&navigator.canShare({files:[new File([bl],'hedgerow.jpg',{type:'image/jpeg'})]}));}catch(e){}
     $('photoShare').hidden=!canShare;$('photo').classList.add('on');$('photo').setAttribute('aria-hidden','false');},'image/jpeg',.92);
 };
 $('photoShare').onclick=()=>{if(!photoBlob)return;const f=new File([photoBlob],'hedgerow.jpg',{type:'image/jpeg'});navigator.share({files:[f],title:'Hedgerow'}).catch(()=>{});};
-$('menuDeco').onclick=()=>{closeMenu();openDeco();};$('menuAlbum').onclick=()=>openAlbum();$('menuGift').onclick=()=>openGift();
+$('menuAlbum').onclick=()=>openAlbum();$('menuGift').onclick=()=>openGift();
 $('photoAlbum').onclick=async()=>{const b=$('photoAlbum');if(b.disabled)return;b.disabled=true;b.textContent='Adding…';try{await albumAdd();b.textContent='In the family album';toast('Family album','Your photo is in the family album');}catch(e){b.disabled=false;b.textContent=e.code==='offline'?'No connection. Try again':'Try again';}};
 $('photoClose').onclick=()=>{$('photo').classList.remove('on');$('photo').setAttribute('aria-hidden','true');};
 
@@ -5386,7 +5423,7 @@ function startGame(mode){
   started=true;AU.init();AU.unlock();
   enterMode(mode);fairStart();seedBirds();certCheck();certSoon(2600);if(gnomeOn()&&Math.random()<.8)gnomeShuffle();if(mode==='garden')$('acornCount').textContent=save.acorns||0;
   persist();
-  document.body.classList.remove('pre');$('intro').classList.add('gone');setTimeout(()=>{const f=$('famS');if(f&&f.parentNode!==document.body){famOpen=false;showSheet(f,false);document.body.appendChild(f);}const i=$('intro');if(i)i.remove();},1000);
+  document.body.classList.remove('pre');{const it=$('intro');if(it)it.classList.add('gone');}setTimeout(()=>{const f=$('famS');if(f&&f.parentNode!==document.body){famOpen=false;showSheet(f,false);document.body.appendChild(f);}const i=$('intro');if(i)i.remove();},1000);
   if(TQ.length&&!toastBusy)setTimeout(nextToast,700);
   if(!save.swiped&&camMax>0)setTimeout(()=>{if(!save.swiped&&page()===0)toast('Tip','Swipe left to visit the flower bed');},9000);
 }
@@ -5526,7 +5563,7 @@ function drawVillage(){
 function vHit(x,y){if(!VMAP)return null;for(const s of VMAP.spots)if(x>s.x0&&x<s.x1&&y>s.y0&&y<s.y1)return s;return null;}
 function openNewGarden(spot){vNewSpot=spot;$('gName').value='';vMode='garden';syncVMode();vSheet('newG',true);setTimeout(()=>{try{$('gName').focus();}catch(e){}},350);}
 function syncVMode(){document.querySelectorAll('#newG .pickm button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===vMode));}
-function vSheet(id,on){for(const s of['newG','gOpt']){const el=$(s);const o=on&&s===id;el.classList.toggle('open',o);el.setAttribute('aria-hidden',!o);}$('vScrim').classList.toggle('on',!!on);}
+function vSheet(id,on){for(const s of['newG','gOpt']){const el=$(s);if(!el)continue;const o=on&&s===id;el.classList.toggle('open',o);el.setAttribute('aria-hidden',!o);}{const vs=$('vScrim');if(vs)vs.classList.toggle('on',!!on);}}
 function createGarden(){const name=($('gName').value||'').trim().slice(0,24);if(!name){$('gName').focus();$('gName').classList.add('need');setTimeout(()=>$('gName').classList.remove('need'),900);return;}
   const id='g'+Date.now().toString(36);const g={id,name,spot:vNewSpot,created:Date.now()};village.gardens.push(g);saveVillage();
   try{localStorage.setItem('hedgerow.garden.'+id,JSON.stringify({mode:vMode}));}catch(e){}
@@ -5548,7 +5585,7 @@ function enterGarden(g,mode){if(!FAM.cfg)return enterNow(g,mode);if(vEntering)re
   // the map scrolled instead: not a tap
   cv.addEventListener('pointercancel',()=>{clearTimeout(lp);fired=true;});
   cv.addEventListener('pointerup',e=>{clearTimeout(lp);vTap=performance.now();if(fired||Math.hypot(e.clientX-x0,e.clientY-y0)>10)return;
-    if($('newG').classList.contains('open')||$('gOpt').classList.contains('open')){vSheet(null,false);return;}
+    if(($('newG')&&$('newG').classList.contains('open'))||($('gOpt')&&$('gOpt').classList.contains('open'))){vSheet(null,false);return;}
     const s=at(e);if(!s)return;if(s.g)enterGarden(s.g);else openNewGarden(s.i);});
   $('vScrim').onclick=()=>{if(performance.now()-vTap<500)return;vSheet(null,false);if(famOpen)closeFam();};
   document.querySelectorAll('#newG .pickm button').forEach(b=>b.onclick=()=>{vMode=b.dataset.m;syncVMode();});
