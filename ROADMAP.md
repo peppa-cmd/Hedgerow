@@ -46,7 +46,13 @@ Hedgerow is a calm garden on the cliffs above Old Leigh. You look after the feed
 - **Snow.** It snows more often in winter and lies longer, and the hills, fields and rooftops of Leigh turn white with the garden.
 - **Rainbows.** A new weather, sunny showers, brings a rainbow over the estuary when the sun is low.
 
-## Phase 2.15: a closer look (this release)
+## Phase 2.16: ladybirds (this release)
+
+- **Ladybirds.** A new part of the journal with its own certificate: seven-spot, two-spot, 22-spot, 14-spot and the harlequin, which was first found in Britain in a pub garden in Sible Hedingham, Essex, in 2004. On sunny days a ladybird climbs the flower bed plants, and in autumn and winter they sleep in huddles under pots and in the bug hotel.
+- **More worms under the pots**, which is where they'd really be.
+- **Always the newest version.** Hedgerow looks for a new version when it's opened, every half hour while it's open, and at midnight, and reloads itself when nothing is in the middle of happening.
+
+## Phase 2.15: a closer look (shipped)
 
 - **Bug hunting starts in the garden.** Tap the magnifying glass in the dock, then tap a flower pot or the log pile (they glow while you choose). Each one hides its own few creatures for the day, and some hide nothing at all, so finding everything takes a while. Lift the same pot again and the same creatures are there.
 - **Your finger holds the handle.** The magnifying glass and the pond net now sit above your finger, so you can see what you're looking at.
