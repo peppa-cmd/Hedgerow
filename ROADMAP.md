@@ -46,7 +46,22 @@ Hedgerow is a calm garden on the cliffs above Old Leigh. You look after the feed
 - **Snow.** It snows more often in winter and lies longer, and the hills, fields and rooftops of Leigh turn white with the garden.
 - **Rainbows.** A new weather, sunny showers, brings a rainbow over the estuary when the sun is low.
 
-## Phase 2.16: ladybirds (this release)
+## Phase 2.17: all year round (this release)
+
+- **Kinder to batteries.** The garden now draws itself at full speed only while you're touching it. Left alone it slows to 30 frames a second, then 20, and the faraway view redraws half as often. With the sound off, the phone's audio switches off completely.
+- **Seasons carry on.** Free play remembers its season and day between visits instead of starting in spring every time, and the seasons turn every three days, just like garden mode. You can still pick a season in the menu.
+- **Bird calls you can hear.** Playing a call from the journal hushes the rest of the garden and plays the call louder, then the garden comes back.
+- **Robins come in pairs.** One arrives, and its mate follows a moment later.
+- **Cows on the hills below Hadleigh Castle**, from spring to autumn. They shuffle about a little each time you change page.
+- **Water the vegetables.** A new Water veg button on the pond page. Thirsty crops droop and grow slowly until they're watered, and rain does the job too.
+- **Frogspawn.** Clumps of spawn appear in the pond shallows at the very end of winter, hatch into tadpoles in spring, grow back legs, and in early summer tiny froglets climb out onto the stones. Tap the spawn to learn about it.
+- **Pigeon post.** Now and then a homing pigeon lands on the lawn with a note on its leg. Tap it to read one of 50 British garden facts and collect them all.
+- **A winter job: bird cakes.** In winter only, the Bird cake button replaces the bug hunt on the first page. Pick two extras to stir into the fat (sunflower hearts, oats, mealworms, cheese, sultanas or peanuts), hang it in the tree, and see who each mix brings in. Fat goes soft in warm weather, so the cake comes down when spring arrives.
+- **Seasonal decorations.** In the shed: a pinwheel and a primrose window box for spring, a deckchair and parasol and a bucket and spade for summer, glowing pumpkin lanterns and a scarecrow for autumn, and Christmas lights, a door wreath and a Christmas tree for winter. The lights and lanterns glow after dark.
+- **Insects and spiders.** A new part of the journal with its own certificate. The bug hotel's residents come out: a garden spider in its web, a zebra jumping spider, earwigs after dark, a green lacewing and leafcutter bees. Around the garden there are honeybees, a marmalade hoverfly, a hummingbird hawk-moth, small tortoiseshell, orange-tip, holly blue, comma, large white and gatekeeper butterflies, meadow grasshoppers, crane flies, a large red damselfly, pond skaters and a green shield bug.
+- **Tulips** in red, yellow, pink, white and deep purple, for the spring flower bed.
+
+## Phase 2.16: ladybirds (shipped)
 
 - **Ladybirds.** A new part of the journal with its own certificate: seven-spot, two-spot, 22-spot, 14-spot and the harlequin, which was first found in Britain in a pub garden in Sible Hedingham, Essex, in 2004. On sunny days a ladybird climbs the flower bed plants, and in autumn and winter they sleep in huddles under pots and in the bug hotel.
 - **More worms under the pots**, which is where they'd really be.
