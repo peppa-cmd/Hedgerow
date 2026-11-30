@@ -2632,7 +2632,14 @@ const VEG=[
  {id:'strawberry',name:'Strawberries',latin:'Fragaria × ananassa',grow:9,price:6,sell:15,seasons:['spring','summer'],blurb:'White flowers, then red berries.',desc:'Low leafy plants with white flowers that turn into red berries. Blackbirds keep a close eye on them.'},
  {id:'tomato',name:'Tomatoes',latin:'Solanum lycopersicum',grow:12,price:6,sell:16,seasons:['summer'],blurb:'Needs summer sun.',desc:'Tied to a cane in the sunniest spot, with trusses of fruit that turn from green to red in the summer heat.'},
  {id:'pumpkin',name:'Pumpkin',latin:'Cucurbita maxima',grow:14,price:8,sell:24,seasons:['summer','autumn'],blurb:'A big orange prize for autumn.',desc:'Huge leaves and yellow trumpet flowers, then one fat pumpkin that swells all summer and turns orange in autumn.'},
- {id:'kale',name:'Kale',latin:'Brassica oleracea',grow:8,price:4,sell:10,seasons:['autumn','winter','spring'],blurb:'Keeps growing through winter.',desc:'Tough, curly, blue-green leaves that shrug off frost. One of the few crops still growing in winter.'}];
+ {id:'kale',name:'Kale',latin:'Brassica oleracea',grow:8,price:4,sell:10,seasons:['autumn','winter','spring'],blurb:'Keeps growing through winter.',desc:'Tough, curly, blue-green leaves that shrug off frost. One of the few crops still growing in winter.'},
+ {id:'lambslettuce',name:'Lamb’s lettuce',latin:'Valerianella locusta',grow:5,price:2,sell:6,seasons:['autumn','winter','spring'],blurb:'A quick winter salad.',desc:'Little rosettes of soft, spoon-shaped leaves that carry on growing through cold weather, when lettuce gives up. Also called corn salad.'},
+ {id:'garlic',name:'Garlic',latin:'Allium sativum',grow:9,price:3,sell:9,seasons:['autumn','winter','spring'],blurb:'Plant a clove, dig up a bulb.',desc:'Push single cloves into the soil before winter. Garlic needs a spell of cold to split into new cloves, so a frosty winter makes better bulbs.'},
+ {id:'leek',name:'Leeks',latin:'Allium porrum',grow:10,price:4,sell:11,seasons:['autumn','winter'],blurb:'Stands happily in the frost.',desc:'Fans of blue-green leaves above a long white stem. Leeks stand in the ground all winter until you want them, and frost doesn’t bother them at all.'},
+ {id:'parsnip',name:'Parsnips',latin:'Pastinaca sativa',grow:10,price:3,sell:10,seasons:['autumn','winter'],blurb:'Sweeter after a frost.',desc:'Long cream-coloured roots under a tuft of leaves. Cold weather turns some of their starch into sugar, so parsnips taste sweetest after a frost.'},
+ {id:'cabbage',name:'Savoy cabbage',latin:'Brassica oleracea var. sabauda',grow:11,price:4,sell:12,seasons:['autumn','winter'],blurb:'Crinkly leaves for winter dinners.',desc:'A tight head wrapped in dark, blistered, crinkly leaves. Savoys are the hardiest cabbages, ready to cut through the coldest months.'},
+ {id:'sprouts',name:'Brussels sprouts',latin:'Brassica oleracea var. gemmifera',grow:12,price:5,sell:14,seasons:['autumn','winter'],blurb:'Little green buttons up a tall stem.',desc:'Tall stems studded with tiny cabbages from the bottom up, ready for Christmas dinner. A frost makes them sweeter too.'},
+ {id:'broccoli',name:'Purple sprouting broccoli',latin:'Brassica oleracea var. italica',grow:11,price:5,sell:13,seasons:['winter','spring'],blurb:'Purple shoots at the end of winter.',desc:'A big leafy plant that stands all winter, then sends up dozens of purple shoots in late winter and early spring, when fresh vegetables are hard to find.'}];
 const VB={};VEG.forEach(v=>VB[v.id]=v);
 // where things are on the third page
 function layoutPond(){
@@ -3202,7 +3209,7 @@ function updPondLife(dt){
 }
 
 /* ---------- the vegetable patch */
-function drawVeg(c,p,x,y,k){const V=VB[p.v],pr=vegProg(p),hp=p.hp===undefined?1:p.hp,R=mulberry32(p.sd||1),g=Math.max(.15,pr),ripe=pr>=1,wilt=(SEASON==='winter'&&p.v!=='kale'||p.w!==undefined&&p.w<.2)&&!ripe;
+function drawVeg(c,p,x,y,k){const V=VB[p.v],pr=vegProg(p),hp=p.hp===undefined?1:p.hp,R=mulberry32(p.sd||1),g=Math.max(.15,pr),ripe=pr>=1,wilt=(SEASON==='winter'&&V.seasons.indexOf('winter')<0||p.w!==undefined&&p.w<.2)&&!ripe;
   const lf=wilt?'#7a7a4a':'#4f8a3a',lf2=wilt?'#8a8a5a':'#67a04a',bite=(px,py,r)=>{if(hp<.95&&R()>hp){c.fillStyle='#3a2c20';ell(c,px,py,r*.4,r*.3,0);c.fill();}};
   c.save();c.translate(x,y);c.scale(k,k);
   const leafy=(n,h,w,col)=>{for(let i=0;i<n;i++){const a=-Math.PI/2+(i-(n-1)/2)*(1.6/n),l=h*(.7+R()*.4);c.fillStyle=i%2?col:lf2;c.save();c.rotate(a+Math.PI/2);ell(c,0,-l*.5,w,l*.5,0);c.fill();bite(0,-l*.6,w);c.restore();}};
@@ -3221,6 +3228,21 @@ function drawVeg(c,p,x,y,k){const V=VB[p.v],pr=vegProg(p),hp=p.hp===undefined?1:
      if(pr>.55){for(let i=0;i<5;i++){c.fillStyle=ripe?'#d8341e':pr>.85?'#e88a2a':'#8ab84a';c.beginPath();c.arc((i%2?-1:1)*3.4,-h*(.25+i*.12),2.2,0,TAU);c.fill();}}break;}
    case'pumpkin':{for(let i=0;i<6;i++){c.fillStyle=i%2?lf:lf2;ell(c,(R()-.5)*26*g,-4-R()*8*g,5*g+1,3.6*g+1,R()*3);c.fill();bite((R()-.5)*20*g,-6,4);}
      if(pr>.35&&pr<.7){c.fillStyle='#f0c02a';ell(c,6*g,-8*g,2.6,2,0);c.fill();}if(pr>.5){const r=3+7*sstep(.5,1,pr);c.fillStyle=pr>.9?'#e07a1e':'#9ab84a';ell(c,-2,-r*.7+1,r*1.25,r*.8,0);c.fill();c.strokeStyle='rgba(0,0,0,0.2)';c.lineWidth=.6;c.beginPath();c.moveTo(-2,-r*1.4+1);c.lineTo(-2,1);c.moveTo(-2-r*.6,-r*1.2+1);c.quadraticCurveTo(-2-r*.8,-r*.5,-2-r*.6,1);c.moveTo(-2+r*.6,-r*1.2+1);c.quadraticCurveTo(-2+r*.8,-r*.5,-2+r*.6,1);c.stroke();c.fillStyle='#5a6a2a';c.fillRect(-2.6,-r*1.5,1.2,2);}break;}
+   case'lambslettuce':{for(const[ox,s2]of[[-5,.8],[0,1],[5,.85]]){for(let i=0;i<7;i++){const a=i/7*TAU;c.fillStyle=i%2?'#4f8a3a':'#5f9a44';ell(c,ox+Math.cos(a)*2.6*g*s2,-1.6*g+Math.sin(a)*1.2*g,2.4*g*s2+.6,1.3*g*s2+.4,a);c.fill();bite(ox+Math.cos(a)*2*g,-2*g,2);}}break;}
+   case'garlic':{for(let i=0;i<6;i++){const a=(i-2.5)*.12,l=(14+R()*6)*g;c.strokeStyle=i%2?'#7a9a76':'#8aaa84';c.lineWidth=1.5;c.beginPath();c.moveTo(0,0);c.quadraticCurveTo(a*8,-l*.6,a*18+(i%2?2:-2)*g,-l);c.stroke();}
+     if(pr>.75){c.fillStyle='#f2ece0';ell(c,0,.4,3.2,2,0);c.fill();c.strokeStyle='rgba(150,120,140,0.5)';c.lineWidth=.4;c.beginPath();c.moveTo(-1,-1);c.lineTo(-1.2,2);c.moveTo(1,-1);c.lineTo(1.2,2);c.stroke();}break;}
+   case'leek':{c.fillStyle='#ecebe2';c.fillRect(-1.8,-9*g,3.6,9*g);c.fillStyle='#c4d4a0';c.fillRect(-1.8,-11*g,3.6,2.4*g);
+     for(let i=0;i<6;i++){const sd=i%2?1:-1,l=(14+i*1.6)*g;c.strokeStyle=i%2?'#4a7a66':'#5a8a74';c.lineWidth=2.4;c.beginPath();c.moveTo(0,-10*g);c.quadraticCurveTo(sd*2*g,-10*g-l*.6,sd*(4+i*1.6)*g,-10*g-l);c.stroke();bite(sd*3*g,-10*g-l*.6,2);}break;}
+   case'parsnip':{for(let i=0;i<5;i++){const a=(i-2)*.32;c.strokeStyle=lf2;c.lineWidth=.9;c.beginPath();c.moveTo(0,0);c.lineTo(Math.sin(a)*16*g,-Math.cos(a)*16*g);c.stroke();
+       for(let j=1;j<4;j++){c.fillStyle=j%2?lf:lf2;ell(c,Math.sin(a)*16*g*j/3.3,-Math.cos(a)*16*g*j/3.3,2.6*g+.5,1.6*g+.4,a+(j%2?.6:-.6));c.fill();bite(Math.sin(a)*12*g,-Math.cos(a)*12*g,2);}}
+     if(pr>.6){c.fillStyle='#efe2bc';ell(c,0,.8,3,1.8,0);c.fill();}break;}
+   case'cabbage':{const r=10*g;for(let i=0;i<8;i++){const a=i/8*TAU;c.fillStyle=i%2?'#3f6e3a':'#4c7c44';ell(c,Math.cos(a)*r*.7,-r*.35+Math.sin(a)*r*.25,r*.62,r*.36,a);c.fill();bite(Math.cos(a)*r*.6,-r*.4,r*.3);}
+     if(pr>.45){const hr=r*.55*sstep(.45,1,pr)+r*.15;c.fillStyle='#6f9a54';ell(c,0,-r*.5,hr,hr*.85,0);c.fill();c.strokeStyle='rgba(30,60,30,0.35)';c.lineWidth=.45;c.beginPath();for(let i=0;i<5;i++){const a=i/5*TAU;c.moveTo(0,-r*.5);c.quadraticCurveTo(Math.cos(a)*hr*.6,-r*.5+Math.sin(a)*hr*.4,Math.cos(a+.4)*hr,-r*.5+Math.sin(a+.4)*hr*.8);}c.stroke();}break;}
+   case'sprouts':{const h=30*g;c.strokeStyle='#7a9a5a';c.lineWidth=2.6;c.beginPath();c.moveTo(0,0);c.lineTo(0,-h);c.stroke();
+     for(let i=0;i<6;i++){c.fillStyle=i%2?'#3f6e4a':'#4c7c56';c.save();c.translate(0,-h);c.rotate((i-2.5)*.5);ell(c,0,-5*g,3.2*g+.6,6*g,0);c.fill();bite(0,-5*g,2.4);c.restore();}
+     if(pr>.45){c.fillStyle='#86b04a';const n=Math.round(10*sstep(.45,1,pr));for(let i=0;i<n;i++){const t=.12+i*.075;c.beginPath();c.arc((i%2?1.6:-1.6),-h*t,1.35,0,TAU);c.fill();}}break;}
+   case'broccoli':{const h=16*g;for(let i=0;i<8;i++){const a=(i-3.5)*.34;c.fillStyle=i%2?'#3f6a4a':'#4f7a58';c.save();c.rotate(a);ell(c,0,-h*.55,3.4,h*.5,0);c.fill();bite(0,-h*.6,3);c.restore();}
+     if(pr>.7){c.fillStyle=ripe?'#6a3a7a':'#7a8a5a';for(let i=0;i<6;i++){const px=(R()-.5)*14,py=-h*(.6+R()*.4);c.strokeStyle='#7a9a5a';c.lineWidth=.6;c.beginPath();c.moveTo(px*.4,-h*.3);c.lineTo(px,py);c.stroke();for(let j=0;j<4;j++){c.beginPath();c.arc(px+(j%2-.5)*1.4,py-(j>>1)*1.2,.9,0,TAU);c.fill();}}}break;}
    case'kale':{const h=22*g;for(let i=0;i<9;i++){const a=(i-4)*.28;c.fillStyle=i%2?'#4a7a6a':'#5a8a78';c.save();c.rotate(a);ell(c,0,-h*.55,3.6,h*.5,0);c.fill();c.strokeStyle='rgba(220,235,225,0.4)';c.lineWidth=.5;c.beginPath();c.moveTo(0,0);c.lineTo(0,-h);c.stroke();bite(0,-h*.6,3);c.restore();}break;}
   }
   c.restore();}
@@ -3251,13 +3273,13 @@ function openVeg(i){if(i===undefined)i=firstVegEmpty();if(i<0){toast('Vegetable 
   if(page()!==2&&camMax>0)goPage(2);vegSlot=i;plantSlot=-1;renderVegList();plantOpen=true;showSheet(plantS,true);syncScrim();}
 function openPaint(){openDeco();}
 function renderVegList(){const g=save.mode==='garden',a=save.acorns||0,list=$('plantList');list.innerHTML='';$('plantS').querySelector('.sheet-title').textContent='Sow vegetables';
-  $('plantNote').textContent=(g?`You have ${a} acorn${a===1?'':'s'}. Sell what you grow for more. `:'')+'Watch out for slugs and snails, and tap them to send them packing.';
-  for(const V of VEG){const row=document.createElement('div');row.className='item';const well=document.createElement('span');well.className='well2';const cnv=document.createElement('canvas');cnv.width=cnv.height=92;
+  $('plantNote').textContent=(g?`You have ${a} acorn${a===1?'':'s'}. Sell what you grow for more. `:'')+(SEASON==='winter'?'Most crops rest in winter, but the hardy ones at the top keep growing through the frost.':'Watch out for slugs and snails, and tap them to send them packing.');
+  const inS=V=>V.seasons.indexOf(SEASON)>=0?0:1;for(const V of VEG.slice().sort((a,b)=>inS(a)-inS(b))){const row=document.createElement('div');row.className='item';const well=document.createElement('span');well.className='well2';const cnv=document.createElement('canvas');cnv.width=cnv.height=92;
     const x=cnv.getContext('2d');x.setTransform(1,0,0,1,0,0);drawVeg(x,{v:V.id,age:V.grow,hp:1,sd:7},46,72,1.6);well.appendChild(cnv);row.appendChild(well);
     const now=V.seasons.indexOf(SEASON)>=0,d=document.createElement('div');d.innerHTML=`<b>${V.name}</b><small>${V.blurb} ${now?'Good to sow now.':`Grows in ${V.seasons.join(' and ')}.`}${g?` Sells for ${V.sell}.`:''}</small>`;row.appendChild(d);
     const bt=document.createElement('button');bt.className='buy';if(g){bt.innerHTML=ACORN_SVG+V.price;bt.disabled=a<V.price;}else bt.textContent='Sow';
     bt.setAttribute('aria-label',`Sow ${V.name.toLowerCase()}`+(g?` for ${V.price} acorns`:''));bt.onclick=()=>sowVeg(V.id);row.appendChild(bt);list.appendChild(row);}}
-function vegStatus(p){const pr=vegProg(p),V=VB[p.v],grows=V.seasons.indexOf(SEASON)>=0||(SEASON!=='winter'&&p.v!=='kale');let t;
+function vegStatus(p){const pr=vegProg(p),V=VB[p.v],grows=V.seasons.indexOf(SEASON)>=0||SEASON!=='winter';let t;
   if(pr>=1)t='Ready to pick.';else if(pr>.75)t='Nearly ready.';else if(pr>.35)t='Growing well.';else t='Just coming up.';
   if(pr<1&&!grows)t+=` Waiting for ${V.seasons[0]}.`;if((p.hp||1)<.8)t+=' Nibbled by slugs.';if(pr<1&&p.w!==undefined&&p.w<.2)t+=' Thirsty: tap Water veg.';return t;}
 function openVegCard(i){const p=vegArr()[i];if(!p)return;const V=VB[p.v];cardId=null;S.sel=null;sketchAnim++;picMode();$('cardStamp').hidden=true;
@@ -4598,7 +4620,7 @@ function noteShow(){const d=NOTE.q;if(!d||!started)return;if(GIFT.cur||GIFT.q.le
   $('noteText').textContent=d.text;$('noteFrom').textContent=`From ${d.from||'the village'}, ${new Date(d.at).toLocaleDateString('en-GB',{day:'numeric',month:'long'})}`;$('noteS').hidden=false;AU.burst(.18,1200,1,.08,0);}
 $('noteOk').onclick=()=>{if(NOTE.q){save.noteSeen=NOTE.q.id;persist();}NOTE.q=null;$('noteS').hidden=true;};
 /* new versions: look when the app is opened, every half hour, and at midnight; reload when nothing is in the middle of happening */
-const BUILD='2026-11-30.2150';
+const BUILD='2026-11-30.2226';
 const UPD={last:0,busy:0,ready:null};
 async function checkUpdate(manual){if(UPD.busy||!/^https?:$/.test(location.protocol))return;if(!manual&&Date.now()-UPD.last<4*6e4)return;UPD.last=Date.now();UPD.busy=1;
   try{const r=await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;const m=(await r.text()).match(/const BUILD='([^']+)'/);

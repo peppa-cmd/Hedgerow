@@ -60,6 +60,7 @@ Hedgerow is a calm garden on the cliffs above Old Leigh. You look after the feed
 - **Seasonal decorations.** In the shed: a pinwheel and a primrose window box for spring, a deckchair and parasol and a bucket and spade for summer, glowing pumpkin lanterns and a scarecrow for autumn, and Christmas lights, a door wreath and a Christmas tree for winter. The lights and lanterns glow after dark.
 - **Insects and spiders.** A new part of the journal with its own certificate. The bug hotel's residents come out: a garden spider in its web, a zebra jumping spider, earwigs after dark, a green lacewing and leafcutter bees. Around the garden there are honeybees, a marmalade hoverfly, a hummingbird hawk-moth, small tortoiseshell, orange-tip, holly blue, comma, large white and gatekeeper butterflies, meadow grasshoppers, crane flies, a large red damselfly, pond skaters and a green shield bug.
 - **Tulips** in red, yellow, pink, white and deep purple, for the spring flower bed.
+- **Winter vegetables.** Seven new crops that keep growing through the cold: lamb's lettuce, garlic, leeks, parsnips, savoy cabbage, Brussels sprouts and purple sprouting broccoli. In winter the sowing list puts the hardy crops first.
 
 ## Phase 2.16: ladybirds (shipped)
 
