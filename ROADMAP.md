@@ -46,7 +46,18 @@ Hedgerow is a calm garden on the cliffs above Old Leigh. You look after the feed
 - **Snow.** It snows more often in winter and lies longer, and the hills, fields and rooftops of Leigh turn white with the garden.
 - **Rainbows.** A new weather, sunny showers, brings a rainbow over the estuary when the sun is low.
 
-## Phase 2.17: all year round (this release)
+## Phase 2.18: every day, and December (this release)
+
+- **The advent calendar.** From 1 to 25 December a calendar hangs on the shed wall, and it's in the menu too. Each garden opens one door a day, and missed doors can be caught up. Behind the doors: mealworms for the robins, Christmas lights, a door wreath and a Christmas tree for the garden, a Santa hat for the gnome, a Christmas bird cake, snow, cracker jokes, winter facts, acorns, a flock of redwings, and a red squirrel on its way to the fence. Door 25 opens on Christmas Day.
+- **Christmas Day.** It snows in every garden, and the gnome leaves a present on the lawn: a Christmas card with the garden's name on it, 25 acorns in Grow a garden, and a Christmas tree if there isn't one already. On Christmas Eve, keep watching the sky after dark.
+- **The trail camera.** A new thing in the shop for 40 acorns (out already in Free play). It straps to the oak and shows who walked past in the night: foxes and their cubs, hedgehogs, badgers, wood mice, the tawny owl, hoglets in summer, and Palmerston up to no good. Each morning there are new pictures in infrared, with the time and temperature. Anything it catches for the first time goes in the journal. Pictures can be saved or added to the family album. It also clicks away when something comes by while you're playing at night.
+- **The village robin.** A robin with a red ring over a blue one on its leg visits a different family garden each day, and some days it's off on the marshes. The village map shows whose garden it's in today. Tap it to see where it's been this week. It has its own page in the journal.
+- **The shore.** At low tide, oystercatchers, curlews, avocets, little egrets, flocks of dunlin and, rarely, a harbour seal come out on the mudflats below Old Leigh, each in its proper season. They're far away, so drag the magnifying glass up and hold it over one: the glass shows it up close, then names it when you let go. A new part of the journal, with its own certificate.
+- **Summer and winter visitors.** Swallows skim the lawn in spring and summer, and house martins flutter high overhead in summer. In autumn and winter, redwings and fieldfares come for worms and apples, bramblings feed on the lawn with the chaffinches, and goldcrests flit through the oak. Blackcaps come to the suet in winter and sing in the hedge in spring and summer. A new part of the journal, with its own certificate. Garden birds keeps its old list, so certificates already won are safe.
+- **The year book.** A third tab in the journal. Every species that comes to the garden goes on this year's list, with the season and day it first turned up, alongside what's new in the journal and the broods raised. When winter turns to spring a new garden year begins, and the book shows last year's total to beat.
+- **Toasts wrap.** Longer messages now run onto a second line instead of being cut off, and stay up a little longer.
+
+## Phase 2.17: all year round (shipped)
 
 - **Kinder to batteries.** The garden now draws itself at full speed only while you're touching it. Left alone it slows to 30 frames a second, then 20, and the faraway view redraws half as often. With the sound off, the phone's audio switches off completely.
 - **Seasons carry on.** Free play remembers its season and day between visits instead of starting in spring every time, and the seasons turn every three days, just like garden mode. You can still pick a season in the menu.
@@ -178,10 +189,10 @@ Hedgerow is a calm garden on the cliffs above Old Leigh. You look after the feed
 ## Phase 3: a wider world
 
 - **Pond.** Frogs, newts and damselflies, with frogspawn in March. It's a bath for blackbirds and a drink for the hedgehog.
-- **Seasonal migrants.** Swallows and house martins in summer, with swifts screaming overhead. In winter come redwings and fieldfares on the holly berries, waxwings in an irruption year, and the odd brambling or blackcap. Black-headed gulls work the lawn after rain.
+- **More migrants.** Black-headed gulls work the lawn after rain, and redwings and fieldfares strip the holly berries. (Swallows, house martins, redwings, fieldfares, bramblings and blackcaps shipped in 2.18.)
 - **More homes.** An open-fronted box for robins, a sparrow terrace and a house martin cup.
 - **More to grow and feed.** Honeysuckle up the shed for moths, a ground-feeding tray, and a squirrel-proof cage around the seed feeder.
-- **The year book.** Notes on each season with your best photos, broods raised, first and last dates, and a garden "list" to beat each year.
+- **The year book, part two.** Notes on each season with your best photos and last dates. (The year list, firsts and broods shipped in 2.18.)
 - **Old Leigh comes alive.** Boats go out on the high tide and come back with the catch. The train runs to a timetable. There are Christmas lights in winter and a regatta in summer.
 
 ## Phase 4: polish and sharing
