@@ -386,6 +386,8 @@ input{-webkit-user-select:text;user-select:text}
 #famIn .hbtn{margin-top:10px}
 #famLeave{border-color:rgba(176,64,46,.45);color:var(--rpen)}
 @media (max-height:520px){#vHead{top:calc(env(safe-area-inset-top) + 6px)}#vHead h1{font-size:34px}#vHead p{display:none}#vFoot{display:none}}
+/* the narrowest phones (320 points): everything in the top bar and the dock still fits */
+@media (max-width:350px){.hud{gap:5px;padding-left:8px;padding-right:8px}.clk small{display:none}.seg button{padding:0 8px}.dock{left:5px;right:5px;padding-left:1px;padding-right:1px}.food{min-width:0}.food .lbl{font-size:11px}}
 .jtabs{gap:14px;flex-wrap:wrap}
 .jtabs button{font-size:21px}
 .ybp{grid-column:1/-1;margin:0 2px;font:400 19px/1.35 var(--hand);color:var(--pen)}
@@ -632,8 +634,14 @@ function migrateSave(){if(!save.today||save.today.d!==todayStr())save.today={d:t
   if(Array.isArray(save.vegG)&&!(save.tier&&save.tier.veg!==undefined)){let hi=-1;save.vegG.forEach((p,i)=>{if(p)hi=i;});if(hi>=2){save.tier=save.tier||{};save.tier.veg=hi<4?2:3;}}}
 migrateSave();
 const VKEY='hedgerow.village';let village={gardens:[]};
-try{const r=localStorage.getItem(VKEY);if(r)village=Object.assign({gardens:[]},JSON.parse(r));}catch(e){}
-function saveVillage(){try{localStorage.setItem(VKEY,JSON.stringify(village));}catch(e){}}
+try{const r=localStorage.getItem(VKEY),d=r&&JSON.parse(r);if(d&&typeof d==='object')village=Object.assign({gardens:[]},d);}catch(e){}
+if(!Array.isArray(village.gardens))village.gardens=[];village.gardens=village.gardens.filter(g=>g&&typeof g==='object'&&typeof g.id==='string'&&g.id);for(const g of village.gardens)if(typeof g.name!=='string'||!g.name)g.name='A garden';
+function saveVillage(){villageSane();try{localStorage.setItem(VKEY,JSON.stringify(village));}catch(e){}}
+// every garden needs a plot of its own (two phones can pick the same empty plot at once): the older garden keeps it, the same way on every phone
+function villageSane(){const MX=40,L=village.gardens.slice().sort((a,b)=>(a.created||0)-(b.created||0)||(a.id<b.id?-1:a.id>b.id?1:0)),used=new Set(),lost=[];
+  for(const g of L){const s=g.spot;if(Number.isInteger(s)&&s>=0&&s<MX&&!used.has(s))used.add(s);else lost.push(g);}
+  for(const g of lost){let i=0;while(i<MX&&used.has(i))i++;if(i>=MX)break;g.spot=i;used.add(i);}
+  return lost.length>0;}
 // the garden from before there was a village moves into the middle of it
 try{const old=localStorage.getItem('hedgerow.v1');if(old){if(!village.gardens.length){village.gardens.push({id:'g1',name:'First garden',spot:4,created:Date.now()});localStorage.setItem('hedgerow.garden.g1',old);saveVillage();}localStorage.removeItem('hedgerow.v1');}}catch(e){}
 
@@ -1319,7 +1327,6 @@ const AU={ac:null,on:save.sound!==false,ready:false,flutterT:0,
     this.rain.g.gain.setTargetAtTime(w.rain*.075,t,.6);
   }
 };
-const SONG_OF=id=>id;
 
 /* ================================================================
    Canvas + layout
@@ -3319,7 +3326,6 @@ function drawSlug(c,g,kk){const k=kk||SC*.95,sn=g.kind==='snail';c.save();c.tran
     c.strokeStyle='#1e1a18';c.lineWidth=.7;c.beginPath();c.moveTo(8+st,-2);c.lineTo(10.6+st,-5);c.moveTo(7+st,-2);c.lineTo(8.6+st,-4.6);c.stroke();}
   c.restore();}
 
-function pondOk(){return save.mode!=='garden'||true;}
 function updPondLife(dt){
   if(!E)return;const day=E.night<.4,act=activity(S.time),ice=PD.ice>.5;
   // mallards drop in
@@ -4671,7 +4677,7 @@ async function albumList(){const r=await gh('GET','/contents/album');if(r.status
   return(await r.json()).filter(f=>f.type==='file'&&/\.jpe?g$/i.test(f.name)).map(f=>{const m=f.name.match(/^(\d+)_([\w-]+)\.jpe?g$/i);return{name:f.name,sha:f.sha,ts:m?+m[1]:0,g:m?m[2]:''};}).sort((a,b)=>b.ts-a.ts);}
 async function albumLikes(){const r=await gh('GET','/contents/album.json');if(r.status===404){ALB.sha=null;return ALB.likes={likes:{}};}if(r.status!==200)throw famErr('http','GitHub said '+r.status);
   const fj=await r.json();ALB.sha=fj.sha;let d={};try{d=JSON.parse(b64d(fj.content));}catch(e){}d.likes=d.likes||{};return ALB.likes=d;}
-async function albumImg(name){if(ALB.urls[name])return ALB.urls[name];const r=await fetch(`https://api.github.com/repos/${FAM.cfg.r}/contents/album/${name}`,{headers:{Authorization:'Bearer '+FAM.cfg.k,Accept:'application/vnd.github.raw'}});
+async function albumImg(name){if(ALB.urls[name])return ALB.urls[name];const r=await tfetch(`https://api.github.com/repos/${FAM.cfg.r}/contents/album/${name}`,{headers:{Authorization:'Bearer '+FAM.cfg.k,Accept:'application/vnd.github.raw'}});
   if(!r.ok)throw famErr('http','GitHub said '+r.status);return ALB.urls[name]=URL.createObjectURL(await r.blob());}
 const hearts=(p,lk)=>((lk||ALB.likes||{likes:{}}).likes[p.name]||[]).filter(g=>g!==p.g).length;
 function albumWeek(list,lk){const wk=Date.now()-7*864e5;let best=null,bn=0;for(const p of list){if(p.ts<wk)continue;const n=hearts(p,lk);if(n>bn){bn=n;best=p;}}return best;}
@@ -4834,7 +4840,8 @@ const GVIS={
  regatta:{n:'Regatta',a:'a regatta',say:'The sailing club is coming out. Watch the estuary!',go:()=>{S.reg=null;S.summon='regatta';},nav:()=>{if(page()>1)goPage(0);}},
  pigeon:{n:'Pigeon post',a:'a pigeon with a note',say:'A homing pigeon is on its way with a note on its leg.',go:()=>{S.pig=null;S.pigCool=0;},nav:()=>{}}};
 async function keepGift(to,kind,item){const at=Date.now(),body={from:CURG.id,fromName:CURG.name,kind,item,note:'',at};
-  const r=await gh('PUT',`/contents/gifts/${to}/${at}_${CURG.id}.json`,{message:`A gift from ${CURG.name}`,content:b64e(JSON.stringify(body))});if(r.status!==201&&r.status!==200)throw famErr('http','GitHub said '+r.status);}
+  const r=await gh('PUT',`/contents/gifts/${to}/${at}_${CURG.id}.json`,{message:`A gift from ${CURG.name}`,content:b64e(JSON.stringify(body))});if(r.status!==201&&r.status!==200)throw famErr('http','GitHub said '+r.status);
+  let j=null;try{j=await r.json();}catch(e){}if(!j||!j.content)throw famErr('http','the reply wasn’t from GitHub');}
 function giftDeco(id){const d=decoS(),D=DECO[id]||SDECO[id];if(!D)return;d.own=d.own||{};d.own[id]=1;
   if(D.move){if(!decoUV(id))decoPlace(id);}else if(DECO[id]&&D.sty){d[id]=d[id]||d['last_'+id]||Object.keys(D.sty)[0];d['last_'+id]=d[id];}else d[id]=1;
   if(id==='bunting'||id==='xlights'||id==='wreath'||id==='windowbox')buildStatic();}
@@ -4851,8 +4858,9 @@ function keepSend(B,sec,btn){const gs=village.gardens.filter(g=>g.id!==SHOWBOSS)
   const what=()=>{const it=items(G0.kind).find(x=>x[0]===G0.item)||items(G0.kind)[0];return G0.kind==='acorns'?it[1]:G0.kind==='seeds'?`${it[1].toLowerCase()} seeds`:G0.kind==='hat'?`a ${it[1].toLowerCase()}`:G0.kind==='deco'?`the ${it[1].toLowerCase()}`:GVIS[G0.item].a;};
   const send=btn(ra,'Send',async b=>{b.disabled=true;const w0=what(),to=G0.to;b.textContent='Sending…';am.textContent='';
     try{await keepGift(to,G0.kind,G0.item);b.textContent='Sent ✓';am.textContent=`${w0[0].toUpperCase()+w0.slice(1)} on the way to ${gname(to)}.`;keepWaiting();}
-    catch(e){b.textContent='Not sent';am.textContent=`That didn’t work: ${e&&e.message?e.message:'no connection'}. Try again in a minute.`;}setTimeout(()=>{b.disabled=false;label();},2200);});send.classList.add('ksend');
-  function label(){send.textContent=`Send ${what()} to ${gname(G0.to)}`;const sv=slotGet(G0.to)||{};am.textContent=G0.kind==='acorns'&&sv.mode&&sv.mode!=='garden'?`${gname(G0.to)} is in free play, where acorns don’t buy anything.`:'';}
+    catch(e){b.textContent='Not sent';am.textContent=`That didn’t work: ${e&&e.message?e.message:'no connection'}. Try again in a minute.`;}setTimeout(()=>{b.disabled=false;sendTxt();},2200);});send.classList.add('ksend');
+  function sendTxt(){send.textContent=`Send ${what()} to ${gname(G0.to)}`;}
+  function label(){sendTxt();const sv=slotGet(G0.to)||{};am.textContent=G0.kind==='acorns'&&sv.mode&&sv.mode!=='garden'?`${gname(G0.to)} is in free play, where acorns don’t buy anything.`:'';}
   function fill(){ri.innerHTML='';for(const[id,l]of items(G0.kind)){const b=btn(ri,l,()=>{G0.item=id;ri.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));label();});b.setAttribute('aria-pressed',String(id===G0.item));}label();}
   for(const[k,l]of[['acorns','Acorns'],['seeds','Seeds'],['hat','A hat'],['deco','A decoration'],['visitor','A visitor']]){const b=btn(rk,l,()=>{G0.kind=k;G0.item=items(k)[0][0];rk.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));fill();});b.setAttribute('aria-pressed',String(k===G0.kind));}
   fill();}
@@ -4860,8 +4868,6 @@ function keepTab(t){KEEP.tab=t;$('keepTabs').querySelectorAll('button').forEach(
 function openKeep(){if(!keeperOK())return;closeMenu();$('keepS').hidden=false;keepTab(KEEP.tab);}
 function closeKeep(){$('keepS').hidden=true;}
 $('keepTabs').querySelectorAll('button').forEach(b=>b.onclick=()=>keepTab(b.dataset.v));$('keepClose').onclick=closeKeep;$('keepX').onclick=closeKeep;
-async function acornGift(to,n){const at=Date.now(),body={from:CURG.id,fromName:CURG.name,kind:'acorns',item:n,note:'',at};
-  const r=await gh('PUT',`/contents/gifts/${to}/${at}_${CURG.id}.json`,{message:`Acorns from ${CURG.name}`,content:b64e(JSON.stringify(body))});if(r.status!==201&&r.status!==200)throw famErr('http','GitHub said '+r.status);}
 /* a note for the whole village */
 const NOTE={q:null};
 async function noteSend(text){const r0=await gh('GET','/contents/notice.json');let sha=null;if(r0.status===200)sha=(await r0.json()).sha;
@@ -4873,11 +4879,11 @@ function noteShow(){const d=NOTE.q;if(!d||!started)return;if(GIFT.cur||GIFT.q.le
   $('noteText').textContent=d.text;$('noteFrom').textContent=`From ${d.from||'the village'}, ${new Date(d.at).toLocaleDateString('en-GB',{day:'numeric',month:'long'})}`;$('noteS').hidden=false;AU.burst(.18,1200,1,.08,0);}
 $('noteOk').onclick=()=>{if(NOTE.q){save.noteSeen=NOTE.q.id;persist();}NOTE.q=null;$('noteS').hidden=true;};
 /* new versions: look when the app is opened, every half hour, and at midnight; reload when nothing is in the middle of happening */
-const BUILD='2026-12-03.2215';
+const BUILD='2026-12-03.2224';
 const UPD={last:0,busy:0,ready:null};
 async function checkUpdate(manual){if(UPD.busy)return'busy';if(!/^https?:$/.test(location.protocol))return'local';if(!manual&&Date.now()-UPD.last<4*6e4)return'wait';UPD.last=Date.now();UPD.busy=1;
-  try{const r=await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;const m=(await r.text()).match(/const BUILD='([^']+)'/);
-    if(m&&m[1]!==BUILD){UPD.ready=m[1];try{await fetch(location.pathname,{cache:'reload'});}catch(e){}
+  try{const r=await tfetch(location.pathname+'?v='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;const m=(await r.text()).match(/const BUILD='([^']+)'/);
+    if(m&&m[1]!==BUILD){UPD.ready=m[1];try{await tfetch(location.pathname,{cache:'reload'});}catch(e){}
       if(manual===true){toast('Hedgerow','A new version is ready. Updating…');setTimeout(()=>{try{if(started)persist();}catch(e){}location.reload();},1600);}else setTimeout(applyUpdate,0);return'new';}
     if(manual===true)toast('Hedgerow','This is the newest version');return'same';}
   catch(e){if(manual===true)toast('Hedgerow','Couldn’t check just now');return'error';}finally{UPD.busy=0;}}
@@ -6004,7 +6010,7 @@ function updateDock(force){
   if(typeof extraDock==='function')extraDock(lv,names);
   dockEl.querySelectorAll('.food').forEach(btn=>{const k=btn.dataset.st,v=clamp(lv[k],0,1),own=owned(k);btn.querySelector('.lvl').style.strokeDashoffset=RC*(1-v);
     const frozen=k==='bath'&&ST.bath.frozen;btn.classList.toggle('frozen',frozen);btn.classList.toggle('low',k==='can'?!!S.thirsty:k==='vegcan'?!!S.vthirsty:k==='cake'?false:k==='plant'||k==='veg'||k==='fish'||k==='hunt'||k==='dip'?false:k==='feedfish'?((save.fish||[]).length>0&&v<.15):own&&!frozen&&v<.15);btn.classList.toggle('locked',!own);
-    const lbl=btn.querySelector('.lbl'),want=own?names[k]:(ACORN_SVG+({price:priceOf(k)}||{}).price);if(lbl.dataset.v!==want){lbl.dataset.v=want;lbl.innerHTML=want;}});
+    const lbl=btn.querySelector('.lbl'),want=own?names[k]:(ACORN_SVG+priceOf(k));if(lbl.dataset.v!==want){lbl.dataset.v=want;lbl.innerHTML=want;}});
   void force;
 }
 {let armed=0;$('menuReset').onclick=()=>{const b=$('menuReset');if(!armed){armed=1;b.textContent=FAM.cfg?'Tap again: this clears it for everyone':'Tap again: the journal starts afresh too';setTimeout(()=>{armed=0;b.textContent='Start this garden again';},4000);return;}
@@ -6435,10 +6441,20 @@ function startGame(mode){
 }
 // a garden opened without a tap (after starting it again) wakes its sound on the first touch
 {const wake=()=>{if(!started)return;if(!AU.ac){AU.init();AU.unlock();}AU.resume();};document.addEventListener('touchend',wake,{passive:true});document.addEventListener('click',wake);}
+// a garden file from an old version, or half-written, still opens: anything the game can't use is tidied away
+function saveSane(){const isO=o=>!!o&&typeof o==='object'&&!Array.isArray(o);
+  if(!isO(save.seen))save.seen={};for(const k in save.seen)if(!isO(save.seen[k]))delete save.seen[k];
+  for(const k of['g','f']){const p=save[k];if(p===undefined)continue;if(!isO(p)){delete save[k];continue;}
+    if(!SEASON_ORDER.includes(p.season))p.season='spring';p.day=Number.isFinite(+p.day)&&+p.day>0?Math.floor(+p.day):0;
+    if(k==='g'&&!(Number.isFinite(+p.time)&&+p.time>=0&&+p.time<24))p.time=SEASONS[p.season].sr+.4;else if(k==='g')p.time=+p.time;}
+  if(save.fish!==undefined)save.fish=Array.isArray(save.fish)?save.fish.filter(f=>typeof f==='string'&&Object.prototype.hasOwnProperty.call(FISH,f)):[];
+  if(save.tier!==undefined){if(!isO(save.tier))delete save.tier;else for(const k in save.tier){if(!Object.prototype.hasOwnProperty.call(TIERS,k)){delete save.tier[k];continue;}const v=Math.floor(+save.tier[k]);save.tier[k]=Number.isFinite(v)?clamp(v,0,TIERS[k].length-1):0;}}
+  if(save.acorns!==undefined){const a=Math.floor(+save.acorns);save.acorns=Number.isFinite(a)&&a>0?a:0;}
+  if(save.today&&!isO(save.today))save.today={d:'',n:0};}
 function bootGarden(g){
   KEY='hedgerow.garden.'+g.id;CURG=g;const fresh=SAVE0();for(const k in save)delete save[k];Object.assign(save,fresh);
-  try{const raw=localStorage.getItem(KEY);if(raw)Object.assign(save,JSON.parse(raw));}catch(e){}
-  migrateSave();S.nwPrev={t:save.seenAt||save.upd||0,old:!!(save.g||save.f)};
+  try{const raw=localStorage.getItem(KEY),d=raw&&JSON.parse(raw);if(d&&typeof d==='object'&&!Array.isArray(d))Object.assign(save,d);}catch(e){}
+  migrateSave();saveSane();S.nwPrev={t:save.seenAt||save.upd||0,old:!!(save.g||save.f)};
   for(const b of S.birds)releaseSlot(b);S.birds.length=0;
   S.owl=null;S.sq=null;S.cat=null;S.hog=null;S.badger=null;S.fox=null;S.hawk=null;S.can=null;S.vcan=null;S.pig=null;S.flets=null;S.bugs.length=0;S.moths.length=0;S.parts.length=0;S.floats.length=0;S.bats.length=0;S.worms.length=0;S.hinted={};S.quiet=0;if(S.holes)S.holes.length=0;
   for(const k of['tube','suet','nyjer','peanut']){ST[k].down=null;ST[k].chew=0;}ST.table.roofOff=null;
@@ -6462,6 +6478,7 @@ function vRows(){const n=village.gardens.length,hi=village.gardens.reduce((m,g)=
 
 function gardenInfo(g){try{const d=JSON.parse(localStorage.getItem('hedgerow.garden.'+g.id)||'{}');return{n:Object.keys(d.seen||{}).length,p:Object.keys(d.pressed||{}).length};}catch(e){return{n:0,p:0};}}
 function drawVillage(){
+  if(villageSane())saveVillage();
   const cv=$('vCv'),sc=$('vScroll');if(!cv||!sc)return;const vw=innerWidth,vh=innerHeight;
   const hd=$('vHead'),foot=$('vFoot'),top=hd?Math.round(hd.getBoundingClientRect().bottom+6):110,bot=foot&&foot.offsetParent?Math.round(vh-foot.getBoundingClientRect().top+4):6;
   sc.style.top=top+'px';sc.style.bottom=bot+'px';const avH=Math.max(120,vh-top-bot);
@@ -6601,7 +6618,7 @@ function enterGarden(g,mode){if(!FAM.cfg)return enterNow(g,mode);if(vEntering)re
   $('gGo').onclick=createGarden;$('gName').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();createGarden();}});
   $('gOptGo').onclick=()=>{vSheet(null,false);enterGarden(vOptG);};$('gOptDel').onclick=removeGarden;
   document.querySelectorAll('[data-vclose]').forEach(b=>b.onclick=()=>vSheet(null,false));
-  const redraw=()=>{if($('vCv'))try{drawVillage();}catch(e){console.warn(e);}};window.addEventListener('resize',()=>setTimeout(redraw,120));
+  const redraw=()=>{if($('vCv'))try{drawVillage();}catch(e){console.warn(e);errAdd(String(e&&e.message||e),'village map',e&&e.stack);}};window.addEventListener('resize',()=>setTimeout(redraw,120));
   if(document.fonts&&document.fonts.load)Promise.all([document.fonts.load('700 20px "Hedgerow Hand"'),document.fonts.load('400 16px "Hedgerow Hand"')]).then(redraw,redraw);redraw();}
 
 document.addEventListener('visibilitychange',()=>{if(document.hidden){persist();if(AU.ac)AU.ac.suspend().catch(()=>{});}else{if(AU.ac&&AU.on)AU.ac.resume().catch(()=>{});last=performance.now();}});
@@ -6631,7 +6648,8 @@ function frame(now){
   let dt=(now-last)/1000;last=now;if(!(dt>0))dt=.016;if(dt>.1)dt=.1;
   if(!(drag.id!==null&&drag.moved)){const d=camT-cam;cam=Math.abs(d)<.4?camT:cam+d*Math.min(1,dt*7.5);}
   updateNav(false);
-  try{update(dt);render();}catch(e){if(!frame.err){frame.err=1;console.error(e);}}
+  try{update(dt);render();}catch(e){// the game carries on; each different fault goes once to the keeper's Problems list
+    const k=String(e&&e.message||e);frame.err=frame.err||new Set();if(!frame.err.has(k)&&frame.err.size<10){frame.err.add(k);console.error(e);errAdd(k,'game loop',e&&e.stack);}}
   uiT+=dt;if(uiT>.25){uiT=0;updateHud();}
   saveT+=dt;if(saveT>6){saveT=0;persist();}
 }
@@ -6648,9 +6666,11 @@ function famMark(id){if(!FAM.cfg||!id||FAM.dirty[id])return;FAM.dirty[id]=1;famK
 const b64e=t=>btoa(unescape(encodeURIComponent(t))),b64d=t=>decodeURIComponent(escape(atob(String(t).replace(/\s/g,''))));
 const b64u=t=>b64e(t).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''),b64ud=t=>b64d(t.replace(/-/g,'+').replace(/_/g,'/'));
 function famErr(code,msg){const e=new Error(msg);e.code=code;return e;}
+// a request that hangs (a captive wifi page, a dead connection) gives up rather than blocking every later sync
+function tfetch(u,o,ms){if(typeof AbortController!=='function')return fetch(u,o);const ac=new AbortController();setTimeout(()=>ac.abort(),ms||40000);return fetch(u,Object.assign({},o,{signal:ac.signal}));}
 async function gh(method,path,body,keep){
   const txt=body?JSON.stringify(body):undefined;
-  let r;try{r=await fetch(`https://api.github.com/repos/${FAM.cfg.r}${path}`,{method,cache:'no-store',keepalive:!!(keep&&txt&&txt.length<60000),
+  let r;try{r=await tfetch(`https://api.github.com/repos/${FAM.cfg.r}${path}`,{method,cache:'no-store',keepalive:!!(keep&&txt&&txt.length<60000),
     headers:Object.assign({Authorization:'Bearer '+FAM.cfg.k,Accept:'application/vnd.github+json'},txt?{'Content-Type':'application/json'}:{}),body:txt});}
   catch(e){throw famErr('offline','No connection');}
   if(r.status===401)throw famErr('key','The family key no longer works. It may have run out or been deleted.');
@@ -7265,7 +7285,7 @@ $('tabY').onclick=()=>openLog('y');
 window.HEDGEROW={newGarden:(name,mode)=>{vNewSpot=freeSpot();$('gName').value=name;vMode=mode||'garden';createGarden();},village:()=>village,vmap:()=>VMAP,merge:famMerge,pond:{feed:()=>feedFish(),fish:()=>FR.length,ducks:()=>{S.duckCool=0;S.ducks=null;for(let i=0;i<400&&!S.ducks;i++)updPondLife(.5);return !!S.ducks;},heron:()=>{save.fish=save.fish&&save.fish.length?save.fish:['goldfish'];S.heronCool=0;for(let i=0;i<400&&!S.heron;i++)updPondLife(.5);return !!S.heron;},
   slug:()=>{const B=vegArr();if(!B.some(Boolean))B[0]=newVeg('lettuce',.5);S.slugs=S.slugs||[];S.slugs.push({kind:Math.random()<.5?'snail':'slug',x:VG.x0+20*SC,y:VG.yf+4*SC,i:B.findIndex(Boolean),dir:1,t:0,state:'crawl'});return S.slugs.length;},
   mouse:()=>{S.mouseCool=0;S.mouse=null;const n=E.night;E.night=1;for(let i=0;i<400&&!S.mouse;i++)updMouse(.5);E.night=n;return !!S.mouse;},strike:()=>{S.wxKey='storm';S.lastHit=-1e9;strikeGarden();S.flash=1;return save.dmg;},storm:()=>{S.wxKey='storm';S.wxHold=S.T+600;S.boltT=0;},
-  cubs:()=>{S.foxCool=0;S.fox=null;const n=E.night;E.night=1;for(let i=0;i<600&&!S.fox;i++)updFox(.5);E.night=n;if(S.fox&&!(S.fox.cubs||[]).length){S.fox.cubs=[];const ss=SEASON;foxCubs(S.fox);}return S.fox&&(S.fox.cubs||[]).length;},
+  cubs:()=>{S.foxCool=0;S.fox=null;const n=E.night;E.night=1;for(let i=0;i<600&&!S.fox;i++)updFox(.5);E.night=n;if(S.fox&&!(S.fox.cubs||[]).length){S.fox.cubs=[];foxCubs(S.fox);}return S.fox&&(S.fox.cubs||[]).length;},
   veg:()=>vegArr(),grow:h=>{for(const p of vegArr())if(p)p.age+=h;},frogs:()=>{S.frogs=[];for(let i=0;i<10;i++){const a=rand(.3,2.8);S.frogs.push({x:PD.cx+Math.cos(a)*(PD.rx+4*SC),y:PD.cy+Math.sin(a)*(PD.ry+3*SC),dir:1,t:0,hop:0,stay:60});if(S.frogs.length>=2)break;}},drag:()=>{S.drag=[{x:PD.cx,y:PD.cy-40*SC,tx:PD.cx,ty:PD.cy-40*SC,t:0,hov:2,dir:1}];}},fam:{sync:()=>famSync(),invite:()=>famInvite(),state:()=>FAM,open:openFam},fn:{openHome,openLog,openFlowerCard,potXY,foodScore,plantFrac,pressFlower,closeCard,closeLog,openShop},enter:i=>enterGarden(village.gardens[i]),snowNow:v=>{S.snow=v;},cat:()=>{S.catCool=0;catStart();},G,seen:()=>save.seen,identify:(id)=>{const b=S.birds.find(b=>b.sp.id===id);identify(id,b||null,0,0);},squirrel:()=>{S.sqCool=0;sqStart();return S.sq&&S.sq.target;},gale:()=>galeHit(),knock:k=>k==='roof'?blowRoof():knockDown(k),bugs:()=>S.bugs.map(b=>b.kind+':'+b.state),moths:()=>S.moths.length,bed:()=>bedArr(),water:()=>waterBed(),grow:h=>{for(const pl of bedArr())if(pl)pl.age+=h;},thirst:()=>{for(const pl of bedArr())if(pl)pl.w=.05;},pan:p=>{camT=pageCam(p);cam=camT;},cam:()=>({cam,camMax,NWW,W,SW,WX0}),S,ST,setSeason,save:()=>save,owned,fledge:()=>fledge(save.nest),setTime:h=>{S.time=h;},setWeather:k=>{if(WX[k]){S.wxKey=k;S.wxHold=S.T+600;}},spawn:id=>spawnBird(BYID[id],0),hawk:spawnHawk,refill,nw:{ringHost,ringDay,openAdv,advDo,advState,advWaiting,camOvernight,openCam,ybRoll,yb,shore:()=>S.shore,mudGeo,updShore,xmasPlace,parcelTap,camXY,advRect,MAG,save:()=>save,village:()=>village,shoreMag,shoreMagEnd,updMigSky,nwUpdate,ringTap,updSleigh,openLog,nwSeasonOn,openKeep,keepTab,giftCheck,checkUpdate,errAdd,errFlush,famSync,famFresh,drawPortrait,drawSketch,drawAdvIcon,camScene}};
 })();
 </script>

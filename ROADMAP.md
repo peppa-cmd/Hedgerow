@@ -46,7 +46,18 @@ Hedgerow is a calm garden on the cliffs above Old Leigh. You look after the feed
 - **Snow.** It snows more often in winter and lies longer, and the hills, fields and rooftops of Leigh turn white with the garden.
 - **Rainbows.** A new weather, sunny showers, brings a rainbow over the estuary when the sun is low.
 
-## Phase 2.21: more keeper's tools (this release)
+## Phase 2.22: a full check (this release)
+
+A full code check and stress test: every family garden played through simulated days and seasons, thousands of random taps, swipes and long presses (keeper's tools included), damaged saves, a full phone, a dropped or slow connection, GitHub errors, every screen size from the smallest iPhone to an iPad, rotation, and the turn of the year, Christmas and the clock changes. Nothing crashed in normal play, and nothing leaked over long sessions. What it found, now fixed:
+
+- **Damaged gardens still open.** A garden file with something missing or garbled (from an old version or a half-finished save) could stop the garden opening, or freeze it. Anything unusable is now tidied away as the garden opens, and a damaged village list no longer blocks making a new garden.
+- **No two gardens on one plot.** Two phones making a garden at the same moment could put both on the same plot, hiding one on the map. The older garden keeps the plot and the other moves to the next empty one, the same on every phone.
+- **A stuck connection no longer stops syncing.** A request that never answered (a café wifi login page, a dead connection) blocked every later sync, parcel check and update check until the app was closed. Requests now give up after 40 seconds.
+- **Problems in the game itself are reported.** A fault inside the running garden was only logged on the phone. Each different one now goes to the Problems tab.
+- **Send says what happened.** The "on the way" or "didn't work" message under Send vanished after two seconds; it now stays until you choose something else. A sign-in page pretending to be GitHub no longer counts as sent.
+- **The smallest iPhones.** On 320-point screens the menu button and the last dock button were cut off. The top bar and dock now fit.
+
+## Phase 2.21: more keeper's tools (shipped)
 
 - **Put a garden back.** Every garden card in Players has Earlier versions: pick a time from the village history, see how the garden was then (journal, acorns, decorations, certificates), and tap twice to put it back. Phones with that garden open reload into the restored garden within ten minutes and say so. Earlier versions are never merged back in.
 - **Problem reports.** Every phone notes what goes wrong, including problems in the first moments after opening, and sends it to the village at most once a minute. The new Problems tab lists the last two weeks, with the garden, the phone, the version and the details, and can clear them.
