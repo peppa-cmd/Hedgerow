@@ -46,7 +46,15 @@ Hedgerow is a calm garden on the cliffs above Old Leigh. You look after the feed
 - **Snow.** It snows more often in winter and lies longer, and the hills, fields and rooftops of Leigh turn white with the garden.
 - **Rainbows.** A new weather, sunny showers, brings a rainbow over the estuary when the sun is low.
 
-## Phase 2.20: the keeper's tools work again (this release)
+## Phase 2.21: more keeper's tools (this release)
+
+- **Put a garden back.** Every garden card in Players has Earlier versions: pick a time from the village history, see how the garden was then (journal, acorns, decorations, certificates), and tap twice to put it back. Phones with that garden open reload into the restored garden within ten minutes and say so. Earlier versions are never merged back in.
+- **Problem reports.** Every phone notes what goes wrong, including problems in the first moments after opening, and sends it to the village at most once a minute. The new Problems tab lists the last two weeks, with the garden, the phone, the version and the details, and can clear them.
+- **Send anything.** Send to a garden replaces Give acorns: acorns, any seeds, a hat, any decoration, or a rare visitor on its way (a kingfisher, waxwings, a red squirrel, a regatta or pigeon post), to any garden, free play included.
+- **Each garden's week.** A row of seven days on each Players card shows which days the garden was played, darker for longer.
+- **Gifts can't arrive twice.** A parcel already on screen could be queued again by the next check, which would have paid out acorns twice.
+
+## Phase 2.20: the keeper's tools work again (shipped)
 
 - **Updates reach phones again.** The last three releases kept the old version number, so phones thought they were up to date. "Check for a new version" now says in the panel what it found and updates straight away.
 - **Gifts arrive while you play.** Gardens look for parcels every five minutes and when you come back to the app, not only when a garden is opened. New parcels are no longer hidden behind old ones.

@@ -415,6 +415,20 @@ input{-webkit-user-select:text;user-select:text}
 .kx{position:sticky;top:0;align-self:flex-end;flex:none;z-index:3;width:40px;height:40px;margin-bottom:-52px;border-radius:20px;background:rgba(243,236,216,.96);box-shadow:0 2px 8px rgba(0,0,0,.18);display:grid;place-items:center}
 .kx svg{width:16px;height:16px;stroke:var(--pen);stroke-width:2.2;fill:none;stroke-linecap:round}
 .kgrid b.kold{color:var(--rpen)}
+.kweek{display:flex;align-items:center;gap:4px;margin:2px 0 8px;flex-wrap:wrap}
+.kd{width:24px;height:24px;border-radius:7px;display:grid;place-items:center;border:1.5px solid rgba(39,48,74,.22)}
+.kd i{font:700 11px/1 var(--round);font-style:normal;color:var(--pencil)}
+.kd.l1{background:rgba(74,138,102,.28);border-color:transparent}.kd.l2{background:rgba(74,138,102,.6);border-color:transparent}.kd.l3{background:#3f7a5a;border-color:transparent}
+.kd.l2 i,.kd.l3 i{color:#f6efdc}
+.kweek em{font:500 12.5px/1.2 var(--round);color:var(--pencil);margin-left:6px;font-style:normal}
+.kver{margin-top:10px;display:flex;flex-direction:column;gap:8px}
+.kver .chips{justify-content:flex-start}
+.kvb,.kwarn{font:600 13px/1 var(--round)}
+.kcard .kvb{align-self:flex-start;padding:8px 14px;border-radius:16px;border:1.5px solid rgba(39,48,74,.3);color:var(--pen)}
+.keep button.kwarn{background:#b0402e;color:#f6efdc;border-color:#b0402e}
+.keep button.ksend{background:var(--pen);color:#f6efdc}
+.kerr{font:600 14px/1.35 var(--round);color:var(--rpen);margin:4px 0 2px;word-break:break-word}
+.keep details{word-break:break-word}.keep details summary{cursor:pointer}
 </style>
 </head>
 <body class="pre">
@@ -465,7 +479,7 @@ input{-webkit-user-select:text;user-select:text}
 <div id="giftS" class="overlay" hidden role="dialog" aria-label="Leave a gift"><div class="ov-card show act"><h2>Leave a gift</h2><p class="sub">Choose a garden and a present. They’ll find it the next time they visit.</p><div class="chips" id="giftTo"></div><div class="chips seg" id="giftKind"><button data-v="seeds">Seed packet</button><button data-v="hat">Santa hat</button></div><div class="gopts" id="giftItems"></div><input id="giftNote" maxlength="60" placeholder="Add a note (optional)" autocomplete="off"><p class="sub small" id="giftCost"></p><div class="ov-btns"><button class="btn" id="giftNo">Not now</button><button class="btn gold2" id="giftGo">Leave it</button></div></div></div>
 <div id="gOpenS" class="overlay" hidden role="dialog" aria-label="A gift"><div class="ov-card show act"><h2>A gift for you</h2><p class="sub" id="gOpenSub"></p><canvas id="gOpenCv" width="400" height="400"></canvas><p class="sub" id="gOpenWhat"></p><p class="sub note" id="gOpenNote"></p><div class="ov-btns"><button class="btn gold2" id="gOpenGo">Unwrap it</button></div></div></div>
 <div id="albumS" class="overlay" hidden role="dialog" aria-label="Family album"><div class="ov-card show act wide"><h2>Family album</h2><p class="sub" id="albumSub"></p><div class="agrid" id="albumGrid"></div><div class="ov-btns"><button class="btn" id="albumMore" hidden>Show older photos</button><button class="btn" id="albumClose">Close the album</button></div></div><div id="albumBig" hidden><img id="albumBigImg" alt="A photo from the family album"><p id="albumBigCap"></p></div></div>
-<div id="keepS" class="overlay" hidden role="dialog" aria-label="Keeper’s tools"><div class="ov-card show act wide"><button class="kx" id="keepX" aria-label="Close"><svg viewBox="0 0 16 16"><path d="M3 3l10 10M13 3 3 13"/></svg></button><h2>Keeper’s tools</h2><div class="chips seg" id="keepTabs"><button data-v="players" aria-pressed="true">Players</button><button data-v="controls">Controls</button></div><div id="keepBody" class="keep"></div><div class="ov-btns"><button class="btn" id="keepClose">Close</button></div></div></div>
+<div id="keepS" class="overlay" hidden role="dialog" aria-label="Keeper’s tools"><div class="ov-card show act wide"><button class="kx" id="keepX" aria-label="Close"><svg viewBox="0 0 16 16"><path d="M3 3l10 10M13 3 3 13"/></svg></button><h2>Keeper’s tools</h2><div class="chips seg" id="keepTabs"><button data-v="players" aria-pressed="true">Players</button><button data-v="controls">Controls</button><button data-v="problems">Problems</button></div><div id="keepBody" class="keep"></div><div class="ov-btns"><button class="btn" id="keepClose">Close</button></div></div></div>
 <div id="advS" class="overlay" hidden role="dialog" aria-label="Advent calendar"><div class="ov-card show act adv"><h2>Advent calendar</h2><p class="sub small" id="advName"></p><p class="sub" id="advSub"></p><div class="advgrid" id="advGrid"></div><div class="advopen" id="advOpen" hidden><canvas id="advCv" width="240" height="240"></canvas><div><b id="advT"></b><p id="advTx"></p></div></div><div class="ov-btns"><button class="btn" id="advClose">Close the calendar</button></div></div></div>
 <div id="camS" class="overlay" hidden role="dialog" aria-label="Trail camera"><div class="ov-card show act wide"><h2>Trail camera</h2><p class="sub" id="camSub"></p><div id="camList" class="camlist"></div><div class="ov-btns"><button class="btn" id="camClose">Done</button></div></div></div>
 <div id="xmasS" class="overlay" hidden role="dialog" aria-label="A present from the gnome"><div class="ov-card"><canvas id="xmasCv" width="900" height="1200" aria-label="A Christmas card from the gnome"></canvas><p class="xmaswhat" id="xmasWhat"></p><div class="ov-btns"><button class="btn gold" id="xmasSave">Save picture</button><button class="btn" id="xmasClose">Lovely</button></div></div></div>
@@ -581,6 +595,8 @@ input{-webkit-user-select:text;user-select:text}
 <div id="flash"></div>
 
 <script>
+window.__hedgeEarly=[];addEventListener('error',e=>{const a=[e.message,(e.filename||'').split('/').pop()+':'+e.lineno+':'+e.colno,e.error&&e.error.stack];window.__hedgeErr?window.__hedgeErr(...a):window.__hedgeEarly.push(a);});
+addEventListener('unhandledrejection',e=>{const r=e.reason;if(r&&r.code)return;const a=[r&&r.message||String(r),'promise',r&&r.stack];window.__hedgeErr?window.__hedgeErr(...a):window.__hedgeEarly.push(a);});
 if(navigator.standalone)document.documentElement.classList.add('ios-app');
 (()=>{
 'use strict';
@@ -3710,7 +3726,7 @@ function gnomeShuffle(hidden){const g=gnomeState(),e=gnomeEnv(),r=Math.random(),
   g.trail=S.snow>.3&&Math.hypot(nw.x-old.x,nw.y-old.y)>24*SC?{u0:(old.x-WX0)/SW,v0:gv(old.y),u1:(nw.x-WX0)/SW,v1:gv(nw.y),t:Date.now()}:null;
   GNW.fresh=true;persist();}
 const GNW={seen:0,moved:true,hid:0,fresh:false,anim:null,poke:0,pokes:[],grumpy:0,chk:0};
-let stT=0;function statTick(){const now=performance.now();if(started&&!document.hidden&&stT){const st=stOf();st.ms+=Math.min(1000,now-stT);}stT=now;}
+let stT=0;function statTick(){const now=performance.now();if(started&&!document.hidden&&stT){const st=stOf(),d0=Math.min(1000,now-stT);st.ms+=d0;const dk=S.dk||(S.dk=todayStr());st.dd=st.dd||{};if(!(dk in st.dd)){st.dd[dk]=0;const ks=Object.keys(st.dd);if(ks.length>14)for(const k of ks.slice(0,ks.length-14))delete st.dd[k];}st.dd[dk]+=d0;}stT=now;}
 function liftTick(){statTick();const L2=potLift;if(!L2||drag.id===null||camMax<=0)return;const now=performance.now(),m=34,side=L2.sx<m?-1:L2.sx>W-m?1:0,p=page();
   if(!side||(side<0&&p<=0)||(side>0&&p>=NPAGE-1)){L2.edge=0;}else if(!L2.edge)L2.edge=now;else if(now-L2.edge>420&&Math.abs(camT-cam)<2){goPage(p+side);L2.edge=now+500;AU.burst(.12,520,.6,.05,0);}
   movePot(L2.j,L2.sx+cam+L2.dx,L2.sy+L2.dy);}
@@ -4618,8 +4634,8 @@ $('giftGo').onclick=async()=>{if(!giftReady()||!GIFT.item||GIFT.busy)return;cons
   finally{GIFT.busy=false;$('giftGo').disabled=!GIFT.item;}};
 // on arriving in a garden: anything waiting?
 async function giftCheck(){if(!giftReady())return;const id=CURG.id;albumList().then(l=>albumN(l.length)).catch(()=>{});try{const r=await gh('GET',`/contents/gifts/${id}`);if(r.status!==200)return;const list=(await r.json()).filter(f=>f.type==='file'&&f.name.endsWith('.json'));
-  const seen=save.giftsSeen||[];for(const f of list.filter(f=>!seen.includes(f.name)&&!GIFT.q.some(q=>q.f.name===f.name)).slice(0,6)){const fr=await gh('GET',`/contents/gifts/${id}/${f.name}`);if(fr.status!==200)continue;
-    try{const d=JSON.parse(b64d((await fr.json()).content));if(d&&(d.kind==='seeds'&&PL[d.item]||d.kind==='hat'&&HATS[d.item]||d.kind==='acorns'&&d.item>0&&d.item<=500))GIFT.q.push({f,d,g:id});}catch(e){}}
+  const seen=save.giftsSeen||[];GIFT.got=GIFT.got||new Set();for(const f of list.filter(f=>!seen.includes(f.name)&&!GIFT.got.has(f.name)).slice(0,6)){GIFT.got.add(f.name);const fr=await gh('GET',`/contents/gifts/${id}/${f.name}`);if(fr.status!==200){GIFT.got.delete(f.name);continue;}
+    try{const d=JSON.parse(b64d((await fr.json()).content));if(d&&(d.kind==='seeds'&&PL[d.item]||d.kind==='hat'&&HATS[d.item]||d.kind==='acorns'&&d.item>0&&d.item<=500||d.kind==='deco'&&(DECO[d.item]||SDECO[d.item])||d.kind==='visitor'&&GVIS[d.item]))GIFT.q.push({f,d,g:id});}catch(e){}}
   giftNext();}catch(e){}
   noteCheck();}
 function giftNext(){if(GIFT.cur||!GIFT.q.length||!started||!CURG)return;if(cardOpen||plantOpen||shopOpen||menuOpen||decoOpen||!$('certS').hidden||!$('showS').hidden||!$('huntS').hidden||!$('dipS').hidden||!$('albumS').hidden){setTimeout(giftNext,2000);return;}
@@ -4636,16 +4652,17 @@ function drawParcel(open){const cv=$('gOpenCv'),c=cv.getContext('2d'),S0=cv.widt
     const ic=document.createElement('canvas');ic.width=ic.height=Math.round(90*k);bloomIcon(ic,d.item);c.drawImage(ic,-45*k,-46*k,90*k,90*k);
     c.fillStyle='#4a3a2a';c.font=`700 ${Math.round(15*k)}px ${SERIF}`;c.textAlign='center';c.fillText(PL[d.item].name,0,58*k);c.font=`italic ${Math.round(10*k)}px ${SERIF}`;c.fillStyle='#7a6a50';c.fillText('Seeds',0,70*k);}
   else if(d.kind==='acorns'){c.fillStyle='rgba(0,0,0,0.16)';ell(c,0,60*k,72*k,10*k,0);c.fill();const R=mulberry32(5),n=Math.min(26,8+Math.round(d.item/3)),P=[];for(let i=0;i<n;i++){const a=R()*Math.PI,r=Math.sqrt(R())*56*k;P.push([Math.cos(a)*r*1.1,54*k-Math.sin(a)*r*.75,R()*2-1]);}P.sort((p,q)=>p[1]-q[1]);for(const p of P){c.save();c.translate(p[0],p[1]);c.scale(4.2*k,4.2*k);gAcorn(c,0,0,p[2]);c.restore();}}
+  else if(d.kind==='deco'||d.kind==='visitor')giftArt(c,d,k);
   else{gHatAt(c,HATS[d.item],0,56*k,-.08,5.4*k);}
   c.restore();}
 $('gOpenGo').onclick=()=>{const q=GIFT.cur;if(!q)return;if(!GIFT.open){GIFT.open=1;drawParcel(1);const d=q.d;
-    $('gOpenWhat').textContent=d.kind==='acorns'?(save.mode==='garden'?`${d.item} acorns to spend in the shop!`:`${d.item} acorns. They’re for gardens rather than free play, but it’s the thought that counts.`):d.kind==='seeds'?`A packet of ${PL[d.item].name.toLowerCase()} seeds. Plant them for free from the flower bed.`:gnomeOn()?`A ${HATS[d.item].n} for the gnome. He’s put it on already.`:`A ${HATS[d.item].n} for a gnome. It will wait in the shed until you have one.`;
+    $('gOpenWhat').textContent=d.kind==='deco'?giftDecoSay(d.item):d.kind==='visitor'?GVIS[d.item].say:d.kind==='acorns'?(save.mode==='garden'?`${d.item} acorns to spend in the shop!`:`${d.item} acorns. They’re for gardens rather than free play, but it’s the thought that counts.`):d.kind==='seeds'?`A packet of ${PL[d.item].name.toLowerCase()} seeds. Plant them for free from the flower bed.`:gnomeOn()?`A ${HATS[d.item].n} for the gnome. He’s put it on already.`:`A ${HATS[d.item].n} for a gnome. It will wait in the shed until you have one.`;
     $('gOpenNote').textContent=d.note?`“${d.note}”`:'';$('gOpenGo').textContent='Thank you!';for(let j=0;j<5;j++)setTimeout(()=>AU.burst(.15,[1047,1319,1568,2093,2637][j],1.2,.1,0),j*100);
     if(d.kind==='acorns'){if(save.mode==='garden'){save.acorns=(save.acorns||0)+d.item;S.acLast=save.acorns;updateHud();}}
-    else if(d.kind==='seeds'){save.packets=save.packets||{};save.packets[d.item]=(save.packets[d.item]||0)+1;}else{save.hats=save.hats||{};save.hats[d.item]=1;if(gnomeOn())gnomeState().hat=d.item;}
+    else if(d.kind==='deco')giftDeco(d.item);else if(d.kind==='visitor'){GIFT.visit=d.item;GVIS[d.item].go();}else if(d.kind==='seeds'){save.packets=save.packets||{};save.packets[d.item]=(save.packets[d.item]||0)+1;}else{save.hats=save.hats||{};save.hats[d.item]=1;if(gnomeOn())gnomeState().hat=d.item;}
     save.giftsSeen=(save.giftsSeen||[]).concat([q.f.name]).slice(-40);save.giftsGot=(save.giftsGot||0)+1;persist();
     gh('DELETE',`/contents/gifts/${q.g}/${q.f.name}`,{message:'Gift opened',sha:q.f.sha}).catch(()=>{});return;}
-  $('gOpenS').hidden=true;GIFT.cur=null;setTimeout(giftNext,600);};
+  $('gOpenS').hidden=true;GIFT.cur=null;if(GIFT.visit){const v=GVIS[GIFT.visit];GIFT.visit=null;if(v)v.nav();}setTimeout(giftNext,600);};
 /* ---------- the family photo album */
 const ALB={list:null,likes:null,sha:null,urls:{},shown:16,busy:false,n:+(localStorage.getItem('hedgerow-album-n')||0)};
 function albumN(n){ALB.n=n;try{localStorage.setItem('hedgerow-album-n',String(n));}catch(e){}}
@@ -4704,7 +4721,7 @@ function keepPlayers(){const B=$('keepBody'),rows=keepRows(),day=864e5,now=Date.
   let h=`<p class="ksum">${rows.length} garden${rows.length===1?'':'s'}. ${today} played in the last day, ${week} in the last week. Between them they’ve found ${seenAll.size} of the ${ALL.length} things in the journal.${top?` Most visits: ${esc(top.g.name)}.`:''}</p>`;
   for(const{g,sv}of rows){const st=sv.st||{},gm=sv.mode==='garden',seen=Object.keys(sv.seen||{}).filter(id=>BYID[id]).length,certs=Object.keys(sv.certs||{}).length;
     const cell=(k,v)=>`<div><i>${k}</i><b>${v}</b></div>`;
-    h+=`<div class="kcard"><div class="khead"><b>${esc(g.name)}${g.id===SHOWBOSS?' (you)':''}</b><span>${gm?'Garden':'Free play'}, ${agoStr(sv.upd)}</span></div><div class="kgrid">`+
+    h+=`<div class="kcard"><div class="khead"><b>${esc(g.name)}${g.id===SHOWBOSS?' (you)':''}</b><span>${gm?'Garden':'Free play'}, ${agoStr(sv.upd)}</span></div>${weekRow(sv)}<div class="kgrid">`+
       cell('Journal',`${seen} of ${ALL.length}`)+cell('Certificates',certs)+cell('Bird visits',num(sv.visits))+
       cell('Play time',st.ms?hmin(st.ms):'–')+cell('Days played',st.dn||'–')+cell('Times opened',st.ses||'–')+
       (gm?cell('Acorns now',num(sv.acorns))+cell('Earned',st.since?num(st.earned):'–')+cell('Spent',st.since?num(st.spent):'–')+cell('Garden’s worth',num(gardenValue(sv))):'')+
@@ -4713,9 +4730,9 @@ function keepPlayers(){const B=$('keepBody'),rows=keepRows(),day=864e5,now=Date.
       cell('Season now',((sv.g||sv.f||{}).season||'spring').replace(/^./,ch=>ch.toUpperCase()))+cell('This year’s list',sv.yb&&sv.yb.cur?Object.keys(sv.yb.cur.sp||{}).length:'–')+
       (nwDec()?cell('Advent doors',sv.adv&&sv.adv.y===nwNow().getFullYear()?`${Object.keys(sv.adv.open||{}).length} of 25`:'0 of 25'):'')+
       `<div><i>Version</i><b${sv.build===BUILD?'':' class="kold"'}>${sv.build===BUILD?'Newest':sv.build?esc(sv.build.slice(5,10).split('-').reverse().join('/'))+', old':'Older, needs updating'}</b></div>`+
-      `<div><i>Parcels waiting</i><b data-wait="${esc(g.id)}">…</b></div>`+`</div></div>`;}
-  h+=`<p class="knote">Version is the one each garden was last played on. An old version means that phone hasn’t updated yet: opening Hedgerow there and waiting a minute fixes it. Parcels waiting are gifts sent but not yet unwrapped.</p><p class="knote">Play time, days played, times opened, earned, spent, hunts and dips are counted from ${new Date(since).toLocaleDateString('en-GB',{day:'numeric',month:'long'})}, on each phone once it has the update. Garden’s worth adds up what the shop items, upgrades and decorations cost. Figures for other gardens are as of their last sync.</p>`;
-  B.innerHTML=h;keepWaiting();}
+      `<div><i>Parcels waiting</i><b data-wait="${esc(g.id)}">…</b></div>`+`</div>${FAM.cfg?`<div class="kver" data-ver="${esc(g.id)}"><button class="kvb">Earlier versions</button></div>`:''}</div>`;}
+  h+=`<p class="knote">Version is the one each garden was last played on. An old version means that phone hasn’t updated yet: opening Hedgerow there and waiting a minute fixes it. Parcels waiting are gifts sent but not yet unwrapped. The row of days shows when each garden was played: darker means longer. Earlier versions can put a garden back to how it was.</p><p class="knote">Play time, days played, times opened, earned, spent, hunts and dips are counted from ${new Date(since).toLocaleDateString('en-GB',{day:'numeric',month:'long'})}, on each phone once it has the update. Garden’s worth adds up what the shop items, upgrades and decorations cost. Figures for other gardens are as of their last sync.</p>`;
+  B.innerHTML=h;keepWaiting();B.querySelectorAll('.kver').forEach(v=>{v.querySelector('.kvb').onclick=()=>keepVersions(v.dataset.ver,v);});}
 // gifts sent but not yet unwrapped, from the village
 async function keepWaiting(){if(!FAM.cfg)return;const els=()=>[...document.querySelectorAll('#keepBody [data-wait]')];try{const r=await gh('GET','/contents/gifts');const dirs=r.status===200?(await r.json()).filter(f=>f.type==='dir').map(f=>f.name):[];
   const cnt={};await Promise.all(dirs.map(async d=>{try{const q=await gh('GET',`/contents/gifts/${d}`);if(q.status!==200)return;const l=(await q.json()).filter(f=>f.type==='file'&&f.name.endsWith('.json'));cnt[d]={n:l.length,old:l.reduce((m,f)=>Math.min(m,+(f.name.split('_')[0])||Date.now()),Date.now())};}catch(e){}}));
@@ -4740,19 +4757,106 @@ function keepControls(){const B=$('keepBody');B.innerHTML='';
   if(FAM.cfg){r=sec('The village');btn(r,'Hold a garden show',()=>{closeKeep();showAsk();});
     const ta=document.createElement('textarea');ta.maxLength=200;ta.rows=3;ta.placeholder='A note for everyone. They see it the next time they open their garden.';B.appendChild(ta);
     const r2=document.createElement('div');r2.className='chips';B.appendChild(r2);btn(r2,'Send the note',async b=>{const t=ta.value.trim();if(!t)return;b.disabled=true;b.textContent='Sending…';try{await noteSend(t);ta.value='';b.textContent='Sent';}catch(e){b.textContent='Try again';}b.disabled=false;});
-    const gs=village.gardens.filter(g=>g.id!==SHOWBOSS&&(slotGet(g.id)||{}).mode==='garden');
-    if(gs.length){const rg=sec('Give acorns','They pop up as a parcel within a few minutes if the garden is open, or the next time it’s opened.');let pick=gs[0].id;
-      for(const g of gs){const b=btn(rg,g.name,()=>{pick=g.id;rg.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));});b.setAttribute('aria-pressed',String(g.id===pick));}
-      const ra=document.createElement('div');ra.className='chips';B.appendChild(ra);
-      const am=document.createElement('p');am.className='knote';
-      for(const n of[10,25,50,100])btn(ra,`${n} acorns`,async b=>{const lab=b.textContent;b.disabled=true;b.textContent='Sending…';am.textContent='';
-        try{await acornGift(pick,n);b.textContent='Sent ✓';am.textContent=`${n} acorns are on their way to ${gname(pick)}. They pop up as a parcel within a few minutes if that garden is open, or the next time it’s opened.`;keepWaiting();}
-        catch(e){b.textContent='Not sent';am.textContent=`That didn’t work: ${e&&e.message?e.message:'no connection'}. Try again in a minute.`;}
-        setTimeout(()=>{b.textContent=lab;b.disabled=false;},2200);});B.appendChild(am);}}
+    keepSend(B,sec,btn);}
   r=sec('The app',`This is version ${BUILD}. Phones look for a new version when Hedgerow is opened, every half hour while it’s open, and at midnight, and reload when nothing is in the middle of happening.`);
   {const st=document.createElement('p');st.className='knote';const cb=btn(r,'Check for a new version',async b=>{b.disabled=true;b.textContent='Checking…';st.textContent='';const res=await checkUpdate(true);
     b.disabled=false;b.textContent='Check for a new version';st.textContent=res==='new'?`Found version ${UPD.ready}. Updating now…`:res==='same'?`Version ${BUILD} is the newest. Nothing to update.`:res==='local'?'This copy is opened from a file, so it can’t check.':res==='busy'?'Already checking. Try again in a moment.':'Couldn’t reach the website just now. Check the connection and try again.';});B.appendChild(st);}}
-function keepTab(t){KEEP.tab=t;$('keepTabs').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===t)));t==='players'?keepPlayers():keepControls();$('keepBody').scrollTop=0;}
+/* ---------- keeper's tools, part two: putting a garden back, problem reports, sending anything, and each garden's week */
+function whenStr(t){const d=new Date(t),n=nwNow(),hm=d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'}),dd=Math.round((new Date(n.getFullYear(),n.getMonth(),n.getDate())-new Date(d.getFullYear(),d.getMonth(),d.getDate()))/864e5);
+  return dd===0?`Today ${hm}`:dd===1?`Yesterday ${hm}`:`${d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'})} ${hm}`;}
+function devName(ua){ua=ua||'';return /iPad/.test(ua)?'iPad':/iPhone/.test(ua)?'iPhone':/Android/.test(ua)?'Android phone':/Macintosh/.test(ua)?'Mac or iPad':/Windows/.test(ua)?'Windows computer':'Another device';}
+// the last seven days of play, from the minutes counted on each phone
+function weekRow(sv){const st=sv.st||{},dd=st.dd||{},n=nwNow(),cells=[];let days=0;
+  for(let i=6;i>=0;i--){const d=new Date(n.getFullYear(),n.getMonth(),n.getDate()-i),k=nwKey(d),ms=dd[k]||0,up=sv.upd&&nwKey(new Date(sv.upd))===k,min=Math.max(1,Math.round(ms/6e4)),lv=ms>20*6e4?3:ms>5*6e4?2:(ms>0||up)?1:0;if(lv)days++;
+    cells.push(`<span class="kd l${lv}" title="${d.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'short'})}: ${ms?min+' min':up?'played':'not played'}"><i>${'SMTWTFS'[d.getDay()]}</i></span>`);}
+  return`<div class="kweek">${cells.join('')}<em>${days} of the last 7 days</em></div>`;}
+
+/* putting a garden back: every save is a commit in the village, so any earlier one can be brought back */
+async function keepVersions(id,box){box.innerHTML='<p class="knote">Looking through the village history…</p>';
+  try{const r=await gh('GET',`/commits?path=gardens/${id}.json&per_page=100`);if(r.status!==200)throw famErr('http','GitHub said '+r.status);const cs=await r.json();
+    const pick=[];let lastT=Infinity;for(const c of cs){const t=Date.parse((c.commit&&(c.commit.committer||c.commit.author)||{}).date||0);if(!t)continue;if(!pick.length||lastT-t>=45*6e4){pick.push({sha:c.sha,t});lastT=t;}if(pick.length>=15)break;}
+    if(pick.length<2){box.innerHTML='<p class="knote">There are no earlier versions of this garden yet.</p>';return;}
+    box.innerHTML='<p class="knote">Pick a time to see how the garden was then. Newest first.</p>';const row=document.createElement('div');row.className='chips';box.appendChild(row);const info=document.createElement('div');info.className='kvinfo';box.appendChild(info);
+    for(const p of pick.slice(1)){const b=document.createElement('button');b.textContent=whenStr(p.t);b.onclick=()=>{row.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));keepVersion(id,p,info);};row.appendChild(b);}}
+  catch(e){box.innerHTML=`<p class="knote">Couldn’t look just now: ${esc(e.message||'no connection')}.</p>`;}}
+async function keepVersion(id,p,info){info.innerHTML='<p class="knote">Fetching…</p>';
+  try{const r=await gh('GET',`/contents/gardens/${id}.json?ref=${p.sha}`);if(r.status!==200)throw famErr('http','GitHub said '+r.status);const ver=JSON.parse(b64d((await r.json()).content)),sv=ver.save||{},gm=sv.mode==='garden';
+    const seen=Object.keys(sv.seen||{}).filter(x=>BYID[x]).length,cur=CURG&&CURG.id===id?save:slotGet(id)||{},now=Object.keys(cur.seen||{}).filter(x=>BYID[x]).length;
+    info.innerHTML=`<p class="ksum">${whenStr(p.t)}: ${gm?'Grow a garden':'Free play'}, ${((sv.g||sv.f||{}).season||'spring')}. ${seen} in the journal (${now} now)${gm?`, ${num(sv.acorns)} acorns (${num(cur.acorns)} now)`:''}, ${decoCount(sv)} decoration${decoCount(sv)===1?'':'s'}, ${Object.keys(sv.certs||{}).length} certificate${Object.keys(sv.certs||{}).length===1?'':'s'}.</p>`;
+    const row=document.createElement('div');row.className='chips';info.appendChild(row);const b=document.createElement('button');b.textContent='Put the garden back to this';row.appendChild(b);let armed=false;
+    b.onclick=()=>{if(!armed){armed=true;b.textContent='Tap again to put it back';b.classList.add('kwarn');const n=document.createElement('p');n.className='knote';n.textContent='Everything done in this garden since then will be lost.';info.appendChild(n);return;}keepRestore(id,ver,p,b,info);};}
+  catch(e){info.innerHTML=`<p class="knote">Couldn’t fetch that version: ${esc(e.message||'no connection')}.</p>`;}}
+async function keepRestore(id,ver,p,b,info){const g=village.gardens.find(x=>x.id===id);if(!g)return;b.disabled=true;b.textContent='Putting it back…';
+  try{const cur=await gh('GET',`/contents/gardens/${id}.json`);if(cur.status!==200)throw famErr('http','GitHub said '+cur.status);const cj=await cur.json();let meta=null;try{meta=JSON.parse(b64d(cj.content)).meta;}catch(e){}
+    const now=Date.now(),sv=JSON.parse(JSON.stringify(ver.save||{}));Object.assign(sv,{upd:now,resetAt:now,restoreAt:now,restoredTo:p.t,seenAt:now});
+    const w=await gh('PUT',`/contents/gardens/${id}.json`,{message:`${g.name}, put back to ${new Date(p.t).toISOString().slice(0,16).replace('T',' ')}`,content:b64e(JSON.stringify({meta:meta||ver.meta||{id,name:g.name,spot:g.spot,created:g.created},save:sv})),sha:cj.sha});
+    if(w.status!==200&&w.status!==201)throw famErr('http','GitHub said '+w.status);FAM.sha[id]=(await w.json()).content.sha;delete FAM.dirty[id];famKeep();slotSet(id,sv);
+    if(playing(id)){window.__noSave=1;try{sessionStorage.setItem('hedgerow.enter',id);sessionStorage.setItem('hedgerow.restored','1');}catch(e){}location.reload();return;}
+    b.textContent='Done';const n=document.createElement('p');n.className='knote';n.textContent=`${g.name} is back to how it was ${whenStr(p.t).replace(/^(Today|Yesterday)/,m=>m.toLowerCase())}. If it’s open on someone’s phone, it reloads there within ten minutes.`;info.appendChild(n);}
+  catch(e){b.disabled=false;b.textContent='Put the garden back to this';const n=document.createElement('p');n.className='knote';n.textContent=`That didn’t work: ${e.message||'no connection'}.`;info.appendChild(n);}}
+// on each phone: a garden that's been put back is taken as it is, not merged with what this phone has
+function famRestoreIn(id,rem){const loc=playing(id)?save:slotGet(id);if(!rem||!rem.restoreAt||(loc&&loc.restoreAt===rem.restoreAt))return false;
+  slotSet(id,rem);delete FAM.dirty[id];famKeep();
+  if(playing(id)){window.__noSave=1;try{sessionStorage.setItem('hedgerow.enter',id);sessionStorage.setItem('hedgerow.restored','1');}catch(e){}setTimeout(()=>location.reload(),300);}
+  return true;}
+
+/* problem reports: each phone keeps what went wrong and sends it to the village at most once a minute */
+const ERR={q:[],busy:0,last:0};
+try{ERR.q=JSON.parse(localStorage.getItem('hedgerow.errs')||'[]');if(!Array.isArray(ERR.q))ERR.q=[];}catch(e){ERR.q=[];}
+function errDev(){let d=null;try{d=localStorage.getItem('hedgerow.dev');if(!d){d=Math.random().toString(36).slice(2,10);localStorage.setItem('hedgerow.dev',d);}}catch(e){d='unknown';}return d;}
+function errAdd(m,w,st){try{m=String(m||'');if(!m||/ResizeObserver|^Script error/i.test(m))return;w=String(w||'');const k=m.slice(0,160)+'|'+w;const ex=ERR.q.find(e=>e.k===k);
+    if(ex){ex.n++;ex.t=Date.now();}else{if(ERR.q.length>=20)return;ERR.q.push({k,m:m.slice(0,240),w:w.slice(0,120),st:String(st||'').split('\n').slice(0,5).join(' | ').slice(0,500),t:Date.now(),b:BUILD,g:CURG?CURG.name:'',n:1});}
+    localStorage.setItem('hedgerow.errs',JSON.stringify(ERR.q));}catch(e){}}
+async function errFlush(){if(ERR.busy||!ERR.q.length||!FAM.cfg||Date.now()-ERR.last<6e4)return;ERR.busy=1;ERR.last=Date.now();const dev=errDev(),path=`/contents/errors/${dev}.json`;
+  try{let sha=null,old=[];const r=await gh('GET',path);if(r.status===200){const j=await r.json();sha=j.sha;try{old=JSON.parse(b64d(j.content)).list||[];}catch(e){}}
+    const send=ERR.q.slice(),cut=Date.now()-30*864e5,list=old.filter(e=>e.t>cut);for(const e of send){const o=list.find(x=>x.k===e.k&&x.b===e.b);if(o){o.n+=e.n;o.t=Math.max(o.t,e.t);o.g=e.g||o.g;}else list.push(e);}list.sort((a,b)=>b.t-a.t);
+    const body={message:'A problem report',content:b64e(JSON.stringify({dev,ua:navigator.userAgent.slice(0,180),list:list.slice(0,40)}))};if(sha)body.sha=sha;
+    const w=await gh('PUT',path,body);if(w.status===200||w.status===201){ERR.q=ERR.q.filter(e=>!send.includes(e));localStorage.setItem('hedgerow.errs',JSON.stringify(ERR.q));}}
+  catch(e){}finally{ERR.busy=0;}}
+window.__hedgeErr=errAdd;for(const a of window.__hedgeEarly||[])errAdd(...a);window.__hedgeEarly=[];
+setInterval(errFlush,2*6e4);setTimeout(errFlush,20000);
+async function keepProblems(){const B=$('keepBody');if(!FAM.cfg){B.innerHTML='<p class="ksum">Problem reports travel through the family village.</p>';return;}B.innerHTML='<p class="ksum">Looking for problem reports…</p>';
+  try{const r=await gh('GET','/contents/errors');const files=r.status===200?(await r.json()).filter(f=>f.type==='file'&&f.name.endsWith('.json')):[];const all=[];
+    await Promise.all(files.map(async f=>{try{const q=await gh('GET',`/contents/errors/${f.name}`);if(q.status!==200)return;const d=JSON.parse(b64d((await q.json()).content));for(const e of d.list||[])all.push(Object.assign({ua:d.ua},e));}catch(e){}}));
+    if(KEEP.tab!=='problems')return;const recent=all.filter(e=>Date.now()-e.t<14*864e5).sort((a,b)=>b.t-a.t);
+    let h=`<p class="ksum">${recent.length?`${recent.length} problem${recent.length===1?'':'s'} reported in the last two weeks.`:'No problems reported in the last two weeks.'}</p>`;
+    for(const e of recent)h+=`<div class="kcard"><div class="khead"><b>${esc(e.g||'The village map')}</b><span>${agoStr(e.t)}${e.n>1?`, ${e.n} times`:''}</span></div><p class="kerr">${esc(e.m)}</p><p class="knote">${esc(devName(e.ua))}, version ${esc(e.b)}${e.b===BUILD?'':' (old)'}${e.w?`, at ${esc(e.w)}`:''}</p>${e.st?`<details class="knote"><summary>Details</summary>${esc(e.st)}</details>`:''}</div>`;
+    h+=`<p class="knote">Each phone sends what went wrong, at most once a minute. Problems on an old version are usually fixed already. Send me a new one and I can fix it.</p>`;B.innerHTML=h;
+    if(files.length){const r2=document.createElement('div');r2.className='chips';const b=document.createElement('button');b.textContent='Clear the reports';
+      b.onclick=async()=>{b.disabled=true;b.textContent='Clearing…';for(const f of files){try{await gh('DELETE',`/contents/errors/${f.name}`,{message:'Problem reports cleared',sha:f.sha});}catch(e){}}keepProblems();};r2.appendChild(b);B.appendChild(r2);}}
+  catch(e){B.innerHTML=`<p class="ksum">Couldn’t fetch the reports: ${esc(e.message||'no connection')}.</p>`;}}
+
+/* sending anything: acorns, seeds, a hat, a decoration, or a rare visitor on its way */
+const GVIS={
+ kingfisher:{n:'Kingfisher',a:'a kingfisher',say:'A kingfisher is on its way. Keep watching the pond!',go:()=>{S.kf=null;S.summon='kingfisher';},nav:()=>goPage(2)},
+ waxwing:{n:'Waxwings',a:'waxwings',say:'A flock of waxwings is on its way. Keep watching the tree by the feeders!',go:()=>{S.wax=null;S.summon='waxwing';},nav:()=>goPage(0)},
+ redsquirrel:{n:'Red squirrel',a:'a red squirrel',say:'A red squirrel is on its way. Keep watching the fence!',go:()=>{S.red=null;S.summon='redsquirrel';},nav:()=>{if(page()>1)goPage(1);}},
+ regatta:{n:'Regatta',a:'a regatta',say:'The sailing club is coming out. Watch the estuary!',go:()=>{S.reg=null;S.summon='regatta';},nav:()=>{if(page()>1)goPage(0);}},
+ pigeon:{n:'Pigeon post',a:'a pigeon with a note',say:'A homing pigeon is on its way with a note on its leg.',go:()=>{S.pig=null;S.pigCool=0;},nav:()=>{}}};
+async function keepGift(to,kind,item){const at=Date.now(),body={from:CURG.id,fromName:CURG.name,kind,item,note:'',at};
+  const r=await gh('PUT',`/contents/gifts/${to}/${at}_${CURG.id}.json`,{message:`A gift from ${CURG.name}`,content:b64e(JSON.stringify(body))});if(r.status!==201&&r.status!==200)throw famErr('http','GitHub said '+r.status);}
+function giftDeco(id){const d=decoS(),D=DECO[id]||SDECO[id];if(!D)return;d.own=d.own||{};d.own[id]=1;
+  if(D.move){if(!decoUV(id))decoPlace(id);}else if(DECO[id]&&D.sty){d[id]=d[id]||d['last_'+id]||Object.keys(D.sty)[0];d['last_'+id]=d[id];}else d[id]=1;
+  if(id==='bunting'||id==='xlights'||id==='wreath'||id==='windowbox')buildStatic();}
+function giftDecoSay(id){const D=DECO[id]||SDECO[id];return`${D.n}, for your garden. It’s out already${D.move?'. Press and hold to move it':''}.`;}
+function giftArt(c,d,k){if(d.kind==='deco'){const ic=document.createElement('canvas');ic.width=ic.height=Math.round(150*k);if(DECO[d.item])decoIcon(ic,d.item,DECO[d.item].sty?Object.keys(DECO[d.item].sty)[0]:null);else sdecoIcon(ic,d.item);c.drawImage(ic,-75*k,-75*k,150*k,150*k);return;}
+  if(BYID[d.item]){const ic=document.createElement('canvas');ic.width=ic.height=Math.round(170*k);drawPortrait(ic,d.item,true);c.save();c.beginPath();c.arc(0,0,82*k,0,TAU);c.clip();c.drawImage(ic,-85*k,-85*k,170*k,170*k);c.restore();c.strokeStyle='#e8c04a';c.lineWidth=5*k;c.beginPath();c.arc(0,0,82*k,0,TAU);c.stroke();return;}
+  if(d.item==='regatta'){c.fillStyle='#5f8199';c.fillRect(-80*k,36*k,160*k,30*k);for(const[x,s,col]of[[-34,1,'#f4f0e4'],[30,.8,'#e8423a']]){c.fillStyle='#3a3028';c.beginPath();c.moveTo((x-22*s)*k,36*k);c.lineTo((x+22*s)*k,36*k);c.lineTo((x+16*s)*k,46*k);c.lineTo((x-16*s)*k,46*k);c.fill();c.fillStyle=col;c.beginPath();c.moveTo((x+2*s)*k,32*k);c.lineTo((x+2*s)*k,-60*s*k);c.lineTo((x+34*s)*k,32*k);c.fill();c.beginPath();c.moveTo(x*k,30*k);c.lineTo(x*k,-40*s*k);c.lineTo((x-26*s)*k,30*k);c.fill();}return;}
+  c.fillStyle='#f3ecd8';c.fillRect(-62*k,-40*k,124*k,84*k);c.strokeStyle='#c8b890';c.lineWidth=3*k;c.strokeRect(-62*k,-40*k,124*k,84*k);c.beginPath();c.moveTo(-62*k,-40*k);c.lineTo(0,6*k);c.lineTo(62*k,-40*k);c.stroke();c.fillStyle='#c8392f';c.beginPath();c.arc(0,6*k,9*k,0,TAU);c.fill();}
+function keepSend(B,sec,btn){const gs=village.gardens.filter(g=>g.id!==SHOWBOSS);if(!gs.length)return;
+  const G0={to:gs[0].id,kind:'acorns',item:25},rg=sec('Send to a garden','It pops up as a parcel within a few minutes if the garden is open, or the next time it’s opened.');
+  for(const g of gs){const b=btn(rg,g.name,()=>{G0.to=g.id;rg.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));label();});b.setAttribute('aria-pressed',String(g.id===G0.to));}
+  const mk=()=>{const r=document.createElement('div');r.className='chips';B.appendChild(r);return r;},rk=mk(),ri=mk(),ra=mk(),am=document.createElement('p');am.className='knote';B.appendChild(am);
+  const items=k=>k==='acorns'?[10,25,50,100].map(n=>[n,`${n} acorns`]):k==='seeds'?PLANTS.map(p=>[p.id,p.name]):k==='hat'?HORDER.map(h=>[h,HATS[h].n]):k==='deco'?[...DORDER,...SDORDER].map(id=>[id,(DECO[id]||SDECO[id]).n]):Object.keys(GVIS).map(id=>[id,GVIS[id].n]);
+  const what=()=>{const it=items(G0.kind).find(x=>x[0]===G0.item)||items(G0.kind)[0];return G0.kind==='acorns'?it[1]:G0.kind==='seeds'?`${it[1].toLowerCase()} seeds`:G0.kind==='hat'?`a ${it[1].toLowerCase()}`:G0.kind==='deco'?`the ${it[1].toLowerCase()}`:GVIS[G0.item].a;};
+  const send=btn(ra,'Send',async b=>{b.disabled=true;const w0=what(),to=G0.to;b.textContent='Sending…';am.textContent='';
+    try{await keepGift(to,G0.kind,G0.item);b.textContent='Sent ✓';am.textContent=`${w0[0].toUpperCase()+w0.slice(1)} on the way to ${gname(to)}.`;keepWaiting();}
+    catch(e){b.textContent='Not sent';am.textContent=`That didn’t work: ${e&&e.message?e.message:'no connection'}. Try again in a minute.`;}setTimeout(()=>{b.disabled=false;label();},2200);});send.classList.add('ksend');
+  function label(){send.textContent=`Send ${what()} to ${gname(G0.to)}`;const sv=slotGet(G0.to)||{};am.textContent=G0.kind==='acorns'&&sv.mode&&sv.mode!=='garden'?`${gname(G0.to)} is in free play, where acorns don’t buy anything.`:'';}
+  function fill(){ri.innerHTML='';for(const[id,l]of items(G0.kind)){const b=btn(ri,l,()=>{G0.item=id;ri.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));label();});b.setAttribute('aria-pressed',String(id===G0.item));}label();}
+  for(const[k,l]of[['acorns','Acorns'],['seeds','Seeds'],['hat','A hat'],['deco','A decoration'],['visitor','A visitor']]){const b=btn(rk,l,()=>{G0.kind=k;G0.item=items(k)[0][0];rk.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));fill();});b.setAttribute('aria-pressed',String(k===G0.kind));}
+  fill();}
+function keepTab(t){KEEP.tab=t;$('keepTabs').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===t)));t==='players'?keepPlayers():t==='problems'?keepProblems():keepControls();$('keepBody').scrollTop=0;}
 function openKeep(){if(!keeperOK())return;closeMenu();$('keepS').hidden=false;keepTab(KEEP.tab);}
 function closeKeep(){$('keepS').hidden=true;}
 $('keepTabs').querySelectorAll('button').forEach(b=>b.onclick=()=>keepTab(b.dataset.v));$('keepClose').onclick=closeKeep;$('keepX').onclick=closeKeep;
@@ -4769,7 +4873,7 @@ function noteShow(){const d=NOTE.q;if(!d||!started)return;if(GIFT.cur||GIFT.q.le
   $('noteText').textContent=d.text;$('noteFrom').textContent=`From ${d.from||'the village'}, ${new Date(d.at).toLocaleDateString('en-GB',{day:'numeric',month:'long'})}`;$('noteS').hidden=false;AU.burst(.18,1200,1,.08,0);}
 $('noteOk').onclick=()=>{if(NOTE.q){save.noteSeen=NOTE.q.id;persist();}NOTE.q=null;$('noteS').hidden=true;};
 /* new versions: look when the app is opened, every half hour, and at midnight; reload when nothing is in the middle of happening */
-const BUILD='2026-12-03.2140';
+const BUILD='2026-12-03.2215';
 const UPD={last:0,busy:0,ready:null};
 async function checkUpdate(manual){if(UPD.busy)return'busy';if(!/^https?:$/.test(location.protocol))return'local';if(!manual&&Date.now()-UPD.last<4*6e4)return'wait';UPD.last=Date.now();UPD.busy=1;
   try{const r=await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;const m=(await r.text()).match(/const BUILD='([^']+)'/);
@@ -6565,7 +6669,7 @@ const famContent=g=>b64e(JSON.stringify({meta:{id:g.id,name:g.name,spot:g.spot,c
 const famSig=x=>{try{return JSON.stringify([Object.keys(x.seen||{}).length,Object.keys(x.pressed||{}).length,Object.keys(x.grown||{}).length,x.acorns|0,x.owned,x.tier,x.pots,x.potPos,x.shed,x.deco,x.gnome&&x.gnome.hat,x.packets,x.hats,(x.bed||[]).map(q=>q&&q.p),(x.bedF||[]).map(q=>q&&q.p),x.nest&&x.nest.stage,x.broods,x.mode,x.adv&&Object.keys(x.adv.open||{}).length,x.ring&&Object.keys(x.ring.d||{}).length,x.yb&&x.yb.y]);}catch(e){return'';}};
 async function famFresh(id){if(!FAM.cfg)return;try{if(FAM.busy&&FAM.busy.then)await FAM.busy;
   const r=await gh('GET',`/contents/gardens/${id}.json`);if(r.status!==200)return;const fj=await r.json();if(fj.sha===FAM.sha[id])return;
-  const rd=JSON.parse(b64d(fj.content)),rem=rd.save||{},loc=slotGet(id);FAM.sha[id]=fj.sha;
+  const rd=JSON.parse(b64d(fj.content)),rem=rd.save||{},loc=slotGet(id);FAM.sha[id]=fj.sha;if(famRestoreIn(id,rem)){famKeep();saveVillage();return;}
   if(FAM.dirty[id]&&loc&&(loc.upd||0)>(rem.upd||0)){if(famMerge(loc,rem))slotSet(id,loc);}
   else{if(loc&&famMerge(rem,loc))FAM.dirty[id]=1;else delete FAM.dirty[id];slotSet(id,rem);}
   const m=rd.meta||{},g=village.gardens.find(x=>x.id===id);if(g&&m.name)g.name=m.name;famKeep();saveVillage();}catch(e){}}
@@ -6582,7 +6686,7 @@ async function famPush(g,keep){
   let r=await gh('PUT',`/contents/gardens/${g.id}.json`,body,keep);
   if(r.status===409||r.status===422){// saved elsewhere since we last looked: fold their discoveries into ours, then ours goes on top
     const f=await gh('GET',`/contents/gardens/${g.id}.json`);
-    if(f.status===200){const fj=await f.json();body.sha=fj.sha;let rd=null;try{rd=JSON.parse(b64d(fj.content)).save;}catch(e){}
+    if(f.status===200){const fj=await f.json();body.sha=fj.sha;let rd=null;try{rd=JSON.parse(b64d(fj.content)).save;}catch(e){}if(rd&&famRestoreIn(g.id,rd)){FAM.sha[g.id]=fj.sha;return;}
       if(rd){if(playing(g.id)){if(famMerge(save,rd))persist();}else{const mine=slotGet(g.id)||{};if(famMerge(mine,rd))slotSet(g.id,mine);}body.content=famContent(g);}}
     else delete body.sha;
     r=await gh('PUT',`/contents/gardens/${g.id}.json`,body,keep);}
@@ -6601,7 +6705,7 @@ async function famSync(keep){
     // bring in what's changed elsewhere
     for(const id in remote){if(FAM.del[id]||remote[id]===FAM.sha[id])continue;
       const fr=await gh('GET',`/contents/gardens/${id}.json`);if(fr.status!==200)continue;const fj=await fr.json();let d;try{d=JSON.parse(b64d(fj.content));}catch(e){continue;}
-      const loc=slotGet(id),rem=d.save||{};FAM.sha[id]=fj.sha;
+      const loc=slotGet(id),rem=d.save||{};FAM.sha[id]=fj.sha;if(famRestoreIn(id,rem)){changed=true;continue;}
       if(playing(id)){famMerge(save,rem);FAM.dirty[id]=1;continue;}
       if(FAM.dirty[id]&&loc&&(loc.upd||0)>(rem.upd||0)){if(famMerge(loc,rem))slotSet(id,loc);FAM.dirty[id]=1;continue;}
       if(loc&&famMerge(rem,loc))FAM.dirty[id]=1;else delete FAM.dirty[id];slotSet(id,rem);const m=d.meta||{},g=village.gardens.find(x=>x.id===id);
@@ -7117,7 +7221,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden){S.nwHid=Da
   if(nwSeasonOn()){fairStart();updateHud();}const n=camOvernight();if(n)toast('Trail camera',`It took ${n} pictures in the night. Tap the camera on the oak`);persist();});
 
 /* ---------- glue: called from the main loop, taps, drawing and saves */
-function nwUpdate(dt){if(CURG&&!document.hidden){S.seenT=(S.seenT||0)+dt;if(S.seenT>4){S.seenT=0;save.seenAt=Date.now();}}updRing(dt);updMigSky(dt);updShore(dt);shoreMag(dt);updSleigh(dt);if(S.camFlash>0)S.camFlash=Math.max(0,S.camFlash-dt*2.5);}
+function nwUpdate(dt){S.dkT=(S.dkT||0)+dt;if(S.dkT>30){S.dkT=0;S.dk=null;}if(CURG&&!document.hidden){S.seenT=(S.seenT||0)+dt;if(S.seenT>4){S.seenT=0;save.seenAt=Date.now();}}updRing(dt);updMigSky(dt);updShore(dt);shoreMag(dt);updSleigh(dt);if(S.camFlash>0)S.camFlash=Math.max(0,S.camFlash-dt*2.5);}
 function nwTap(x,y){return parcelTap(x,y)||advTap(x,y)||camTap(x,y)||migTap(x,y)||shoreTap(x,y);}
 function nwItems(items,c){items.push({y:Y(.785),f:()=>drawTrailCam(c)});if(SH.k)items.push({y:SH.b-.5,f:()=>drawAdvBoard(c)});if(S.parcel)items.push({y:lerp(L.gTop,L.gBot,S.parcel.v),f:()=>drawParcelLawn(c)});}
 function nwFar(c,V0,V1){drawShore(c,V0,V1);}
@@ -7130,7 +7234,7 @@ function nwMerge(into,from){let ch=false;
   if(from.yb&&from.yb.cur){const a=into.yb;if(!a||!a.cur||(from.yb.y||0)>(a.y||0)){into.yb=JSON.parse(JSON.stringify(from.yb));ch=true;}
     else if(a.y===from.yb.y){for(const k in from.yb.cur.sp)if(!a.cur.sp[k]){a.cur.sp[k]=from.yb.cur.sp[k];ch=true;}for(const k of from.yb.cur.nw||[])if(a.cur.nw.indexOf(k)<0){a.cur.nw.push(k);ch=true;}if((from.yb.cur.br||0)>(a.cur.br||0)){a.cur.br=from.yb.cur.br;ch=true;}}}
   return ch;}
-function nwStart(){yb();
+function nwStart(){yb();try{if(sessionStorage.getItem('hedgerow.restored')){sessionStorage.removeItem('hedgerow.restored');toast('Put back',save.restoredTo?`This garden is back to how it was ${whenStr(save.restoredTo).replace(/^(Today|Yesterday)/,m=>m.toLowerCase())}`:'This garden has been put back to an earlier day');}}catch(e){}
   const n=camOvernight();if(n)toast('Trail camera',`It took ${n} pictures in the night. Tap the camera on the oak`);else if(owned('trailcam')&&save.cam&&save.cam.first&&!save.cam.told){save.cam.told=1;toast('Trail camera','It’s on the oak. Look at it in the morning to see who came by');}
   const w=advWaiting();if(w)setTimeout(()=>toast('Advent calendar',w===25?'Happy Christmas! The last door is waiting in the menu':`Door ${w} is waiting. Open it from the menu or the shed wall`),1800);
   S.shore=[];S.swal=null;S.mart=null;S.ringB=null;S.ringCool=undefined;S.parcel=null;S.sleigh=null;xmasStart();}
@@ -7162,7 +7266,7 @@ window.HEDGEROW={newGarden:(name,mode)=>{vNewSpot=freeSpot();$('gName').value=na
   slug:()=>{const B=vegArr();if(!B.some(Boolean))B[0]=newVeg('lettuce',.5);S.slugs=S.slugs||[];S.slugs.push({kind:Math.random()<.5?'snail':'slug',x:VG.x0+20*SC,y:VG.yf+4*SC,i:B.findIndex(Boolean),dir:1,t:0,state:'crawl'});return S.slugs.length;},
   mouse:()=>{S.mouseCool=0;S.mouse=null;const n=E.night;E.night=1;for(let i=0;i<400&&!S.mouse;i++)updMouse(.5);E.night=n;return !!S.mouse;},strike:()=>{S.wxKey='storm';S.lastHit=-1e9;strikeGarden();S.flash=1;return save.dmg;},storm:()=>{S.wxKey='storm';S.wxHold=S.T+600;S.boltT=0;},
   cubs:()=>{S.foxCool=0;S.fox=null;const n=E.night;E.night=1;for(let i=0;i<600&&!S.fox;i++)updFox(.5);E.night=n;if(S.fox&&!(S.fox.cubs||[]).length){S.fox.cubs=[];const ss=SEASON;foxCubs(S.fox);}return S.fox&&(S.fox.cubs||[]).length;},
-  veg:()=>vegArr(),grow:h=>{for(const p of vegArr())if(p)p.age+=h;},frogs:()=>{S.frogs=[];for(let i=0;i<10;i++){const a=rand(.3,2.8);S.frogs.push({x:PD.cx+Math.cos(a)*(PD.rx+4*SC),y:PD.cy+Math.sin(a)*(PD.ry+3*SC),dir:1,t:0,hop:0,stay:60});if(S.frogs.length>=2)break;}},drag:()=>{S.drag=[{x:PD.cx,y:PD.cy-40*SC,tx:PD.cx,ty:PD.cy-40*SC,t:0,hov:2,dir:1}];}},fam:{sync:()=>famSync(),invite:()=>famInvite(),state:()=>FAM,open:openFam},fn:{openHome,openLog,openFlowerCard,potXY,foodScore,plantFrac,pressFlower,closeCard,closeLog,openShop},enter:i=>enterGarden(village.gardens[i]),snowNow:v=>{S.snow=v;},cat:()=>{S.catCool=0;catStart();},G,seen:()=>save.seen,identify:(id)=>{const b=S.birds.find(b=>b.sp.id===id);identify(id,b||null,0,0);},squirrel:()=>{S.sqCool=0;sqStart();return S.sq&&S.sq.target;},gale:()=>galeHit(),knock:k=>k==='roof'?blowRoof():knockDown(k),bugs:()=>S.bugs.map(b=>b.kind+':'+b.state),moths:()=>S.moths.length,bed:()=>bedArr(),water:()=>waterBed(),grow:h=>{for(const pl of bedArr())if(pl)pl.age+=h;},thirst:()=>{for(const pl of bedArr())if(pl)pl.w=.05;},pan:p=>{camT=pageCam(p);cam=camT;},cam:()=>({cam,camMax,NWW,W,SW,WX0}),S,ST,setSeason,save:()=>save,owned,fledge:()=>fledge(save.nest),setTime:h=>{S.time=h;},setWeather:k=>{if(WX[k]){S.wxKey=k;S.wxHold=S.T+600;}},spawn:id=>spawnBird(BYID[id],0),hawk:spawnHawk,refill,nw:{ringHost,ringDay,openAdv,advDo,advState,advWaiting,camOvernight,openCam,ybRoll,yb,shore:()=>S.shore,mudGeo,updShore,xmasPlace,parcelTap,camXY,advRect,MAG,save:()=>save,village:()=>village,shoreMag,shoreMagEnd,updMigSky,nwUpdate,ringTap,updSleigh,openLog,nwSeasonOn,openKeep,keepTab,giftCheck,checkUpdate,drawPortrait,drawSketch,drawAdvIcon,camScene}};
+  veg:()=>vegArr(),grow:h=>{for(const p of vegArr())if(p)p.age+=h;},frogs:()=>{S.frogs=[];for(let i=0;i<10;i++){const a=rand(.3,2.8);S.frogs.push({x:PD.cx+Math.cos(a)*(PD.rx+4*SC),y:PD.cy+Math.sin(a)*(PD.ry+3*SC),dir:1,t:0,hop:0,stay:60});if(S.frogs.length>=2)break;}},drag:()=>{S.drag=[{x:PD.cx,y:PD.cy-40*SC,tx:PD.cx,ty:PD.cy-40*SC,t:0,hov:2,dir:1}];}},fam:{sync:()=>famSync(),invite:()=>famInvite(),state:()=>FAM,open:openFam},fn:{openHome,openLog,openFlowerCard,potXY,foodScore,plantFrac,pressFlower,closeCard,closeLog,openShop},enter:i=>enterGarden(village.gardens[i]),snowNow:v=>{S.snow=v;},cat:()=>{S.catCool=0;catStart();},G,seen:()=>save.seen,identify:(id)=>{const b=S.birds.find(b=>b.sp.id===id);identify(id,b||null,0,0);},squirrel:()=>{S.sqCool=0;sqStart();return S.sq&&S.sq.target;},gale:()=>galeHit(),knock:k=>k==='roof'?blowRoof():knockDown(k),bugs:()=>S.bugs.map(b=>b.kind+':'+b.state),moths:()=>S.moths.length,bed:()=>bedArr(),water:()=>waterBed(),grow:h=>{for(const pl of bedArr())if(pl)pl.age+=h;},thirst:()=>{for(const pl of bedArr())if(pl)pl.w=.05;},pan:p=>{camT=pageCam(p);cam=camT;},cam:()=>({cam,camMax,NWW,W,SW,WX0}),S,ST,setSeason,save:()=>save,owned,fledge:()=>fledge(save.nest),setTime:h=>{S.time=h;},setWeather:k=>{if(WX[k]){S.wxKey=k;S.wxHold=S.T+600;}},spawn:id=>spawnBird(BYID[id],0),hawk:spawnHawk,refill,nw:{ringHost,ringDay,openAdv,advDo,advState,advWaiting,camOvernight,openCam,ybRoll,yb,shore:()=>S.shore,mudGeo,updShore,xmasPlace,parcelTap,camXY,advRect,MAG,save:()=>save,village:()=>village,shoreMag,shoreMagEnd,updMigSky,nwUpdate,ringTap,updSleigh,openLog,nwSeasonOn,openKeep,keepTab,giftCheck,checkUpdate,errAdd,errFlush,famSync,famFresh,drawPortrait,drawSketch,drawAdvIcon,camScene}};
 })();
 </script>
 </body>
