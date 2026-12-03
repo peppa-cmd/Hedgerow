@@ -30,3 +30,7 @@ The journal's handwriting is [Caveat](https://github.com/googlefonts/caveat) by 
 ## Copyright
 
 Hedgerow © 2026 Zuton Innovation. All rights reserved. The Caveat handwriting font is used under the SIL Open Font License (see LICENSE-Caveat-OFL.txt).
+
+## Releasing
+
+Change `BUILD` near the end of `index.html` with every release (the date and time is fine). Phones compare it with the copy on the website to decide whether to update, so a release that keeps the old `BUILD` never reaches phones that are already open.

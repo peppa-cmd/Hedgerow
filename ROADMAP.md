@@ -46,7 +46,15 @@ Hedgerow is a calm garden on the cliffs above Old Leigh. You look after the feed
 - **Snow.** It snows more often in winter and lies longer, and the hills, fields and rooftops of Leigh turn white with the garden.
 - **Rainbows.** A new weather, sunny showers, brings a rainbow over the estuary when the sun is low.
 
-## Phase 2.19: a new season every visit (this release)
+## Phase 2.20: the keeper's tools work again (this release)
+
+- **Updates reach phones again.** The last three releases kept the old version number, so phones thought they were up to date. "Check for a new version" now says in the panel what it found and updates straight away.
+- **Gifts arrive while you play.** Gardens look for parcels every five minutes and when you come back to the app, not only when a garden is opened. New parcels are no longer hidden behind old ones.
+- **Give acorns says what happened**, in the panel rather than behind it.
+- **A close button** at the top of the keeper's tools, which stays in view as you scroll.
+- **New stats for each garden:** the version it was last played on (in red if that phone hasn't updated), parcels waiting to be unwrapped, the season it's in, this year's list, and advent doors opened in December.
+
+## Phase 2.19: a new season every visit (shipped)
 
 - **Every visit is the next season.** Seasons only turned after three days of play, so short visits never got past spring and summer. Now, whenever you come back to a garden after being away for ten minutes or more, the next season has arrived: spring, summer, autumn, winter, then spring again with a new page in the year book. This works whether the game was closed or just in the background. Coming back sooner, say after a quick switch to another app, keeps the season. A brand-new garden, or one started again, still begins in spring. Free play on Live pace still follows the real date. The seasons still turn every three days while you play.
 
