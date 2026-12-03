@@ -48,7 +48,7 @@ Hedgerow is a calm garden on the cliffs above Old Leigh. You look after the feed
 
 ## Phase 2.19: a new season every visit (this release)
 
-- **Every visit is the next season.** Seasons only turned after three days of play, so short visits never got past spring and summer. Now, whenever you come back to a garden after being away for a minute or more, the next season has arrived: spring, summer, autumn, winter, then spring again with a new page in the year book. This works whether the game was closed or just in the background. Coming straight back, or a quick switch to another app, keeps the season. A brand-new garden, or one started again, still begins in spring. Free play on Live pace still follows the real date. The seasons still turn every three days while you play.
+- **Every visit is the next season.** Seasons only turned after three days of play, so short visits never got past spring and summer. Now, whenever you come back to a garden after being away for ten minutes or more, the next season has arrived: spring, summer, autumn, winter, then spring again with a new page in the year book. This works whether the game was closed or just in the background. Coming back sooner, say after a quick switch to another app, keeps the season. A brand-new garden, or one started again, still begins in spring. Free play on Live pace still follows the real date. The seasons still turn every three days while you play.
 
 ## Phase 2.18: every day, and December (shipped)
 
