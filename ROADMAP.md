@@ -46,7 +46,15 @@ Hedgerow is a calm garden on the cliffs above Old Leigh. You look after the feed
 - **Snow.** It snows more often in winter and lies longer, and the hills, fields and rooftops of Leigh turn white with the garden.
 - **Rainbows.** A new weather, sunny showers, brings a rainbow over the estuary when the sun is low.
 
-## Phase 2.22: a full check (this release)
+## Phase 2.23: Mrs Gnome, a fairy and a ball (this release)
+
+- **Live pace stays Live.** A garden left on Live opens on Live again, and a visit never moves its season on: free play keeps the real season, and Grow a garden turns every third real day. Pick a season yourself (on Calm or Brisk) and the ten-minute rule applies as before.
+- **The hole in the ice freezes over by the clock.** A hole broken in the frozen pond is kept with the garden. It barely closes in a minute, is half closed after five hours under a thin new skin of ice, and is solid after ten. The pond's ice is kept too, so it doesn't vanish on reopening.
+- **A ball for the lawn.** A red ball in Garden decorations (10 acorns): tap it to kick it, press and hold to move it. Left out at night, a visiting fox or badger may stop to play, nosing it round the lawn, the fox pouncing, before going on its way.
+- **The fairy.** Some nights (about one in four, never predictable), a tiny glowing fairy flits over the wildflower corner, resting on the flowers now and then. She can't be tapped or collected.
+- **Mrs Gnome.** She visits Mr Gnome: on each garden's next visit after this update, then rarely (about one visit in ten, at most twice a day). While she's there the two of them hold hands, wave, dance, picnic, read together, share a brolly, stargaze, have a snowball fight, fall asleep, swap flowers, take tea or steal a kiss, never while you're looking. The keeper can send her to any garden as a visitor, or bring her (or tonight's fairy) from Controls.
+
+## Phase 2.22: a full check (shipped)
 
 A full code check and stress test: every family garden played through simulated days and seasons, thousands of random taps, swipes and long presses (keeper's tools included), damaged saves, a full phone, a dropped or slow connection, GitHub errors, every screen size from the smallest iPhone to an iPad, rotation, and the turn of the year, Christmas and the clock changes. Nothing crashed in normal play, and nothing leaked over long sessions. What it found, now fixed:
 
