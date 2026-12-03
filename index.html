@@ -6076,12 +6076,12 @@ function closeMenu(){menuOpen=false;showSheet(menuS,false);syncScrim();}
 function syncMenu(){
   const g=save.mode==='garden';
   $('modeSeg').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===(g?'garden':'free')));
-  $('modeNote').textContent=g?`You have ${save.acorns||0} acorns. Seasons turn every three days.`:'Everything is out. Seasons turn every three days, or pick one.';
+  $('modeNote').textContent=g?`You have ${save.acorns||0} acorns. Each visit brings the next season, and so does every third day.`:'Everything is out. Each visit brings the next season, or pick one.';
   $('paceSeg').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===S.speed));
   $('seasonSeg').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===SEASON));
   const live=!!SPEEDS[S.speed].live;$('seasonSeg').classList.toggle('off',g||live);
   const nx=SEASONS[SEASON_ORDER[(SEASON_ORDER.indexOf(SEASON)+1)%4]].name.toLowerCase();
-  $('seasonNote').textContent=live?'Live pace follows today\u2019s date and time.':`Day ${(S.day%3)+1} of 3. ${nx[0].toUpperCase()+nx.slice(1)} comes next.`;
+  $('seasonNote').textContent=live?'Live pace follows today\u2019s date and time.':`Day ${(S.day%3)+1} of 3. ${nx[0].toUpperCase()+nx.slice(1)} comes next, or on your next visit.`;
   $('menuShop').hidden=!g;
 }
 $('menuBtn').onclick=openMenu;
@@ -6306,7 +6306,7 @@ function enterMode(mode){
 }
 function startGame(mode){
   started=true;AU.init();AU.unlock();S.acLast=null;{const st=stOf(),d=todayStr();st.ses++;if(st.dl!==d){st.dl=d;st.dn++;}}
-  enterMode(mode);updateNav(true);fairStart();seedBirds();certCheck();certSoon(2600);nwStart();if(gnomeOn()&&Math.random()<.8)gnomeShuffle();if(mode==='garden')$('acornCount').textContent=save.acorns||0;
+  enterMode(mode);nwVisitSeason();updateNav(true);fairStart();seedBirds();certCheck();certSoon(2600);nwStart();if(gnomeOn()&&Math.random()<.8)gnomeShuffle();if(mode==='garden')$('acornCount').textContent=save.acorns||0;
   persist();
   document.body.classList.remove('pre');{const it=$('intro');if(it)it.classList.add('gone');}setTimeout(()=>{const f=$('famS');if(f&&f.parentNode!==document.body){famOpen=false;showSheet(f,false);document.body.appendChild(f);}const i=$('intro');if(i)i.remove();},1000);
   if(TQ.length&&!toastBusy)setTimeout(nextToast,700);
@@ -6317,7 +6317,7 @@ function startGame(mode){
 function bootGarden(g){
   KEY='hedgerow.garden.'+g.id;CURG=g;const fresh=SAVE0();for(const k in save)delete save[k];Object.assign(save,fresh);
   try{const raw=localStorage.getItem(KEY);if(raw)Object.assign(save,JSON.parse(raw));}catch(e){}
-  migrateSave();
+  migrateSave();S.nwPrev={t:save.seenAt||save.upd||0,old:!!(save.g||save.f)};
   for(const b of S.birds)releaseSlot(b);S.birds.length=0;
   S.owl=null;S.sq=null;S.cat=null;S.hog=null;S.badger=null;S.fox=null;S.hawk=null;S.can=null;S.vcan=null;S.pig=null;S.flets=null;S.bugs.length=0;S.moths.length=0;S.parts.length=0;S.floats.length=0;S.bats.length=0;S.worms.length=0;S.hinted={};S.quiet=0;if(S.holes)S.holes.length=0;
   for(const k of['tube','suet','nyjer','peanut']){ST[k].down=null;ST[k].chew=0;}ST.table.roofOff=null;
@@ -7089,8 +7089,16 @@ function nwPortrait(c,id,S0){
     drawBird(c,{sp,col:lk.col,marks:lk.marks,noUnder:lk.noUnder,x:S0*.5+(10.5*g.tail-6*g.beak-4)*k*.5,y:S0*.7,facing:1,k,blink:0,ring:1,pose:{pitch:g.pitch,rot:0,hx:0,hy:0,hrot:0,tailA:0,wingE:0,flying:false,tuck:false,legPhase:0,fluff:1,tailFan:1}});return true;}
   return false;}
 
+/* ---------- a new season every visit: leave the garden for a minute or more and the next season has come */
+const NW_AWAY=60000;
+function nwSeasonOn(){if(save.mode!=='garden'&&SPEEDS[S.speed].live)return false;const nx=SEASON_ORDER[(SEASON_ORDER.indexOf(SEASON)+1)%4];
+  S.day=(Math.floor((S.day||0)/3)+1)*3;if(nx==='spring')ybRoll();setSeason(nx,true);return true;}
+function nwVisitSeason(){const p=S.nwPrev;S.nwPrev=null;if(!p||!p.old||!p.t||Date.now()-p.t<NW_AWAY)return;nwSeasonOn();}
+document.addEventListener('visibilitychange',()=>{if(document.hidden){S.nwHid=Date.now();return;}const h=S.nwHid;S.nwHid=0;if(!h||!started||!CURG||Date.now()-h<NW_AWAY)return;
+  if(nwSeasonOn()){fairStart();updateHud();}const n=camOvernight();if(n)toast('Trail camera',`It took ${n} pictures in the night. Tap the camera on the oak`);persist();});
+
 /* ---------- glue: called from the main loop, taps, drawing and saves */
-function nwUpdate(dt){updRing(dt);updMigSky(dt);updShore(dt);shoreMag(dt);updSleigh(dt);if(S.camFlash>0)S.camFlash=Math.max(0,S.camFlash-dt*2.5);}
+function nwUpdate(dt){if(CURG&&!document.hidden){S.seenT=(S.seenT||0)+dt;if(S.seenT>4){S.seenT=0;save.seenAt=Date.now();}}updRing(dt);updMigSky(dt);updShore(dt);shoreMag(dt);updSleigh(dt);if(S.camFlash>0)S.camFlash=Math.max(0,S.camFlash-dt*2.5);}
 function nwTap(x,y){return parcelTap(x,y)||advTap(x,y)||camTap(x,y)||migTap(x,y)||shoreTap(x,y);}
 function nwItems(items,c){items.push({y:Y(.785),f:()=>drawTrailCam(c)});if(SH.k)items.push({y:SH.b-.5,f:()=>drawAdvBoard(c)});if(S.parcel)items.push({y:lerp(L.gTop,L.gBot,S.parcel.v),f:()=>drawParcelLawn(c)});}
 function nwFar(c,V0,V1){drawShore(c,V0,V1);}
@@ -7135,7 +7143,7 @@ window.HEDGEROW={newGarden:(name,mode)=>{vNewSpot=freeSpot();$('gName').value=na
   slug:()=>{const B=vegArr();if(!B.some(Boolean))B[0]=newVeg('lettuce',.5);S.slugs=S.slugs||[];S.slugs.push({kind:Math.random()<.5?'snail':'slug',x:VG.x0+20*SC,y:VG.yf+4*SC,i:B.findIndex(Boolean),dir:1,t:0,state:'crawl'});return S.slugs.length;},
   mouse:()=>{S.mouseCool=0;S.mouse=null;const n=E.night;E.night=1;for(let i=0;i<400&&!S.mouse;i++)updMouse(.5);E.night=n;return !!S.mouse;},strike:()=>{S.wxKey='storm';S.lastHit=-1e9;strikeGarden();S.flash=1;return save.dmg;},storm:()=>{S.wxKey='storm';S.wxHold=S.T+600;S.boltT=0;},
   cubs:()=>{S.foxCool=0;S.fox=null;const n=E.night;E.night=1;for(let i=0;i<600&&!S.fox;i++)updFox(.5);E.night=n;if(S.fox&&!(S.fox.cubs||[]).length){S.fox.cubs=[];const ss=SEASON;foxCubs(S.fox);}return S.fox&&(S.fox.cubs||[]).length;},
-  veg:()=>vegArr(),grow:h=>{for(const p of vegArr())if(p)p.age+=h;},frogs:()=>{S.frogs=[];for(let i=0;i<10;i++){const a=rand(.3,2.8);S.frogs.push({x:PD.cx+Math.cos(a)*(PD.rx+4*SC),y:PD.cy+Math.sin(a)*(PD.ry+3*SC),dir:1,t:0,hop:0,stay:60});if(S.frogs.length>=2)break;}},drag:()=>{S.drag=[{x:PD.cx,y:PD.cy-40*SC,tx:PD.cx,ty:PD.cy-40*SC,t:0,hov:2,dir:1}];}},fam:{sync:()=>famSync(),invite:()=>famInvite(),state:()=>FAM,open:openFam},fn:{openHome,openLog,openFlowerCard,potXY,foodScore,plantFrac,pressFlower,closeCard,closeLog,openShop},enter:i=>enterGarden(village.gardens[i]),snowNow:v=>{S.snow=v;},cat:()=>{S.catCool=0;catStart();},G,seen:()=>save.seen,identify:(id)=>{const b=S.birds.find(b=>b.sp.id===id);identify(id,b||null,0,0);},squirrel:()=>{S.sqCool=0;sqStart();return S.sq&&S.sq.target;},gale:()=>galeHit(),knock:k=>k==='roof'?blowRoof():knockDown(k),bugs:()=>S.bugs.map(b=>b.kind+':'+b.state),moths:()=>S.moths.length,bed:()=>bedArr(),water:()=>waterBed(),grow:h=>{for(const pl of bedArr())if(pl)pl.age+=h;},thirst:()=>{for(const pl of bedArr())if(pl)pl.w=.05;},pan:p=>{camT=pageCam(p);cam=camT;},cam:()=>({cam,camMax,NWW,W,SW,WX0}),S,ST,setSeason,save:()=>save,owned,fledge:()=>fledge(save.nest),setTime:h=>{S.time=h;},setWeather:k=>{if(WX[k]){S.wxKey=k;S.wxHold=S.T+600;}},spawn:id=>spawnBird(BYID[id],0),hawk:spawnHawk,refill,nw:{ringHost,ringDay,openAdv,advDo,advState,advWaiting,camOvernight,openCam,ybRoll,yb,shore:()=>S.shore,mudGeo,updShore,xmasPlace,parcelTap,camXY,advRect,MAG,save:()=>save,village:()=>village,shoreMag,shoreMagEnd,updMigSky,nwUpdate,ringTap,updSleigh,openLog,drawPortrait,drawSketch,drawAdvIcon,camScene}};
+  veg:()=>vegArr(),grow:h=>{for(const p of vegArr())if(p)p.age+=h;},frogs:()=>{S.frogs=[];for(let i=0;i<10;i++){const a=rand(.3,2.8);S.frogs.push({x:PD.cx+Math.cos(a)*(PD.rx+4*SC),y:PD.cy+Math.sin(a)*(PD.ry+3*SC),dir:1,t:0,hop:0,stay:60});if(S.frogs.length>=2)break;}},drag:()=>{S.drag=[{x:PD.cx,y:PD.cy-40*SC,tx:PD.cx,ty:PD.cy-40*SC,t:0,hov:2,dir:1}];}},fam:{sync:()=>famSync(),invite:()=>famInvite(),state:()=>FAM,open:openFam},fn:{openHome,openLog,openFlowerCard,potXY,foodScore,plantFrac,pressFlower,closeCard,closeLog,openShop},enter:i=>enterGarden(village.gardens[i]),snowNow:v=>{S.snow=v;},cat:()=>{S.catCool=0;catStart();},G,seen:()=>save.seen,identify:(id)=>{const b=S.birds.find(b=>b.sp.id===id);identify(id,b||null,0,0);},squirrel:()=>{S.sqCool=0;sqStart();return S.sq&&S.sq.target;},gale:()=>galeHit(),knock:k=>k==='roof'?blowRoof():knockDown(k),bugs:()=>S.bugs.map(b=>b.kind+':'+b.state),moths:()=>S.moths.length,bed:()=>bedArr(),water:()=>waterBed(),grow:h=>{for(const pl of bedArr())if(pl)pl.age+=h;},thirst:()=>{for(const pl of bedArr())if(pl)pl.w=.05;},pan:p=>{camT=pageCam(p);cam=camT;},cam:()=>({cam,camMax,NWW,W,SW,WX0}),S,ST,setSeason,save:()=>save,owned,fledge:()=>fledge(save.nest),setTime:h=>{S.time=h;},setWeather:k=>{if(WX[k]){S.wxKey=k;S.wxHold=S.T+600;}},spawn:id=>spawnBird(BYID[id],0),hawk:spawnHawk,refill,nw:{ringHost,ringDay,openAdv,advDo,advState,advWaiting,camOvernight,openCam,ybRoll,yb,shore:()=>S.shore,mudGeo,updShore,xmasPlace,parcelTap,camXY,advRect,MAG,save:()=>save,village:()=>village,shoreMag,shoreMagEnd,updMigSky,nwUpdate,ringTap,updSleigh,openLog,nwSeasonOn,drawPortrait,drawSketch,drawAdvIcon,camScene}};
 })();
 </script>
 </body>

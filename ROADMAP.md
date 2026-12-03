@@ -46,7 +46,11 @@ Hedgerow is a calm garden on the cliffs above Old Leigh. You look after the feed
 - **Snow.** It snows more often in winter and lies longer, and the hills, fields and rooftops of Leigh turn white with the garden.
 - **Rainbows.** A new weather, sunny showers, brings a rainbow over the estuary when the sun is low.
 
-## Phase 2.18: every day, and December (this release)
+## Phase 2.19: a new season every visit (this release)
+
+- **Every visit is the next season.** Seasons only turned after three days of play, so short visits never got past spring and summer. Now, whenever you come back to a garden after being away for a minute or more, the next season has arrived: spring, summer, autumn, winter, then spring again with a new page in the year book. This works whether the game was closed or just in the background. Coming straight back, or a quick switch to another app, keeps the season. A brand-new garden, or one started again, still begins in spring. Free play on Live pace still follows the real date. The seasons still turn every three days while you play.
+
+## Phase 2.18: every day, and December (shipped)
 
 - **The advent calendar.** From 1 to 25 December a calendar hangs on the shed wall, and it's in the menu too. Each garden opens one door a day, and missed doors can be caught up. Behind the doors: mealworms for the robins, Christmas lights, a door wreath and a Christmas tree for the garden, a Santa hat for the gnome, a Christmas bird cake, snow, cracker jokes, winter facts, acorns, a flock of redwings, and a red squirrel on its way to the fence. Door 25 opens on Christmas Day.
 - **Christmas Day.** It snows in every garden, and the gnome leaves a present on the lawn: a Christmas card with the garden's name on it, 25 acorns in Grow a garden, and a Christmas tree if there isn't one already. On Christmas Eve, keep watching the sky after dark.
