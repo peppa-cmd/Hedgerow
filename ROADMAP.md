@@ -46,7 +46,21 @@ Hedgerow is a calm garden on the cliffs above Old Leigh. You look after the feed
 - **Snow.** It snows more often in winter and lies longer, and the hills, fields and rooftops of Leigh turn white with the garden.
 - **Rainbows.** A new weather, sunny showers, brings a rainbow over the estuary when the sun is low.
 
-## Phase 2.23: Mrs Gnome, a fairy and a ball (this release)
+## Phase 2.24: something to save up for, and magic in the garden (this release)
+
+- **Prices on a curve.** Everything in Grow a garden now costs about 4,000 acorns, not 1,350. The first few things are as cheap as before (a ball, a log pile, a flower pot, wind chimes, the feeding tray and suet, 10 to 25), so the first session still buys four or five. The middle of the shop costs 50 to 120, the big upgrades and the owl box 140 to 250, and new top things 350 to 500. Each visiting bird is worth a little less once a garden is full (about 120 acorns an hour from a new garden left alone, 440 from a finished one, down from 150 and 670). A simulated player who taps each new bird but sells nothing buys about eight things in the first hour, has the middle of the shop by four hours and most of it by eight, with the top things after that: about a month of play at half an hour a day.
+- **The shop shows the way.** Shop items are sorted cheapest first, with what's already in the garden at the bottom, and a line says what you're saving up for and how many acorns to go. Garden decorations are sorted the same way. The second and third flower pots cost more (30 and 50).
+- **New things to buy, that do something.** Wind chimes (20) ring in the breeze and when tapped. A telescope (140) shows the real Moon tonight, its phase and how long until it's full, with a fact or the meteor shower that's on. A beehive (220) has a jar of honey to collect each day from spring to autumn, worth 12 acorns. A pond fountain (350) keeps a patch of the pond open in a freeze. A greenhouse (500) keeps the vegetable patch growing in winter and makes everything grow faster. Five new gnome hats from 15 to 60: blue, stripy, spotty, wizard and golden.
+- **The fairy door.** A little door at the foot of the oak. Its window glows on fairy nights, and now and then she leaves a tiny note (twelve of them) or a few acorns on the step.
+- **Fox cubs play too.** In spring and summer, cubs out with the vixen chase the ball as well, and the game goes on longer.
+- **Shooting stars.** On clear nights, tap one to make a wish (and 2 acorns). Many more in the real meteor showers: Quadrantids, Perseids, Orionids and Geminids, with a note on the night.
+- **Glow-worms.** On summer nights, glow-worms shine in the wildflower corner. Tap one to put it in the journal, under Insects and spiders.
+- **Real weather on Live.** Gardens on Live pace use the real weather in Leigh-on-Sea from open-meteo.com (free, no key), checked every half hour. Tapping the weather button still changes it, for ten minutes. If a phone can't reach the weather service, the weather is made up as before and the Problems tab says so. Controls shows what this phone fetched, with a button to check.
+- **Days of the year.** An Easter egg hunt from Good Friday to Easter Monday (eight eggs hidden across the garden, 3 acorns each and 15 for finding them all). Bonfire Night fireworks over the estuary on 4 to 6 November. A birthday setting in the menu: on the day there's HAPPY BIRTHDAY bunting, balloons, a cake to blow out, 25 acorns and a visit from Mrs Gnome.
+- **Letters from Mrs Gnome.** After a visit, a letter for Mr Gnome sometimes turns up pinned to the shed door, twelve in all.
+- **The birdbath's ice by the clock.** Once thawed it can't freeze solid again for ten hours, with a skin of ice creeping over it in a frost, and its ice is kept with the garden, like the pond's.
+
+## Phase 2.23: Mrs Gnome, a fairy and a ball (shipped)
 
 - **Live pace stays Live.** A garden left on Live opens on Live again, and a visit never moves its season on: free play keeps the real season, and Grow a garden turns every third real day. Pick a season yourself (on Calm or Brisk) and the ten-minute rule applies as before.
 - **The hole in the ice freezes over by the clock.** A hole broken in the frozen pond is kept with the garden. It barely closes in a minute, is half closed after five hours under a thin new skin of ice, and is solid after ten. The pond's ice is kept too, so it doesn't vanish on reopening.
