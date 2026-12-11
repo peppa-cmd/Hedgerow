@@ -230,6 +230,11 @@ svg{display:block}
 .find b{display:block;font:700 22px/1.05 var(--hand);color:var(--pen)}
 .find i{display:block;font:italic 13px/1.2 var(--serif);color:var(--pencil)}
 .find small{display:block;font:500 12.5px/1.35 var(--round);color:var(--pen);margin-top:3px}
+.sowsteps{display:flex;justify-content:center;gap:4px;font:700 19px/1 var(--hand);color:var(--pencil)}
+.sowsteps span{padding:5px 9px;border-radius:12px;opacity:.45}
+.sowsteps span.on{opacity:1;color:var(--pen);background:rgba(39,48,74,.1)}
+.sowsteps span.done{opacity:.8}
+.sowsteps span.done::before{content:"\2713\00a0"}
 .ov-card.show .btn.gold2{background:var(--pen);color:#f3ecd8;border-color:var(--pen)}
 .ov-card.show .btn:disabled{opacity:.4}
 .gopts{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;max-height:230px;overflow:auto;-webkit-overflow-scrolling:touch}
@@ -481,6 +486,7 @@ input{-webkit-user-select:text;user-select:text}
 
 <div id="huntS" class="overlay" hidden role="dialog" aria-label="Bug hunt"><div class="ov-card show act"><h2 id="huntTitle">Bug hunt</h2><p class="sub" id="huntSub"></p><canvas id="huntCv" class="actcv" aria-label="Under the stone. Drag the magnifying glass to look."></canvas><div class="find" id="huntFind" hidden><canvas width="132" height="132"></canvas><div><b></b><i></i><small></small></div></div><div class="ov-btns"><button class="btn" id="huntDone">Put it back</button></div></div></div>
 <div id="dipS" class="overlay" hidden role="dialog" aria-label="Pond dipping"><div class="ov-card show act"><h2>Pond dipping</h2><p class="sub" id="dipSub"></p><canvas id="dipCv" class="actcv" aria-label="The pond. Drag the net through the water."></canvas><div class="find" id="dipFind" hidden><canvas width="132" height="132"></canvas><div><b></b><i></i><small></small></div></div><div class="ov-btns"><button class="btn gold2" id="dipLift">Lift the net</button><button class="btn" id="dipAgain" hidden>Dip again</button><button class="btn" id="dipDone">Tip them back</button></div></div></div>
+<div id="sowS" class="overlay" hidden role="dialog" aria-label="Planting"><div class="ov-card show act"><h2 id="sowTitle">Planting</h2><p class="sub" id="sowSub"></p><canvas id="sowCv" class="actcv" aria-label="The soil"></canvas><div class="sowsteps" id="sowSteps" aria-hidden="true"><span>Dig</span><span>Plant</span><span>Cover</span><span>Water</span></div><div class="ov-btns"><button class="btn gold2" id="sowOk" hidden>Lovely</button><button class="btn" id="sowCancel">Not now</button></div></div></div>
 <div id="giftS" class="overlay" hidden role="dialog" aria-label="Leave a gift"><div class="ov-card show act"><h2>Leave a gift</h2><p class="sub">Choose a garden and a present. They’ll find it the next time they visit.</p><div class="chips" id="giftTo"></div><div class="chips seg" id="giftKind"><button data-v="seeds">Seed packet</button><button data-v="hat">Santa hat</button></div><div class="gopts" id="giftItems"></div><input id="giftNote" maxlength="60" placeholder="Add a note (optional)" autocomplete="off"><p class="sub small" id="giftCost"></p><div class="ov-btns"><button class="btn" id="giftNo">Not now</button><button class="btn gold2" id="giftGo">Leave it</button></div></div></div>
 <div id="gOpenS" class="overlay" hidden role="dialog" aria-label="A gift"><div class="ov-card show act"><h2>A gift for you</h2><p class="sub" id="gOpenSub"></p><canvas id="gOpenCv" width="400" height="400"></canvas><p class="sub" id="gOpenWhat"></p><p class="sub note" id="gOpenNote"></p><div class="ov-btns"><button class="btn gold2" id="gOpenGo">Unwrap it</button></div></div></div>
 <div id="albumS" class="overlay" hidden role="dialog" aria-label="Family album"><div class="ov-card show act wide"><h2>Family album</h2><p class="sub" id="albumSub"></p><div class="agrid" id="albumGrid"></div><div class="ov-btns"><button class="btn" id="albumMore" hidden>Show older photos</button><button class="btn" id="albumClose">Close the album</button></div></div><div id="albumBig" hidden><img id="albumBigImg" alt="A photo from the family album"><p id="albumBigCap"></p></div></div>
@@ -611,7 +617,7 @@ if(navigator.standalone)document.documentElement.classList.add('ios-app');
 /* ================================================================
    Utilities
    ================================================================ */
-const TAU=Math.PI*2;
+const TAU=Math.PI*2,RAD=Math.PI/180;
 const clamp=(v,a,b)=>v<a?a:v>b?b:v;
 const lerp=(a,b,t)=>a+(b-a)*t;
 const sstep=(a,b,x)=>{const t=clamp((x-a)/(b-a),0,1);return t*t*(3-2*t);};
@@ -1742,13 +1748,14 @@ function computeEnv(){
   const sunVis=sstep(-.03,.02,p)*(1-sstep(.98,1.03,p));
   const sun={x:W*(.08+.84*pc),y:L.horizon-alt*.25*H+(1-sunVis)*12*SC,vis:sunVis,low:1-sstep(0,.5,alt)};
   sun.col=mix([255,247,226],[255,150,80],sun.low);
-  const nightLen=24-(SUNSET-SUNRISE)-1;let q=((h-(SUNSET+.5))+24)%24/nightLen;
-  const moonVis=q>=0&&q<=1?sstep(0,.06,q)*(1-sstep(.94,1,q))*night:0;q=clamp(q,0,1);
-  const moon={x:W*(.12+.76*q),y:L.horizon-Math.sin(q*Math.PI)*.27*H,vis:moonVis};
+  // the real Moon: where it is in the sky over Leigh tonight, how much of it is lit, and which way the lit side faces
+  const sb=skyBodies(skyMs()),ma=sb.moon.alt,mu=(sb.moon.az-Math.PI)/(Math.PI/2),ill=sb.ill;
+  const moonVis=sstep(-.02,.026,ma)*sstep(.003,.02,ill)*lerp(.55*sstep(.06,.22,ill),1,night);
+  const moon={x:W*(.5+.42*mu/(1+.25*Math.abs(mu))),y:L.horizon-clamp(Math.sin(ma)/.906,-.1,1)*.26*H,vis:moonVis,ill,ang:limbAngle(sb),up:sstep(0,.1,ma)};
   const golden=sunVis*sun.low*(1-wx.cloud*.85)*(1-wx.mist*.7);
   let glint;
   if(sunVis>.02)glint={x:sun.x,a:sunVis*(.3+.7*sun.low)*(1-wx.cloud*.85)*(1-wx.mist),col:sun.col};
-  else glint={x:moon.x,a:moonVis*.55*(1-wx.cloud*.9)*(1-wx.mist),col:[215,225,245]};
+  else glint={x:moon.x,a:moonVis*night*Math.sqrt(ill)*.55*(1-wx.cloud*.9)*(1-wx.mist),col:[215,225,245]};
   return{h,sky,M,wtc,wta,lit,tide:.5+.5*Math.sin((((S.day||0)*24+h)/12.42)*TAU+.8),night,sun,moon,golden,glint,cloud:wx.cloud,mist:wx.mist,rain:wx.rain,snow:wx.snow};
 }
 /* ---------- regatta day: the middle day of summer, late morning to afternoon, while the sea is in view */
@@ -1777,13 +1784,14 @@ function renderFar(E){
   const hz=L.horizon,lt=L.landTop,[s0,s1,s2]=E.sky,T=S.T,V0=FX0,V1=FX0+W,SCN=SCENE[SEASON],sn=S.snow,snowCol=h=>rgb(mix(E.lit([236,240,245]),s2,h),Math.min(1,sn*1.05));
   let g=c.createLinearGradient(0,0,0,hz);g.addColorStop(0,rgb(s0));g.addColorStop(.6,rgb(s1));g.addColorStop(1,rgb(s2));
   c.fillStyle=g;c.fillRect(0,0,W,hz+1);
-  const starA=E.night*(1-E.cloud*.92)*(1-E.mist*.8);
+  const starA=E.night*(1-E.cloud*.92)*(1-E.mist*.8)*(1-.4*E.moon.up*E.moon.ill);
   if(starA>.02){c.fillStyle='#fff';for(const st of STARS){const a=starA*st.b*(.55+.45*Math.sin(T*st.f+st.p));if(a<.02)continue;c.globalAlpha=a;c.fillRect(st.x*W,st.y*hz*.94,st.r,st.r);}c.globalAlpha=1;}
-  if(E.moon.vis>.01){const{x,y,vis}=E.moon,r=11*SC,cl=1-E.cloud*.75;
-    let mg=c.createRadialGradient(x,y,0,x,y,r*7);mg.addColorStop(0,`rgba(215,225,250,${.22*vis*cl})`);mg.addColorStop(1,'rgba(215,225,250,0)');c.fillStyle=mg;c.fillRect(x-r*7,y-r*7,r*14,r*14);
-    c.globalAlpha=vis*(1-E.cloud*.6);c.fillStyle='#eef1f7';c.beginPath();c.arc(x,y,r,0,TAU);c.fill();
-    c.fillStyle='rgba(170,178,200,0.5)';ell(c,x+r*.3,y-r*.2,r*.25,r*.2,0);c.fill();ell(c,x-r*.1,y+r*.35,r*.2,r*.15,0);c.fill();
-    c.save();c.beginPath();c.arc(x,y,r+.5,0,TAU);c.clip();c.fillStyle=rgb(s0,.9);c.beginPath();c.arc(x-r*1.35,y-r*.15,r*1.05,0,TAU);c.fill();c.restore();c.globalAlpha=1;}
+  if(E.moon.vis>.01){const{x,y,vis,ill,ang}=E.moon,r=11*SC,cl=1-E.cloud*.75,nt=E.night;
+    if(nt>.02){const mg=c.createRadialGradient(x,y,0,x,y,r*7);mg.addColorStop(0,`rgba(215,225,250,${.22*vis*cl*nt*(.25+.75*ill)})`);mg.addColorStop(1,'rgba(215,225,250,0)');c.fillStyle=mg;c.fillRect(x-r*7,y-r*7,r*14,r*14);}
+    c.globalAlpha=vis*(1-E.cloud*.6);
+    // earthshine: the dark part glows faintly on a clear night
+    if(nt>.3&&ill<.9){c.fillStyle=`rgba(120,132,160,${.26*nt*Math.pow(1-ill,1.5)})`;c.beginPath();c.arc(x,y,r,0,TAU);c.fill();}
+    moonLit(c,x,y,r,ill,ang,'#eef1f7','rgba(170,178,200,0.5)');c.globalAlpha=1;}
   if(E.sun.vis>.01){const{x,y,vis,col}=E.sun,r=13*SC,cl=1-E.cloud*.8;
     c.globalCompositeOperation='lighter';let sg=c.createRadialGradient(x,y,0,x,y,r*10);sg.addColorStop(0,rgb(col,.5*vis*cl));sg.addColorStop(.25,rgb(col,.16*vis*cl));sg.addColorStop(1,rgb(col,0));c.fillStyle=sg;c.fillRect(x-r*10,y-r*10,r*20,r*20);c.globalCompositeOperation='source-over';
     c.globalAlpha=vis*(1-E.cloud*.85)*(1-E.mist*.6);c.fillStyle=rgb(mix(col,[255,255,255],.45));c.beginPath();c.arc(x,y,r,0,TAU);c.fill();c.globalAlpha=1;}
@@ -2433,10 +2441,9 @@ function robinFollow(i){if(!E||E.night>.5||S.cat||!started)return;
   const b=S.birds.find(b=>b.sp.id==='robin'&&!b.leaving&&!b.dead&&!b.juv);
   if(b){if(b.state==='fly'&&b.path&&b.path.land&&b.st==='ground')return;b.want={u,v};if(assign(b,'ground')){b.stay=rand(18,30);flyTo(b);}return;}
   setTimeout(()=>{if(S.cat||S.birds.some(b=>b.sp.id==='robin'&&!b.leaving))return;spawnBird(BYID.robin,0,{k:'ground',want:{u,v}});},rand(1500,3500));}
+// choosing a seed opens the planting close-up: dig, plant, cover, water (sowBedNow does the rest)
 function sow(id){const B=bedArr(),i=plantSlot;if(i<0||B[i])return closePlant();const P=PL[id],pk=save.packets||{};
-  if(save.mode==='garden'){if(pk[id]>0){pk[id]--;if(!pk[id])delete pk[id];}else{if((save.acorns||0)<P.price)return;save.acorns-=P.price;}}
-  B[i]=newPlant(id,false);closePlant();soilPuff(i);robinFollow(i);AU.burst(.3,900,.7,.05,panOf(plotX(i)));
-  toast('Flower bed',`${P.name} planted. Keep it watered`);updateHud();updateDock(true);persist();}
+  if(save.mode==='garden'&&!(pk[id]>0)&&(save.acorns||0)<P.price)return;closePlant();sowStart(i<NPLOT?'bed':'pot',i,id);}
 function pressFlower(i){const pl=bedArr()[i];if(!pl)return;const id=pl.p;pl.cut=save.gh||0;save.pressed=save.pressed||{};const r=save.pressed[id];
   save.pressed[id]={n:(r?r.n:0)+1,rec:r?r.rec:{season:SEASON,day:S.day||0,time:S.time,mode:save.mode==='garden'?'g':'f'}};if(!r)earn(3,plotX(i),plotY(i)-40*SC);
   for(let j=0;j<6;j++)setTimeout(()=>AU.burst(.12,2400+Math.random()*900,.9,.025,panOf(plotX(i))),j*90);
@@ -3441,8 +3448,7 @@ function updVcan(dt){const C=S.vcan;C.t+=dt;const n=vegPlots(),a=.6,b=a+n*.3,e=b
 function vegItems(items,c){if(!inView(VG.x0,80*SC)&&!inView(VG.x1,80*SC))return;const B=vegArr();
   items.push({y:VG.yf+VG.face,f:()=>{for(let i=0;i<NVEG;i++){const p=B[i];if(p)drawVeg(c,p,vegX(i),VG.yr+2*SC,SC*.95);}
     for(const t of S.trails||[]){c.strokeStyle=`rgba(225,232,238,${.25*(1-t.t/30)})`;c.lineWidth=1.4*SC;c.beginPath();c.moveTo(t.x0,t.y0);c.lineTo(t.x1,t.y1);c.stroke();}}});}
-function sowVeg(id){const B=vegArr(),i=vegSlot;if(i<0||B[i])return closePlant();const V=VB[id];if(save.mode==='garden'){if((save.acorns||0)<V.price)return;save.acorns-=V.price;}
-  B[i]=newVeg(id,0);closePlant();vegPuff(i);AU.burst(.3,900,.7,.05,panOf(vegX(i)));toast('Vegetable patch',`${V.name} sown`+(V.seasons.indexOf(SEASON)<0?`. They grow best in ${V.seasons.join(' and ')}`:''));updateHud();updateDock(true);persist();}
+function sowVeg(id){const B=vegArr(),i=vegSlot;if(i<0||B[i])return closePlant();const V=VB[id];if(save.mode==='garden'&&(save.acorns||0)<V.price)return;closePlant();sowStart('veg',i,id);}
 function vegPuff(i){for(let j=0;j<10;j++)S.parts.push({t:'drop',soil:1,x:vegX(i)+rand(-9,9)*SC,y:VG.yr,vx:rand(-30,30)*SC,vy:rand(-80,-30)*SC,life:1,ty:VG.yr+2*SC});}
 let vegSlot=-1;
 function firstVegEmpty(){const B=vegArr();for(let i=0;i<vegPlots();i++)if(!B[i])return i;return -1;}
@@ -4505,7 +4511,7 @@ function propItems(items,c,lift,sh){
   if(fountainOn()&&inView(PD.cx,PD.rx))items.push({y:fountainXY().y,f:()=>drawFountain(c)});}
 function propTap(id,x,y){const q=decoXY(id);
   if(id==='chimes'){S.chimeHit=1;chimeSound(panOf(x),.06,4);return true;}
-  if(id==='scope'){if(E.night>.45)openScope();else{const m=moonNow();toast('Telescope',`Come back after dark to look at the Moon. Tonight it’s ${m.name.toLowerCase()==='full moon'?'a full moon':m.name.toLowerCase()==='new moon'?'a new moon, so look at the stars instead':'a '+m.name.toLowerCase()}.`);}AU.burst(.1,1800,1,.03,panOf(x));return true;}
+  if(id==='scope'){if(E.night>.45)openScope();else if(E.moon.vis>.05&&E.moon.up>.3&&E.moon.ill>.15)openScope(true);else{const m=moonNow();toast('Telescope',`Come back after dark to look at the Moon. Tonight it’s ${m.name==='New moon'?'a new moon, so look at the stars instead':moonA(m)}.`);}AU.burst(.1,1800,1,.03,panOf(x));return true;}
   if(id==='hive'){if(honeyReady()){save.honey=nwKey();if(save.mode==='garden'){earn(12,q.x,q.y-40*SC);toast('Beehive','A jar of honey! The neighbours bought it for 12 acorns. There’ll be another tomorrow');}else toast('Beehive','A jar of honey for your toast. There’ll be another tomorrow');persist();}
     else toast('Beehive',SEASON==='winter'?'The bees are huddled together inside, keeping each other warm until spring':`Busy bees. ${(save.honey||'')===nwKey()?'Today’s honey is collected. More tomorrow.':'They’re visiting the flowers.'}`);AU.burst(.3,240,2,.04,panOf(x));return true;}
   if(id==='glass'){toast('Greenhouse',SEASON==='winter'?'Warm and steamy inside. Seedlings for the vegetable patch keep growing all winter':'Tomatoes on their canes and trays of seedlings. Vegetables grow a little faster with a greenhouse');AU.burst(.12,3000,1,.02,panOf(x));return true;}
@@ -4518,26 +4524,57 @@ function propIcon(c,id,k){if(id==='chimes'){drawChimes(c,24*k,56*k,.85*k,true);r
 function updProps(dt){S.chimeHit=Math.max(0,(S.chimeHit||0)-dt*.5);const q=decoXY('chimes');
   if(q&&inView(q.x,0)&&!document.hidden){const w=S.wx.wind||0;if(w>.35&&Math.random()<dt*w*.35){S.chimeHit=Math.max(S.chimeHit,.35);chimeSound(panOf(q.x),.018+w*.02,2);}}
   if(beeTime()&&decoUV('hive')&&Math.random()<dt*.5){const h=decoXY('hive');if(inView(h.x,0))AU.burst(.25,230,3,.006,panOf(h.x));}}
-/* the Moon as it really is tonight, for the telescope */
-function moonNow(){const t=nwNow().getTime(),P=29.530588853,t0=Date.UTC(2000,0,6,18,14),age=((((t-t0)/864e5)%P)+P)%P,ill=(1-Math.cos(age/P*TAU))/2;
+/* the Moon as it really is: worked out for Leigh-on-Sea from the date and the garden's clock */
+// low-precision Sun and Moon (Meeus, chapters 25 and 47, main terms only): within a fraction of a degree, plenty for the sky
+function skyBodies(ms){const d=ms/864e5-10957.5,e=23.4393*RAD,lat=51.545*RAD,lw=-.65*RAD;
+  const Ms=(357.5291+.98560028*d)*RAD,ls=(280.4665+.98564736*d)*RAD+(1.9148*Math.sin(Ms)+.02*Math.sin(2*Ms))*RAD;
+  const D=(297.8502+12.19074912*d)*RAD,Mm=(134.9634+13.06499295*d)*RAD,F=(93.2721+13.22935024*d)*RAD;
+  const lm=(218.3165+13.17639648*d+6.2888*Math.sin(Mm)+1.274*Math.sin(2*D-Mm)+.6583*Math.sin(2*D)+.2136*Math.sin(2*Mm)-.1851*Math.sin(Ms)-.1143*Math.sin(2*F))*RAD,
+    bm=(5.1281*Math.sin(F)+.2806*Math.sin(Mm+F)+.2777*Math.sin(Mm-F)+.1732*Math.sin(2*D-F))*RAD,dist=385001-20905*Math.cos(Mm),st=(280.16+360.9856235*d)*RAD-lw;
+  const horiz=(l,b)=>{const ra=Math.atan2(Math.sin(l)*Math.cos(e)-Math.tan(b)*Math.sin(e),Math.cos(l)),dec=Math.asin(Math.sin(b)*Math.cos(e)+Math.cos(b)*Math.sin(e)*Math.sin(l)),H=st-ra;
+    return{alt:Math.asin(Math.sin(lat)*Math.sin(dec)+Math.cos(lat)*Math.cos(dec)*Math.cos(H)),az:Math.atan2(Math.sin(H),Math.cos(H)*Math.sin(lat)-Math.tan(dec)*Math.cos(lat))+Math.PI};};
+  const sun=horiz(ls,0),moon=horiz(lm,bm);moon.alt-=Math.asin(6378/dist*Math.cos(moon.alt));
+  return{sun,moon,el:(((lm-ls)%TAU)+TAU)%TAU,ill:(1-Math.cos(bm)*Math.cos(lm-ls))/2};}
+// which way the lit side of the Moon faces in the sky: towards the Sun, as seen looking south over the estuary
+function limbAngle(sb){const v=(a,A)=>[Math.cos(a)*Math.sin(A),Math.cos(a)*Math.cos(A),Math.sin(a)],m=v(sb.moon.alt,sb.moon.az),s=v(sb.sun.alt,sb.sun.az),dot=(p,q)=>p[0]*q[0]+p[1]*q[1]+p[2]*q[2];
+  const up=[-m[2]*m[0],-m[2]*m[1],1-m[2]*m[2]],rt=[m[1]*up[2]-m[2]*up[1],m[2]*up[0]-m[0]*up[2],m[0]*up[1]-m[1]*up[0]],sm=dot(s,m),dd=[s[0]-sm*m[0],s[1]-sm*m[1],s[2]-sm*m[2]];
+  return Math.atan2(-dot(dd,up),dot(dd,rt));}
+// the moment the garden's clock stands for: tonight's real date, at the garden's time of day (on Live pace, simply now)
+function skyMs(){const n=nwNow(),m0=new Date(n.getFullYear(),n.getMonth(),n.getDate()).getTime(),ev=n.getTime()-m0<432e5?m0-864e5:m0,h=S.time||0;return ev+(h>=12?h:h+24)*36e5;}
+// the lit part of the Moon, with its grey seas
+function moonLit(c,x,y,r,ill,ang,col,mar){const k=1-2*ill;c.save();c.translate(x,y);c.rotate(ang);
+  c.beginPath();c.arc(0,0,r,-Math.PI/2,Math.PI/2,false);c.ellipse(0,0,Math.max(.01,r*Math.abs(k)),r,0,Math.PI/2,-Math.PI/2,k>0);c.closePath();
+  c.fillStyle=col;c.fill();c.clip();c.rotate(-ang);c.fillStyle=mar;ell(c,r*.3,-r*.2,r*.25,r*.2,0);c.fill();ell(c,-r*.1,r*.35,r*.2,r*.15,0);c.fill();ell(c,-r*.38,-r*.22,r*.16,r*.13,.4);c.fill();c.restore();}
+function moonNow(){const ms=skyMs(),b=skyBodies(ms),P=29.530588853,age=b.el/TAU*P,ill=b.ill;
   const name=age<1.2||age>28.3?'New moon':age<6.4?'Waxing crescent':age<8.4?'First quarter':age<13.8?'Waxing gibbous':age<15.8?'Full moon':age<21.1?'Waning gibbous':age<23.1?'Last quarter':'Waning crescent';
-  const toFull=age<14.77?14.77-age:P-age+14.77;return{age,ill,name,toFull,P};}
-function drawMoonView(cv){const c=cv.getContext('2d'),W0=cv.width,H0=cv.height,m=moonNow(),cx=W0/2,cy=H0/2,R=Math.min(W0,H0)*.44,r=R*.62;
-  c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,W0,H0);c.save();c.beginPath();c.arc(cx,cy,R,0,TAU);c.clip();c.fillStyle='#05070d';c.fillRect(0,0,W0,H0);
-  const Rr=mulberry32(7);c.fillStyle='#fff';for(let i=0;i<70;i++){c.globalAlpha=.25+Rr()*.6;c.beginPath();c.arc(Rr()*W0,Rr()*H0,Rr()*1.4+.3,0,TAU);c.fill();}c.globalAlpha=1;
-  c.fillStyle='#22262e';c.beginPath();c.arc(cx,cy,r,0,TAU);c.fill();
-  const kk=Math.cos(m.age/m.P*TAU),wax=m.age<m.P/2;c.save();c.translate(cx,cy);if(!wax)c.scale(-1,1);
-  c.beginPath();c.arc(0,0,r,-Math.PI/2,Math.PI/2,false);c.ellipse(0,0,r*Math.abs(kk),r,0,Math.PI/2,-Math.PI/2,kk>0);c.closePath();
-  const g=c.createRadialGradient(-r*.2,-r*.2,r*.1,0,0,r);g.addColorStop(0,'#fbf6e6');g.addColorStop(1,'#d9d2bc');c.fillStyle=g;c.fill();c.save();c.clip();
-  c.fillStyle='rgba(120,116,104,0.35)';for(const q of[[-.3,-.35,.22],[.1,-.2,.18],[.25,.15,.2],[-.15,.25,.14],[.35,-.45,.1],[-.45,.05,.12]]){c.beginPath();c.arc(q[0]*r*(wax?1:-1),q[1]*r,q[2]*r,0,TAU);c.fill();}
-  c.fillStyle='rgba(90,86,76,0.25)';for(let i=0;i<14;i++){c.beginPath();c.arc((Rr()-.5)*1.6*r,(Rr()-.5)*1.6*r,Rr()*.05*r+1,0,TAU);c.fill();}c.restore();c.restore();
+  return{age,ill,name,toFull:((Math.PI-b.el+TAU)%TAU)/TAU*P,P,alt:b.moon.alt,ang:limbAngle(b),ms};}
+const moonA=m=>'a '+m.name.toLowerCase().replace(/ moon$/,'')+' moon';
+// when the Moon next comes up (rise) or goes down, searching ten minutes at a time over the next day and a bit
+function moonNext(ms,rise){let p=skyBodies(ms).moon.alt;for(let t=ms+6e5;t<ms+30*36e5;t+=6e5){const a=skyBodies(t).moon.alt;if(rise?p<0&&a>=0:p>=0&&a<0)return t;p=a;}return 0;}
+function aboutHour(ms){const d=new Date(ms),h=(d.getHours()+(d.getMinutes()>=30?1:0))%24;if(!h)return'midnight';if(h===12)return'midday';
+  return['twelve','one','two','three','four','five','six','seven','eight','nine','ten','eleven'][h%12]+` o’clock ${h<12?'in the morning':h<18?'in the afternoon':'in the evening'}`;}
+function drawMoonView(cv,m,day){const c=cv.getContext('2d'),W0=cv.width,H0=cv.height,cx=W0/2,cy=H0/2,R=Math.min(W0,H0)*.44,r=R*.62;
+  c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,W0,H0);c.save();c.beginPath();c.arc(cx,cy,R,0,TAU);c.clip();
+  if(day){const g=c.createLinearGradient(0,cy-R,0,cy+R);g.addColorStop(0,'#5d8cc4');g.addColorStop(1,'#a9c6e4');c.fillStyle=g;c.fillRect(0,0,W0,H0);}
+  else{c.fillStyle='#05070d';c.fillRect(0,0,W0,H0);const Rr=mulberry32(7);c.fillStyle='#fff';for(let i=0;i<70;i++){c.globalAlpha=.25+Rr()*.6;c.beginPath();c.arc(Rr()*W0,Rr()*H0,Rr()*1.4+.3,0,TAU);c.fill();}c.globalAlpha=1;}
+  if(m){const Rr=mulberry32(11);if(!day){c.fillStyle='#22262e';c.beginPath();c.arc(cx,cy,r,0,TAU);c.fill();}
+    const k=1-2*m.ill;c.save();c.translate(cx,cy);c.rotate(m.ang);
+    c.beginPath();c.arc(0,0,r,-Math.PI/2,Math.PI/2,false);c.ellipse(0,0,Math.max(.01,r*Math.abs(k)),r,0,Math.PI/2,-Math.PI/2,k>0);c.closePath();
+    const g=c.createRadialGradient(r*.25,-r*.1,r*.1,0,0,r);g.addColorStop(0,day?'rgba(250,250,248,0.92)':'#fbf6e6');g.addColorStop(1,day?'rgba(222,226,232,0.85)':'#d9d2bc');c.fillStyle=g;c.fill();c.save();c.clip();c.rotate(-m.ang);
+    c.fillStyle='rgba(120,116,104,0.35)';for(const q of[[-.3,-.35,.22],[.1,-.2,.18],[.25,.15,.2],[-.15,.25,.14],[.35,-.45,.1],[-.45,.05,.12]]){c.beginPath();c.arc(q[0]*r,q[1]*r,q[2]*r,0,TAU);c.fill();}
+    c.fillStyle='rgba(90,86,76,0.25)';for(let i=0;i<14;i++){c.beginPath();c.arc((Rr()-.5)*1.6*r,(Rr()-.5)*1.6*r,Rr()*.05*r+1,0,TAU);c.fill();}c.restore();c.restore();}
   c.restore();c.strokeStyle='#3a3a3a';c.lineWidth=R*.08;c.beginPath();c.arc(cx,cy,R*1.02,0,TAU);c.stroke();}
 const MOONF=['The Moon is about 384,000 kilometres away. Light from it takes just over a second to reach you.','The dark patches are old lava plains. Long ago, people thought they were seas, so they’re called maria, Latin for seas.','The same side of the Moon always faces the Earth.','The Moon pulls on the sea. That’s what makes the tide come in and go out over the mudflats below the garden.','Twelve people have walked on the Moon. Their footprints are still there, because there’s no wind to blow them away.','Owls and badgers find their way more easily on bright moonlit nights.'];
 $('lookOk').onclick=()=>{$('lookS').hidden=true;};$('letOk').onclick=()=>{$('letS').hidden=true;if(S.letAfter){const f=S.letAfter;S.letAfter=null;f();}};
-function openScope(){const m=moonNow(),sh=showerNow();drawMoonView($('lookCv'));$('lookTitle').textContent='Through the telescope';
-  const ill=Math.round(m.ill*100),nf=Math.round(m.toFull);
-  $('lookText').textContent=`${m.name}. ${m.name==='New moon'?'The Moon is too close to the Sun to see, so the stars are brighter tonight.':`${ill}% of the Moon is lit tonight.`} ${m.name==='Full moon'?'':nf<=1?'It’s full tomorrow.':`Full moon in ${nf} days.`}${S.wx.cloud>.7?' Clouds keep drifting across, but there it is.':''}`;
-  $('lookNote').textContent=sh?`The ${sh.n} meteor shower is on. Watch the sky for shooting stars, and tap one to make a wish.`:MOONF[(S.moonF=(S.moonF||0)+1)%MOONF.length];$('lookS').hidden=false;AU.burst(.15,2000,1,.04,0);}
+function openScope(day){const m=moonNow(),sh=showerNow(),up=m.alt>-.005,nw=m.name==='New moon',ill=Math.round(m.ill*100),nf=Math.round(m.toFull);
+  drawMoonView($('lookCv'),up&&!nw?m:null,day);$('lookTitle').textContent='Through the telescope';
+  const full=m.name==='Full moon'?'':nf<=1?' It’s full tomorrow.':` Full moon in ${nf} days.`;let t;
+  if(nw)t='New moon. The Moon is too close to the Sun to see, so the stars are brighter tonight.';
+  else if(!up){const r=moonNext(m.ms,true);t=`The Moon is below the horizon just now${r?`. It comes up at about ${aboutHour(r)}`:''}. It’s ${moonA(m)}, ${ill}% lit.${full}`;}
+  else if(day){const st=moonNext(m.ms,false);t=`You can see the Moon in the daytime too. It’s ${moonA(m)}, ${ill}% lit${st?`, and it sets at about ${aboutHour(st)}`:''}.`;}
+  else t=`${m.name}. ${ill}% of the Moon is lit tonight.${full}${S.wx.cloud>.7?' Clouds keep drifting across, but there it is.':''}`;
+  $('lookText').textContent=t;
+  $('lookNote').textContent=sh&&!day?`The ${sh.n} meteor shower is on. Watch the sky for shooting stars, and tap one to make a wish.`:MOONF[(S.moonF=(S.moonF||0)+1)%MOONF.length];$('lookS').hidden=false;AU.burst(.15,2000,1,.04,0);}
 /* ---------- fox cubs chase the ball with the vixen, in spring and summer */
 function cubsPlay(f,q,dt){const B=S.ballV,fast=B&&Math.hypot(B.vx,B.vy)>40*SC;
   f.cubs.forEach((cb,i)=>{cb.t+=dt;cb.wait=(cb.wait||rand(.3,1))-dt;const side=(i%2?-1:1)*(10+i*5)*SC,tx=q.x+side+Math.sin(cb.t*2+i)*5*SC,ty=q.y+(i?5:-3)*SC,dx=tx-cb.x,dy=ty-cb.y,sp=(fast?120:80)*SC*dt;
@@ -4939,7 +4976,7 @@ const ACT={kind:null,on:false,raf:0,cv:null,w:0,h:0,bg:null,cr:[],lens:{x:0,y:0,
 function actPick(W,n){const out=[],pool=Object.keys(W).filter(id=>!HSEAS[id]||HSEAS[id].includes(SEASON));
   while(out.length<n&&pool.length){const w=pool.map(id=>W[id]*(save.seen&&save.seen[id]?1:1.8));let t=Math.random()*w.reduce((a,b)=>a+b,0),i=0;for(;i<pool.length;i++){t-=w[i];if(t<=0)break;}out.push(pool.splice(Math.min(i,pool.length-1),1)[0]);}return out;}
 function actSize(cvId){const cv=$(cvId),w=Math.max(240,Math.round(cv.clientWidth||320)),h=Math.round(w*1.02),r=Math.min(2,window.devicePixelRatio||1);cv.width=w*r;cv.height=h*r;cv.style.height=h+'px';const c=cv.getContext('2d');c.setTransform(r,0,0,r,0,0);Object.assign(ACT,{cv,w,h});return c;}
-function actLoop(){if(!ACT.on)return;const now=performance.now(),dt=Math.min(.05,(now-(ACT.last||now))/1000);ACT.last=now;try{ACT.kind==='hunt'?huntFrame(dt):dipFrame(dt);}catch(e){}ACT.raf=requestAnimationFrame(actLoop);}
+function actLoop(){if(!ACT.on)return;const now=performance.now(),dt=Math.min(.05,(now-(ACT.last||now))/1000);ACT.last=now;try{ACT.kind==='hunt'?huntFrame(dt):ACT.kind==='sow'?sowFrame(dt):dipFrame(dt);}catch(e){}ACT.raf=requestAnimationFrame(actLoop);}
 function actStop(){ACT.on=false;cancelAnimationFrame(ACT.raf);ACT.cr=[];}
 function critName(id){return(BYID[id]||{}).name||id;}
 // a quiet journal entry, for things found in the overlays rather than tapped in the garden
@@ -5080,6 +5117,201 @@ function dipFrame(dt){const c=ACT.cv.getContext('2d'),w=ACT.w,h=ACT.h,t=performa
   cv.addEventListener('pointermove',e=>{if(e.buttons||e.pointerType==='touch')mv(e);});}
 $('dipLift').onclick=()=>dipLift();$('dipAgain').onclick=()=>startDip();
 $('dipDone').onclick=()=>{actStop();$('dipS').hidden=true;if(ACT.phase==='tray'){for(let i=0;i<3;i++)setTimeout(()=>AU.burst(.25,300+i*80,.4,.2,0),i*120);}certSoon(900);};
+/* ---------- planting by hand: dig a hole with the trowel, put the seed in, cover it over, then water it */
+const SKIND={snowdrop:'bulb',daffodil:'bulb',tulipred:'bulb',tulipyellow:'bulb',tulippink:'bulb',tulipwhite:'bulb',tulippurple:'bulb',bluebell:'bulb',
+  sunflower:'big',pumpkin:'big',beans:'big',peas:'big',potato:'tuber',garlic:'clove',strawberry:'plant',tomato:'plant',leek:'plant'};
+// how many scoops of the trowel: tiny seeds hardly any, bulbs a good deep hole
+const SDEPTH={small:2,big:3,clove:3,plant:4,tuber:4,bulb:5};
+const SCOL={poppy:'#2c2c36',forgetmenot:'#2e2620',foxglove:'#5a4630',radish:'#7a4f30',carrot:'#8e7a52',parsnip:'#cbb98c',lettuce:'#d2c8a6',lambslettuce:'#a89a70',cornflower:'#c8bfa4',marigold:'#8e7c50',
+  kale:'#4a3324',sprouts:'#4a3324',broccoli:'#4a3324',lavender:'#3a2e26',teasel:'#8a7c5a',oxeye:'#5a5040',sedum:'#6a5238',aster:'#7a6a4e',primrose:'#4a3020',hellebore:'#2e2218'};
+const STEXT={
+  dig:{small:'Tiny seeds only need a shallow hole.',big:'Big seeds go a little deeper, about as deep as the top of your finger.',clove:'Garlic goes in just under the surface.',plant:'Make the hole a bit bigger than its pot.',tuber:'Seed potatoes go in deep.',bulb:'Bulbs go deep: about three times as deep as the bulb is tall.'},
+  put:{small:'Sprinkle a pinch of seeds into the hole.',big:'Drop the seeds in. Two is good, in case one doesn’t come up.',clove:'Drop the clove in, pointy end up.',plant:'Lift the young plant out of its pot and set it in the hole.',tuber:'Put the seed potato in, with the little shoots on top.',bulb:'Pop the bulb in, pointy end up.'}};
+const SOW={on:false};
+function sowStart(kind,i,id){const veg=kind==='veg',P=veg?VB[id]:PL[id],sk=SKIND[id]||'small',pot=kind==='pot';
+  Object.assign(SOW,{on:true,kind,i,id,veg,P,sk,need:SDEPTH[sk],phase:'',sc:0,cp:0,tr:0,dig:0,digS:0,heap:0,heapS:0,cov:0,covS:0,wet:0,wetS:0,t:0,pt:0,wait:0,next:null,fx:[],cl:[],drops:[],worm:null,
+    wormAt:Math.random()<.55?1+(Math.random()*(SDEPTH[sk]-1)|0):-1,held:false,label:0,pourSnd:0,planted:false});
+  $('sowTitle').textContent=P.name;$('sowOk').hidden=true;$('sowCancel').hidden=false;$('sowS').hidden=false;
+  ACT.kind='sow';actSize('sowCv');const w=ACT.w,h=ACT.h,u=SOW.u=w/360;
+  SOW.H={x:w*.5,y:h*(pot?.47:.44)};SOW.R=44*u;SOW.heapP=pot?{x:w*.69,y:h*.28}:{x:w*.79,y:h*.3};SOW.pack={x:w*(pot?.16:.19),y:h*(pot?.86:.77)};
+  SOW.rest={x:w*(pot?.79:.72),y:h*(pot?.74:.66)};SOW.sRest=sk==='plant'?{x:SOW.pack.x,y:SOW.pack.y-8*u}:pot?{x:SOW.pack.x+68*u,y:h-22*u}:{x:SOW.pack.x+76*u,y:SOW.pack.y+8*u};SOW.canRest={x:w*(pot?.8:.77),y:h*(pot?.9:.85)};
+  SOW.bg=sowBg(w,h,kind);SOW.icon=sowIcon(id,veg);
+  const R=mulberry32(Math.random()*1e6|0);SOW.lumps=[];for(let j=0;j<18;j++)SOW.lumps.push({a:R()*TAU,d:Math.sqrt(R()),s:.6+R()*.6,col:['#6e4e32','#5a3e28','#7c5a3a','#64462e'][j%4],o:R()});
+  SOW.crumbs=[];for(let j=0;j<46;j++)SOW.crumbs.push({a:R()*TAU,d:.3+R()*.9,s:.5+R()*1.1,l:R()<.5});
+  sowPhase('dig');if(!ACT.on){ACT.on=true;ACT.last=0;ACT.raf=requestAnimationFrame(actLoop);}AU.burst(.2,500,.7,.04,0);}
+function sowPhase(p){SOW.phase=p;SOW.pt=0;SOW.tr=0;SOW.held=false;SOW.gate=!!SOW.down;const sk=SOW.sk;
+  const sub={dig:`Dig a hole with the trowel. Scrape it back and forth in the circle. ${STEXT.dig[sk]}`,put:`${STEXT.put[sk]} Drag ${sk==='small'||sk==='big'?'them':'it'} into the hole, or tap the hole.`,
+    cover:sk==='plant'?'Now push the soil back round the roots with the trowel.':'Now cover it over. Scrape the soil back into the hole with the trowel.',
+    water:`Last of all, give it a good drink with the watering can.${S.wx.rain>.3?' The rain will help too.':''}`}[p];
+  if(sub)$('sowSub').textContent=sub;
+  const k=['dig','put','cover','water','done'].indexOf(p);$('sowSteps').querySelectorAll('span').forEach((sp,j)=>{sp.className=j<k?'done':j===k?'on':'';});
+  $('sowCv').setAttribute('aria-label',{dig:'The soil. Drag the trowel in the circle to dig a hole.',put:'Drag the seed into the hole, or tap the hole.',cover:'Drag the trowel over the hole to cover it over.',water:'Drag the watering can over the hole to water it.',done:'Planted.'}[p]);
+  if(p==='dig'||p==='cover'){const r=SOW.rest;SOW.tool={x:r.x,y:r.y,tx:r.x,ty:r.y};}
+  if(p==='put'){const s=SOW.sRest;SOW.seed={x:s.x,y:s.y,tx:s.x,ty:s.y,in:0,dt:0};}
+  if(p==='water'){const r=SOW.canRest;SOW.can={x:r.x,y:r.y,tx:r.x,ty:r.y,tilt:0};}}
+// a scoop of soil out of the hole and onto the heap
+function sowScoop(){const T=SOW.tool,u=SOW.u,hp=SOW.heapP;SOW.sc++;
+  SOW.cl.push({x0:T.x,y0:T.y,x1:hp.x+rand(-14,14)*u,y1:hp.y+rand(-10,10)*u,t:0,d:.42,s:rand(5,7)*u,to:1});AU.burst(.16,650,.8,.07,0);setTimeout(()=>AU.burst(.12,260,.7,.05,.3),300);
+  if(SOW.sc===SOW.wormAt&&!SOW.worm)SOW.worm={x:SOW.H.x+rand(-10,10)*u,y:SOW.H.y,a:rand(-.6,.6)+(Math.random()<.5?0:Math.PI),t:0,len:rand(34,44)*u};
+  if(SOW.sc>=SOW.need){SOW.dig=1;SOW.wait=.7;SOW.next='put';$('sowSub').textContent='That’s deep enough.';AU.burst(.25,900,.6,.04,0);}}
+// a trowelful from the heap back into the hole
+function sowPush(){const H=SOW.H,u=SOW.u,hp=SOW.heapP;SOW.cp++;SOW.heap=Math.max(0,SOW.heap-1/SOW.need);
+  SOW.cl.push({x0:hp.x+rand(-10,10)*u,y0:hp.y+rand(-8,8)*u,x1:H.x+rand(-12,12)*u,y1:H.y+rand(-8,8)*u,t:0,d:.36,s:rand(5,7)*u,to:0});AU.burst(.14,520,.8,.06,0);
+  if(SOW.cp>=SOW.need){SOW.cov=1;SOW.wait=.6;SOW.next='water';$('sowSub').textContent=SOW.sk==='plant'?'Snug as anything.':'All tucked in.';}}
+function sowDrop(){const s=SOW.seed;if(!s||s.in)return;s.in=1;s.dt=0;s.tx=SOW.H.x;s.ty=SOW.H.y;SOW.held=false;
+  for(let j=0;j<3;j++)setTimeout(()=>AU.burst(.05,2200+j*500,1.4,.03,0),120+j*70);SOW.wait=.8;SOW.next='cover';}
+function sowFinish(){if(!SOW.on||SOW.phase==='done')return;SOW.phase='done';SOW.pt=0;const i=SOW.i,id=SOW.id,P=SOW.P,ok=SOW.veg?sowVegNow(i,id):sowBedNow(i,id);SOW.planted=ok;
+  $('sowSteps').querySelectorAll('span').forEach(sp=>sp.className='done');$('sowCv').setAttribute('aria-label','Planted.');
+  const where=SOW.kind==='veg'?'the vegetable patch':SOW.kind==='pot'?'the pot':'the flower bed',V=SOW.veg?VB[id]:null;
+  $('sowSub').textContent=!ok?'Something is already growing here, so it’s gone back in the packet.':`All done! ${SOW.sk==='small'||SOW.sk==='big'?'Sown':'Planted'} in ${where}. Remember to water it in dry spells.`+(V&&V.seasons.indexOf(SEASON)<0?` They grow best in ${V.seasons.join(' and ')}.`:'');
+  $('sowOk').hidden=false;$('sowCancel').hidden=true;for(let j=0;j<5;j++)SOW.fx.push({x:SOW.H.x+rand(-30,30)*SOW.u,y:SOW.H.y+rand(-24,24)*SOW.u,t:-j*.12,ring:1});
+  try{AU.song('robin',.5,.45,true);}catch(e){}}
+function sowClose(){actStop();SOW.on=false;$('sowS').hidden=true;}
+// after planting by hand: into the flower bed or a pot
+function sowBedNow(i,id){const B=bedArr();if(B[i]||!plotOpen(i))return false;const P=PL[id],pk=save.packets||{};
+  if(save.mode==='garden'){if(pk[id]>0){pk[id]--;if(!pk[id])delete pk[id];}else{if((save.acorns||0)<P.price)return false;save.acorns-=P.price;}}
+  B[i]=newPlant(id,false);soilPuff(i);robinFollow(i);AU.burst(.3,900,.7,.05,panOf(plotX(i)));updateHud();updateDock(true);persist();return true;}
+function sowVegNow(i,id){const B=vegArr();if(B[i]||i>=vegPlots())return false;const V=VB[id];if(save.mode==='garden'){if((save.acorns||0)<V.price)return false;save.acorns-=V.price;}
+  B[i]=newVeg(id,0);vegPuff(i);AU.burst(.3,900,.7,.05,panOf(vegX(i)));updateHud();updateDock(true);persist();return true;}
+function sowIcon(id,veg){const cv=document.createElement('canvas');cv.width=cv.height=92;if(!veg){bloomIcon(cv,id);return cv;}
+  const c=cv.getContext('2d'),g=c.createLinearGradient(0,0,0,92);g.addColorStop(0,'#e4dcc0');g.addColorStop(1,'#c9b98e');c.fillStyle=g;c.fillRect(0,0,92,92);c.fillStyle='#5a4030';c.fillRect(0,80,92,12);
+  drawVeg(c,{v:id,age:VB[id].grow,hp:1,sd:7},46,80,1.6);return cv;}
+// the close-up: a patch of the raised bed, or looking down into the pot
+function sowBg(w,h,kind){const cv=document.createElement('canvas'),r=Math.min(2,window.devicePixelRatio||1);cv.width=w*r;cv.height=h*r;const c=cv.getContext('2d');c.scale(r,r);const R=mulberry32(Math.floor(Math.random()*1e6)),u=w/360,pot=kind==='pot';
+  const soil=(x0,y0,x1,y1,n)=>{for(let i=0;i<n;i++){const x=lerp(x0,x1,R()),y=lerp(y0,y1,R()),s=(.6+R()*1.8)*u;c.fillStyle=R()<.5?`rgba(130,100,70,${.25+R()*.35})`:`rgba(18,10,5,${.25+R()*.4})`;ell(c,x,y,s,s*.75,R()*3);c.fill();}};
+  if(pot){const lw=SN.lawn,g=c.createLinearGradient(0,0,0,h);g.addColorStop(0,lw[0]);g.addColorStop(1,lw[2]);c.fillStyle=g;c.fillRect(0,0,w,h);
+    for(let i=0;i<900;i++){const x=R()*w,y=R()*h,l=(5+R()*7)*u;c.strokeStyle=SN.grass[i%SN.grass.length];c.globalAlpha=.55;c.lineWidth=1.2*u;c.beginPath();c.moveTo(x,y);c.lineTo(x+(R()-.5)*4*u,y-l);c.stroke();}c.globalAlpha=1;
+    const cx=w*.5,cy=h*.47,Ro=w*.44,Ri=w*.375;c.fillStyle='rgba(10,16,6,0.35)';ell(c,cx+8*u,cy+10*u,Ro+4*u,Ro*.98,0);c.fill();
+    const rg=c.createRadialGradient(cx-Ro*.3,cy-Ro*.3,Ro*.2,cx,cy,Ro);rg.addColorStop(0,'#d07a52');rg.addColorStop(1,'#9a4a2c');c.fillStyle=rg;c.beginPath();c.arc(cx,cy,Ro,0,TAU);c.fill();
+    c.strokeStyle='rgba(255,226,200,0.25)';c.lineWidth=2*u;c.beginPath();c.arc(cx,cy,Ro-3*u,Math.PI*1.05,Math.PI*1.6);c.stroke();
+    c.fillStyle='#6a301c';c.beginPath();c.arc(cx,cy,Ri+3*u,0,TAU);c.fill();
+    c.save();c.beginPath();c.arc(cx,cy,Ri,0,TAU);c.clip();const sg=c.createRadialGradient(cx,cy-Ri*.2,Ri*.2,cx,cy,Ri);sg.addColorStop(0,'#4e3826');sg.addColorStop(1,'#2e2016');c.fillStyle=sg;c.fillRect(0,0,w,h);soil(cx-Ri,cy-Ri,cx+Ri,cy+Ri,900);
+    c.fillStyle='rgba(0,0,0,0.3)';c.beginPath();c.arc(cx,cy,Ri,0,TAU);c.arc(cx+6*u,cy+8*u,Ri-2*u,0,TAU,true);c.fill('evenodd');c.restore();}
+  else{const g=c.createLinearGradient(0,0,0,h);g.addColorStop(0,'#3f2d1f');g.addColorStop(1,'#4c3726');c.fillStyle=g;c.fillRect(0,0,w,h);soil(0,0,w,h*.92,1800);
+    // a few stones and twigs
+    for(let i=0;i<9;i++){const x=R()*w,y=R()*h*.86,s=(3+R()*6)*u;if(Math.hypot(x-w*.5,y-h*.44)<70*u)continue;c.fillStyle=['#8a8478','#6e6a62','#a39c8c'][i%3];ell(c,x,y,s,s*.7,R()*3);c.fill();c.fillStyle='rgba(255,255,255,0.18)';ell(c,x-s*.3,y-s*.3,s*.4,s*.25,0);c.fill();}
+    for(let i=0;i<3;i++){c.strokeStyle='#6a4a2a';c.lineWidth=2*u;c.lineCap='round';const x=R()*w,y=R()*h*.8,a=R()*3;c.beginPath();c.moveTo(x,y);c.lineTo(x+Math.cos(a)*30*u,y+Math.sin(a)*30*u);c.stroke();}
+    // the front board of the raised bed
+    const y0=h*.9,bg=c.createLinearGradient(0,y0,0,h);bg.addColorStop(0,kind==='veg'?'#8f7a5c':'#9a7a54');bg.addColorStop(1,kind==='veg'?'#6a5a44':'#6c5234');c.fillStyle='rgba(0,0,0,0.35)';c.fillRect(0,y0-4*u,w,5*u);c.fillStyle=bg;c.fillRect(0,y0,w,h-y0);
+    c.strokeStyle='rgba(60,40,20,0.35)';c.lineWidth=1*u;for(let i=0;i<7;i++){const y=y0+(h-y0)*(.15+R()*.75);c.beginPath();c.moveTo(0,y);c.bezierCurveTo(w*.3,y+(R()-.5)*4*u,w*.6,y+(R()-.5)*4*u,w,y+(R()-.5)*3*u);c.stroke();}
+    c.fillStyle='rgba(255,240,215,0.22)';c.fillRect(0,y0,w,1.4*u);c.fillStyle='#4a3a2a';for(const x of[w*.12,w*.88]){c.beginPath();c.arc(x,y0+(h-y0)*.5,2.4*u,0,TAU);c.fill();}}
+  // leaves that have blown in, by season
+  const lc=SEASON==='autumn'?['#c8782c','#d9a03c','#a8542a','#8a6a2a']:SEASON==='winter'?['#7a5a3a','#8a6a44']:SEASON==='spring'?['#6f9a44']:[];
+  for(let i=0;i<(SEASON==='autumn'?9:3)&&lc.length;i++){const x=R()*w,y=R()*h*.85;if(Math.hypot(x-w*.5,y-h*.45)<75*u)continue;c.save();c.translate(x,y);c.rotate(R()*TAU);const s=(8+R()*8)*u;c.fillStyle=lc[i%lc.length];c.beginPath();c.moveTo(-s,0);c.quadraticCurveTo(0,-s*.55,s,0);c.quadraticCurveTo(0,s*.55,-s,0);c.fill();c.strokeStyle='rgba(40,24,10,0.45)';c.lineWidth=.7*u;c.beginPath();c.moveTo(-s,0);c.lineTo(s,0);c.stroke();c.restore();}
+  if(S.snow>.25){c.fillStyle=`rgba(246,248,251,${Math.min(.85,S.snow)})`;for(let i=0;i<260;i++){const x=R()*w,y=R()*h*.9,s=(1+R()*3)*u;ell(c,x,y,s,s*.7,0);c.fill();}}
+  return cv;}
+// what goes in the hole
+function sowSeed(c,x,y,s,in1){const id=SOW.id,sk=SOW.sk,u=SOW.u*s;c.save();c.translate(x,y);
+  if(sk==='small'){const col=SCOL[id]||'#3a2a1c',R=mulberry32(5);for(let j=0;j<9;j++){const a=R()*TAU,d=(in1?7:5)*u*Math.sqrt(R());c.fillStyle=col;ell(c,Math.cos(a)*d,Math.sin(a)*d,1.7*u,1.15*u,R()*3);c.fill();c.fillStyle='rgba(255,255,255,0.2)';ell(c,Math.cos(a)*d-.4*u,Math.sin(a)*d-.4*u,.6*u,.4*u,0);c.fill();}}
+  else if(sk==='big'){for(const ox of[-6,6]){c.save();c.translate(ox*u,0);c.rotate(ox*.05);
+      if(id==='sunflower'){c.fillStyle='#2a2a2c';c.beginPath();c.moveTo(0,-7*u);c.quadraticCurveTo(4.5*u,-1*u,2.6*u,6*u);c.lineTo(-2.6*u,6*u);c.quadraticCurveTo(-4.5*u,-1*u,0,-7*u);c.fill();c.strokeStyle='rgba(230,230,220,0.75)';c.lineWidth=.8*u;for(const sx of[-1.6,0,1.6]){c.beginPath();c.moveTo(sx*u*.6,-5*u);c.lineTo(sx*u,5.4*u);c.stroke();}}
+      else if(id==='pumpkin'){c.fillStyle='#ecdcb2';ell(c,0,0,4.6*u,7*u,0);c.fill();c.strokeStyle='#cdb88a';c.lineWidth=.8*u;ell(c,0,0,3.8*u,6.2*u,0);c.stroke();}
+      else if(id==='beans'){c.fillStyle='#8a4a6a';ell(c,0,0,4*u,6.4*u,0);c.fill();c.fillStyle='#2a1a22';for(const q of[[-1,-2,1.4],[1.4,1,1.1],[-.6,3,1]]){ell(c,q[0]*u,q[1]*u,q[2]*u,q[2]*.7*u,1);c.fill();}}
+      else{c.fillStyle='#c9c48a';c.beginPath();c.arc(0,0,4*u,0,TAU);c.fill();c.strokeStyle='rgba(120,116,70,0.6)';c.lineWidth=.7*u;c.beginPath();c.arc(.6*u,.4*u,2.2*u,2,4.4);c.stroke();}
+      c.fillStyle='rgba(255,255,255,0.18)';ell(c,-1.2*u,-2.4*u,1.2*u,.8*u,0);c.fill();c.restore();}}
+  else if(sk==='bulb'||sk==='clove'){const b=(sk==='clove'?9:id==='snowdrop'||id==='bluebell'?11:15)*u;
+    if(sk==='bulb'){c.strokeStyle='#e0d2ac';c.lineWidth=.8*u;for(let j=-3;j<=3;j++){c.beginPath();c.moveTo(j*b*.12,b*.62);c.lineTo(j*b*.18,b*.85);c.stroke();}}
+    const g=c.createLinearGradient(-b*.6,0,b*.6,0);g.addColorStop(0,sk==='clove'?'#e6dccb':'#a8743e');g.addColorStop(.45,sk==='clove'?'#fbf6ec':'#d0a066');g.addColorStop(1,sk==='clove'?'#d6c8b4':'#86562c');c.fillStyle=g;
+    c.beginPath();c.moveTo(0,-b);c.quadraticCurveTo(b*.78,-b*.3,b*.6,b*.38);c.quadraticCurveTo(0,b*.78,-b*.6,b*.38);c.quadraticCurveTo(-b*.78,-b*.3,0,-b);c.fill();
+    c.strokeStyle=sk==='clove'?'rgba(170,110,150,0.4)':'rgba(90,56,26,0.5)';c.lineWidth=.7*u;for(const sx of[-.3,0,.3]){c.beginPath();c.moveTo(0,-b*.9);c.quadraticCurveTo(sx*b*1.2,-b*.1,sx*b,b*.5);c.stroke();}}
+  else if(sk==='tuber'){c.fillStyle='#c9a56a';ell(c,0,0,13*u,10*u,.2);c.fill();c.fillStyle='rgba(255,240,200,0.25)';ell(c,-4*u,-3*u,5*u,3*u,.2);c.fill();c.fillStyle='#8a6a3a';for(const q of[[-6,2],[5,4],[1,-1]]){ell(c,q[0]*u,q[1]*u,1.2*u,.8*u,0);c.fill();}
+    c.fillStyle='#7a5a8a';for(const q of[[-3,-9,-.4],[2,-10,.1],[6,-7,.6]]){c.save();c.translate(q[0]*u,q[1]*u);c.rotate(q[2]);ell(c,0,0,1.6*u,3*u,0);c.fill();c.fillStyle='#6a8a3a';ell(c,0,-2.6*u,1.2*u,1.4*u,0);c.fill();c.fillStyle='#7a5a8a';c.restore();}}
+  else if(sk==='plant'){c.fillStyle='#3a2a1e';c.beginPath();c.arc(0,4*u,11*u,0,TAU);c.fill();c.strokeStyle='rgba(225,210,170,0.5)';c.lineWidth=.7*u;for(let j=0;j<6;j++){const a=j*1.1;c.beginPath();c.moveTo(Math.cos(a)*6*u,4*u+Math.sin(a)*6*u);c.lineTo(Math.cos(a)*11*u,4*u+Math.sin(a)*11*u);c.stroke();}
+    if(id==='leek'){c.strokeStyle='#7a9a5a';c.lineCap='round';c.lineWidth=3.2*u;for(const a of[-.5,-.15,.2,.5]){c.beginPath();c.moveTo(0,0);c.quadraticCurveTo(Math.sin(a)*14*u,-14*u,Math.sin(a)*24*u,-26*u);c.stroke();}c.strokeStyle='#a8c88a';c.lineWidth=1*u;c.beginPath();c.moveTo(0,0);c.lineTo(0,-20*u);c.stroke();}
+    else{const n=id==='strawberry'?3:4,col=id==='strawberry'?'#4f8a3e':'#5d9446';for(let j=0;j<n;j++){const a=j/n*TAU-.4;c.save();c.rotate(a);c.fillStyle=col;
+        if(id==='strawberry'){for(const b of[-.5,0,.5]){c.save();c.rotate(b);ell(c,0,-12*u,4.4*u,5.6*u,0);c.fill();c.restore();}c.strokeStyle='rgba(30,60,20,0.5)';c.lineWidth=.6*u;c.beginPath();c.moveTo(0,0);c.lineTo(0,-16*u);c.stroke();}
+        else{ell(c,0,-11*u,4*u,9*u,0);c.fill();ell(c,-4*u,-8*u,2.4*u,4*u,-.6);c.fill();ell(c,4*u,-8*u,2.4*u,4*u,.6);c.fill();}c.restore();}}}
+  c.restore();}
+// the trowel, held by the handle: (x,y) is the tip of the blade
+function sowTrowel(c,x,y,u,dirt){c.save();c.translate(x,y);c.rotate(Math.atan2(58,34));
+  c.fillStyle='rgba(0,0,0,0.22)';c.beginPath();c.ellipse(46*u,9*u,46*u,8*u,0,0,TAU);c.fill();
+  const g=c.createLinearGradient(0,-10*u,0,10*u);g.addColorStop(0,'#c9ced2');g.addColorStop(.5,'#eef1f2');g.addColorStop(1,'#8d959b');c.fillStyle=g;
+  c.beginPath();c.moveTo(0,0);c.quadraticCurveTo(10*u,-10.5*u,30*u,-8*u);c.lineTo(36*u,-3*u);c.lineTo(36*u,3*u);c.lineTo(30*u,8*u);c.quadraticCurveTo(10*u,10.5*u,0,0);c.fill();
+  c.strokeStyle='rgba(80,86,92,0.5)';c.lineWidth=.8*u;c.beginPath();c.moveTo(3*u,0);c.lineTo(33*u,0);c.stroke();
+  if(dirt>0){c.globalAlpha=Math.min(1,dirt);c.fillStyle='#4a3424';ell(c,12*u,0,10*u,5*u,0);c.fill();c.fillStyle='#6a4a30';ell(c,9*u,-1*u,4*u,2.4*u,0);c.fill();c.globalAlpha=1;}
+  c.strokeStyle='#7d858b';c.lineWidth=3*u;c.lineCap='round';c.beginPath();c.moveTo(36*u,0);c.lineTo(46*u,0);c.stroke();
+  c.fillStyle='#a8a090';c.fillRect(44*u,-4.2*u,6*u,8.4*u);
+  const hg=c.createLinearGradient(0,-5*u,0,5*u);hg.addColorStop(0,'#b07a46');hg.addColorStop(.5,'#d29a5c');hg.addColorStop(1,'#7a4e28');c.fillStyle=hg;c.beginPath();c.moveTo(50*u,-4.4*u);c.lineTo(86*u,-5.2*u);c.quadraticCurveTo(92*u,0,86*u,5.2*u);c.lineTo(50*u,4.4*u);c.closePath();c.fill();
+  c.strokeStyle='rgba(70,40,18,0.35)';c.lineWidth=.7*u;for(const yy of[-2,1.5]){c.beginPath();c.moveTo(54*u,yy*u);c.lineTo(84*u,yy*1.1*u);c.stroke();}c.restore();}
+function sowFrame(dt){const c=ACT.cv.getContext('2d'),w=ACT.w,h=ACT.h,u=SOW.u,H=SOW.H,R=SOW.R,ph=SOW.phase,t=SOW.t+=dt;SOW.pt+=dt;
+  if(SOW.wait>0){SOW.wait-=dt;if(SOW.wait<=0&&SOW.next){const n=SOW.next;SOW.next=null;sowPhase(n);}}
+  SOW.digS+=(SOW.dig-SOW.digS)*Math.min(1,dt*7);SOW.heapS+=(SOW.heap-SOW.heapS)*Math.min(1,dt*5);SOW.covS+=(SOW.cov-SOW.covS)*Math.min(1,dt*7);SOW.wetS+=(SOW.wet-SOW.wetS)*Math.min(1,dt*4);
+  // the trowel follows your finger; scraping it about in the circle digs, or pushes the soil back
+  if((ph==='dig'||ph==='cover')&&SOW.tool){const T=SOW.tool,ox=T.x,oy=T.y;T.x+=(T.tx-T.x)*Math.min(1,dt*22);T.y+=(T.ty-T.y)*Math.min(1,dt*22);
+    const d=Math.hypot(T.x-ox,T.y-oy),inZ=Math.hypot(T.x-H.x,(T.y-H.y)*1.1)<R*1.75;T.dirt=Math.max(0,(T.dirt||0)-dt*1.2);
+    if(SOW.held&&inZ&&d>.4*u&&!SOW.next){SOW.tr+=Math.min(d,40*u);if(Math.random()<.35)SOW.fx.push({x:T.x,y:T.y,vx:rand(-60,60)*u,vy:rand(-90,-20)*u,t:0,s:rand(1.2,2.6)*u});
+      if(Math.random()<.08)AU.burst(.06,900+Math.random()*400,.9,.025,0);
+      if(ph==='dig'){const L=110*u;if(SOW.tr>=L){SOW.tr-=L;T.dirt=1;sowScoop();}if(SOW.sc<SOW.need)SOW.dig=Math.min(1,(SOW.sc+SOW.tr/L)/SOW.need);}
+      else{const L=95*u;if(SOW.tr>=L){SOW.tr-=L;sowPush();}if(SOW.cp<SOW.need)SOW.cov=Math.min(1,(SOW.cp+SOW.tr/L)/SOW.need);}}}
+  // the seed: follows your finger, drops into the hole, or goes back to the packet
+  const sd=SOW.seed;if(ph==='put'&&sd){if(sd.in){sd.dt+=dt;sd.x+=(sd.tx-sd.x)*Math.min(1,dt*10);sd.y+=(sd.ty-sd.y)*Math.min(1,dt*10);}else{const k=SOW.held?24:9;sd.x+=(sd.tx-sd.x)*Math.min(1,dt*k);sd.y+=(sd.ty-sd.y)*Math.min(1,dt*k);}}
+  // the watering can: tip it over the hole
+  let pour=null;if(ph==='water'&&SOW.can){const C=SOW.can;C.x+=(C.tx-C.x)*Math.min(1,dt*16);C.y+=(C.ty-C.y)*Math.min(1,dt*16);C.tilt+=((SOW.held?.72:0)-C.tilt)*Math.min(1,dt*7);
+    const m=2.6*u/SC,ca=Math.cos(C.tilt),sa=Math.sin(C.tilt),sx=C.x+(17*ca+12*sa)*SC*m,sy=C.y+(17*sa-12*ca)*SC*m;
+    if(C.tilt>.45){pour={x:sx,y:sy};const lx=sx,ly=sy+40*u;if(SOW.drops.length<140)for(let j=0;j<3;j++)SOW.drops.push({x:sx+rand(-2,2)*u,y:sy,vx:rand(-16,22)*u,vy:rand(20,60)*u,ty:ly+rand(-6,6)*u,t:0});
+      if(Math.hypot(lx-H.x,(ly-H.y)*1.1)<R*1.8&&SOW.wet<1){SOW.wet=Math.min(1,SOW.wet+dt/1.8);if(SOW.wet>=1)setTimeout(sowFinish,500);}
+      SOW.pourSnd-=dt;if(SOW.pourSnd<=0){SOW.pourSnd=.32;AU.burst(.4,2600,.5,.035,0);}}}
+  // ---- drawing
+  c.clearRect(0,0,w,h);c.drawImage(SOW.bg,0,0,w,h);
+  if(SOW.wetS>.01){const g=c.createRadialGradient(H.x,H.y,0,H.x,H.y,R*2.1);g.addColorStop(0,`rgba(20,12,6,${.5*SOW.wetS})`);g.addColorStop(.7,`rgba(20,12,6,${.32*SOW.wetS})`);g.addColorStop(1,'rgba(20,12,6,0)');c.fillStyle=g;ell(c,H.x,H.y,R*2.1,R*1.85,0);c.fill();
+    c.fillStyle=`rgba(220,235,245,${.5*SOW.wetS})`;for(const q of SOW.crumbs.slice(0,16)){ell(c,H.x+Math.cos(q.a)*q.d*R*1.5,H.y+Math.sin(q.a)*q.d*R*1.3,1.1*u,.7*u,0);c.fill();}}
+  // the heap of dug soil
+  const hs=SOW.heapS;if(hs>.01){const hp=SOW.heapP,hr=(SOW.kind==='pot'?12+22*hs:16+30*hs)*u;c.fillStyle='rgba(10,6,2,0.3)';ell(c,hp.x+5*u,hp.y+6*u,hr*1.05,hr*.8,0);c.fill();
+    for(const L of SOW.lumps){if(L.o>hs+.15)continue;const x=hp.x+Math.cos(L.a)*L.d*hr*.75,y=hp.y+Math.sin(L.a)*L.d*hr*.6,s=L.s*hr*.38;c.fillStyle=L.col;ell(c,x,y,s,s*.8,L.a);c.fill();c.fillStyle='rgba(160,124,88,0.35)';ell(c,x-s*.3,y-s*.3,s*.45,s*.3,0);c.fill();}
+    for(const q of SOW.crumbs){if(q.d>hs*1.2)continue;c.fillStyle=q.l?'#7a5a3c':'#3a2818';ell(c,hp.x+Math.cos(q.a)*q.d*hr*1.15,hp.y+Math.sin(q.a)*q.d*hr*.95,q.s*u,q.s*.75*u,0);c.fill();}}
+  // the hole, getting deeper; then filled in with fresh soil
+  const dg=SOW.digS,cv2=SOW.covS;if(dg>.01){const r=R*(.4+.6*dg)*(1-.2*cv2),deep=dg*(1-cv2);
+    c.fillStyle='#6e5034';ell(c,H.x,H.y,r*1.28,r*1.08,0);c.fill();for(const q of SOW.crumbs){c.fillStyle=q.l?'#7e5c3c':'#4a3422';ell(c,H.x+Math.cos(q.a)*r*(1.05+q.d*.35),H.y+Math.sin(q.a)*r*(.9+q.d*.3),q.s*.9*u,q.s*.7*u,0);c.fill();}
+    const g=c.createRadialGradient(H.x,H.y+r*.15,r*.05,H.x,H.y,r);g.addColorStop(0,`rgba(14,8,4,${.35+.6*deep})`);g.addColorStop(.75,`rgba(40,26,16,${.6+.3*deep})`);g.addColorStop(1,'rgba(74,52,34,0.95)');c.fillStyle=g;ell(c,H.x,H.y,r,r*.86,0);c.fill();
+    c.fillStyle=`rgba(0,0,0,${.25*deep})`;ell(c,H.x,H.y-r*.42,r*.9,r*.35,0);c.fill();}
+  if(sd&&sd.in&&SOW.sk!=='plant'&&cv2<.85){c.globalAlpha=1-sstep(.3,.85,cv2);sowSeed(c,sd.x,sd.y+4*u*Math.min(1,sd.dt*3),.8+.2*(1-Math.min(1,sd.dt*3)),true);c.globalAlpha=1;}
+  if(cv2>.02){c.globalAlpha=cv2;c.fillStyle='#5e432c';ell(c,H.x,H.y,R*.95,R*.8,0);c.fill();c.fillStyle='rgba(150,112,76,0.3)';ell(c,H.x-R*.15,H.y-R*.2,R*.6,R*.4,0);c.fill();
+    for(const L of SOW.lumps){const x=H.x+Math.cos(L.a)*L.d*R*.62,y=H.y+Math.sin(L.a)*L.d*R*.5,z=L.s*R*.2;c.fillStyle=L.col;ell(c,x,y,z,z*.8,L.a);c.fill();c.fillStyle='rgba(160,124,88,0.32)';ell(c,x-z*.3,y-z*.3,z*.45,z*.3,0);c.fill();}
+    for(const q of SOW.crumbs){c.fillStyle=q.l?'#86643f':'#3e2a1a';ell(c,H.x+Math.cos(q.a)*q.d*R*.8,H.y+Math.sin(q.a)*q.d*R*.66,q.s*u,q.s*.75*u,q.a);c.fill();}c.globalAlpha=1;}
+  if(sd&&sd.in&&SOW.sk==='plant')sowSeed(c,sd.x,sd.y,1,true);
+  // a worm, turned up by the trowel
+  const wm=SOW.worm;if(wm){wm.t+=dt;wm.x+=Math.cos(wm.a)*14*u*dt;wm.y+=Math.sin(wm.a)*9*u*dt;wm.a+=Math.sin(wm.t*1.7)*dt*.8;c.strokeStyle='#c98a86';c.lineCap='round';c.lineWidth=4.2*u;c.beginPath();
+    for(let j=0;j<=10;j++){const f=j/10,px=wm.x-Math.cos(wm.a)*wm.len*f+Math.sin(wm.a)*Math.sin(wm.t*5-f*7)*3*u,py=wm.y-Math.sin(wm.a)*wm.len*f-Math.cos(wm.a)*Math.sin(wm.t*5-f*7)*3*u;j?c.lineTo(px,py):c.moveTo(px,py);}c.stroke();
+    c.fillStyle='#b8706c';ell(c,wm.x-Math.cos(wm.a)*wm.len*.3,wm.y-Math.sin(wm.a)*wm.len*.3,3.2*u,2.6*u,wm.a);c.fill();if(wm.x<-60*u||wm.x>w+60*u||wm.y<-60*u||wm.y>h+60*u)SOW.worm=null;}
+  // the plant label, once it's all done
+  if(ph==='done'&&SOW.planted){const p=sstep(0,.35,SOW.pt),lx=H.x+R*1.55,ly=H.y-R*.1;c.save();c.translate(lx,ly);c.scale(p,p);c.rotate(-.06);
+    c.fillStyle='rgba(0,0,0,0.25)';ell(c,4*u,30*u,10*u,3*u,0);c.fill();c.fillStyle='#b8925e';c.fillRect(-2.6*u,-6*u,5.2*u,36*u);
+    c.font=`700 ${Math.round(17*u)}px "Hedgerow Hand",cursive`;const nm=SOW.P.name,tw=Math.min(150*u,c.measureText(nm).width),bw=tw+20*u;
+    c.fillStyle='#f3ead2';c.fillRect(-bw/2,-34*u,bw,28*u);c.strokeStyle='rgba(90,70,40,0.4)';c.lineWidth=1*u;c.strokeRect(-bw/2,-34*u,bw,28*u);
+    c.fillStyle='#27304a';c.textAlign='center';c.textBaseline='middle';c.fillText(nm,0,-19.5*u,150*u);c.restore();}
+  // clods flying from the hole to the heap and back
+  for(const k of SOW.cl){k.t+=dt;const f=clamp(k.t/k.d,0,1),x=lerp(k.x0,k.x1,f),y=lerp(k.y0,k.y1,f)-Math.sin(f*Math.PI)*34*u;c.fillStyle='rgba(0,0,0,0.2)';ell(c,x+2*u,lerp(k.y0,k.y1,f)+3*u,k.s,k.s*.5,0);c.fill();c.fillStyle='#5e432c';ell(c,x,y,k.s,k.s*.8,f*3);c.fill();c.fillStyle='#7e5c3c';ell(c,x-k.s*.3,y-k.s*.3,k.s*.4,k.s*.3,0);c.fill();
+    if(f>=1&&!k.done){k.done=1;if(k.to)SOW.heap=Math.min(1,SOW.heap+1/SOW.need);}}SOW.cl=SOW.cl.filter(k=>k.t<k.d+.05);
+  for(const f of SOW.fx){f.t+=dt;if(f.ring){if(f.t<0)continue;c.strokeStyle=`rgba(255,214,120,${Math.max(0,1-f.t*1.4)})`;c.lineWidth=2;c.beginPath();c.arc(f.x,f.y,8+f.t*50,0,TAU);c.stroke();continue;}
+    f.x+=f.vx*dt;f.y+=f.vy*dt;f.vy+=320*u*dt;c.fillStyle='#4a3424';ell(c,f.x,f.y,f.s,f.s*.8,0);c.fill();}SOW.fx=SOW.fx.filter(f=>f.t<(f.ring?.75:.35));
+  // the seed packet (or the young plant's pot)
+  const pk=SOW.pack;if(ph!=='done'||SOW.sk==='plant'){if(SOW.sk==='plant'){c.fillStyle='rgba(0,0,0,0.3)';ell(c,pk.x+4*u,pk.y+6*u,26*u,22*u,0);c.fill();c.fillStyle='#262626';c.beginPath();c.arc(pk.x,pk.y,24*u,0,TAU);c.fill();c.fillStyle='#3a3a3a';c.beginPath();c.arc(pk.x,pk.y,20*u,0,TAU);c.fill();c.fillStyle='#2e2016';c.beginPath();c.arc(pk.x,pk.y,17*u,0,TAU);c.fill();}
+    else{c.save();c.translate(pk.x,pk.y);c.rotate(-.12);const pw=92*u,phh=118*u;c.fillStyle='rgba(0,0,0,0.3)';c.fillRect(-pw/2+5*u,-phh/2+6*u,pw,phh);c.fillStyle='#f3ead2';c.fillRect(-pw/2,-phh/2,pw,phh);
+      c.fillStyle=SOW.veg?'#5f7d3e':'#8a5a8a';c.fillRect(-pw/2,-phh/2,pw,14*u);c.drawImage(SOW.icon,-34*u,-phh/2+20*u,68*u,68*u);c.strokeStyle='rgba(39,48,74,0.25)';c.lineWidth=1*u;c.strokeRect(-34*u,-phh/2+20*u,68*u,68*u);
+      c.fillStyle='#27304a';c.textAlign='center';c.textBaseline='middle';c.font=`700 ${Math.round(16*u)}px "Hedgerow Hand",cursive`;c.fillText(SOW.P.name,0,phh/2-14*u,pw-10*u);c.restore();}}
+  if(ph==='put'&&sd&&!sd.in){const big=SOW.held?1.3:1.3+.06*Math.sin(t*4);if(SOW.held){c.fillStyle='rgba(0,0,0,0.25)';ell(c,sd.x+6*u,sd.y+12*u,14*u,6*u,0);c.fill();}
+    else if(Math.hypot(sd.x-sd.tx,sd.y-sd.ty)<4*u){const g=c.createRadialGradient(sd.x,sd.y,2*u,sd.x,sd.y,30*u),a=.5+.25*Math.sin(t*4);g.addColorStop(0,`rgba(255,250,230,${a})`);g.addColorStop(1,'rgba(255,250,230,0)');c.fillStyle=g;c.beginPath();c.arc(sd.x,sd.y,30*u,0,TAU);c.fill();}
+    sowSeed(c,sd.x,sd.y,big,false);}
+  // where to dig, sow or water: a gentle dashed ring
+  if(ph&&ph!=='done'&&!SOW.next){const pu=.5+.5*Math.sin(t*3.2);c.save();c.setLineDash([6*u,6*u]);c.lineDashOffset=-t*14*u;c.strokeStyle=`rgba(255,244,214,${.35+.3*pu})`;c.lineWidth=2.4*u;c.beginPath();c.ellipse(H.x,H.y,R*1.6,R*1.4,0,0,TAU);c.stroke();c.restore();}
+  // the tool in your hand
+  if((ph==='dig'||ph==='cover')&&SOW.tool)sowTrowel(c,SOW.tool.x,SOW.tool.y,u,SOW.tool.dirt||0);
+  for(const d of SOW.drops){d.t+=dt;d.x+=d.vx*dt;d.vy+=500*u*dt;d.y+=d.vy*dt;if(d.y>=d.ty&&!d.sp){d.sp=1;d.t=0;}
+    if(d.sp){c.strokeStyle=`rgba(210,230,245,${Math.max(0,.7-d.t*3)})`;c.lineWidth=1*u;ell(c,d.x,d.ty,2*u+d.t*18*u,(2*u+d.t*18*u)*.5,0);c.stroke();}else{c.fillStyle='rgba(200,225,245,0.85)';ell(c,d.x,d.y,1.3*u,2.4*u,0);c.fill();}}
+  SOW.drops=SOW.drops.filter(d=>!d.sp||d.t<.25);
+  if(ph==='water'&&SOW.can){const C=SOW.can,m=2.6*u/SC;c.fillStyle='rgba(0,0,0,0.22)';ell(c,C.x+4*u,C.y+16*u,26*u,7*u,0);c.fill();c.save();c.translate(C.x,C.y);c.scale(m,m);drawCan(c,0,0,C.tilt);c.restore();}
+  // planting after dark, by the light of the Moon
+  if(E&&E.night>.3){c.fillStyle=`rgba(12,18,40,${.38*E.night})`;c.fillRect(0,0,w,h);}}
+{const cv=$('sowCv'),pos=e=>{const r=cv.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top};};
+  const mv=e=>{if(ACT.kind!=='sow'||!SOW.on||SOW.gate)return;const p=pos(e),u=SOW.u,ph=SOW.phase;
+    if((ph==='dig'||ph==='cover')&&SOW.tool){SOW.tool.tx=p.x-34*u;SOW.tool.ty=p.y-58*u;SOW.held=true;}
+    else if(ph==='put'&&SOW.seed&&!SOW.seed.in&&!SOW.next){SOW.seed.tx=p.x;SOW.seed.ty=p.y-26*u;SOW.held=true;}
+    else if(ph==='water'&&SOW.can){SOW.can.tx=p.x-54*u;SOW.can.ty=p.y-46*u;SOW.held=true;}};
+  const up=()=>{SOW.down=false;if(ACT.kind!=='sow'||!SOW.on||SOW.gate)return;SOW.held=false;const s=SOW.seed;
+    if(SOW.phase==='put'&&s&&!s.in&&!SOW.next){if(Math.hypot(s.tx-SOW.H.x,(s.ty-SOW.H.y)*1.1)<SOW.R*1.6)sowDrop();else{s.tx=SOW.sRest.x;s.ty=SOW.sRest.y;}}};
+  cv.addEventListener('pointerdown',e=>{e.preventDefault();try{cv.setPointerCapture(e.pointerId);}catch(_){}SOW.down=true;SOW.gate=false;mv(e);});
+  cv.addEventListener('pointermove',e=>{if(e.buttons||e.pointerType==='touch')mv(e);});cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);}
+$('sowOk').onclick=()=>{sowClose();certSoon(900);};$('sowCancel').onclick=()=>{sowClose();AU.burst(.2,300,.6,.1,0);};
 /* ---------- gifts: leave seed packets or a Santa hat in someone else's garden */
 const GIFT={to:null,kind:'seeds',item:null,busy:false,q:[],cur:null};
 const giftReady=()=>!!(FAM.cfg&&started&&CURG);
@@ -5353,7 +5585,7 @@ function noteShow(){const d=NOTE.q;if(!d||!started)return;if(GIFT.cur||GIFT.q.le
   $('noteText').textContent=d.text;$('noteFrom').textContent=`From ${d.from||'the village'}, ${new Date(d.at).toLocaleDateString('en-GB',{day:'numeric',month:'long'})}`;$('noteS').hidden=false;AU.burst(.18,1200,1,.08,0);}
 $('noteOk').onclick=()=>{if(NOTE.q){save.noteSeen=NOTE.q.id;persist();}NOTE.q=null;$('noteS').hidden=true;};
 /* new versions: look when the app is opened, every half hour, and at midnight; reload when nothing is in the middle of happening */
-const BUILD='2026-12-04.0021';
+const BUILD='2026-12-11.2045';
 const UPD={last:0,busy:0,ready:null};
 async function checkUpdate(manual){if(UPD.busy)return'busy';if(!/^https?:$/.test(location.protocol))return'local';if(!manual&&Date.now()-UPD.last<4*6e4)return'wait';UPD.last=Date.now();UPD.busy=1;
   try{const r=await tfetch(location.pathname+'?v='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;const m=(await r.text()).match(/const BUILD='([^']+)'/);
@@ -7771,7 +8003,7 @@ window.HEDGEROW={newGarden:(name,mode)=>{vNewSpot=freeSpot();$('gName').value=na
   slug:()=>{const B=vegArr();if(!B.some(Boolean))B[0]=newVeg('lettuce',.5);S.slugs=S.slugs||[];S.slugs.push({kind:Math.random()<.5?'snail':'slug',x:VG.x0+20*SC,y:VG.yf+4*SC,i:B.findIndex(Boolean),dir:1,t:0,state:'crawl'});return S.slugs.length;},
   mouse:()=>{S.mouseCool=0;S.mouse=null;const n=E.night;E.night=1;for(let i=0;i<400&&!S.mouse;i++)updMouse(.5);E.night=n;return !!S.mouse;},strike:()=>{S.wxKey='storm';S.lastHit=-1e9;strikeGarden();S.flash=1;return save.dmg;},storm:()=>{S.wxKey='storm';S.wxHold=S.T+600;S.boltT=0;},
   cubs:()=>{S.foxCool=0;S.fox=null;const n=E.night;E.night=1;for(let i=0;i<600&&!S.fox;i++)updFox(.5);E.night=n;if(S.fox&&!(S.fox.cubs||[]).length){S.fox.cubs=[];foxCubs(S.fox);}return S.fox&&(S.fox.cubs||[]).length;},
-  veg:()=>vegArr(),grow:h=>{for(const p of vegArr())if(p)p.age+=h;},frogs:()=>{S.frogs=[];for(let i=0;i<10;i++){const a=rand(.3,2.8);S.frogs.push({x:PD.cx+Math.cos(a)*(PD.rx+4*SC),y:PD.cy+Math.sin(a)*(PD.ry+3*SC),dir:1,t:0,hop:0,stay:60});if(S.frogs.length>=2)break;}},drag:()=>{S.drag=[{x:PD.cx,y:PD.cy-40*SC,tx:PD.cx,ty:PD.cy-40*SC,t:0,hov:2,dir:1}];}},fam:{sync:()=>famSync(),invite:()=>famInvite(),state:()=>FAM,open:openFam},fn:{openHome,openLog,openFlowerCard,potXY,foodScore,plantFrac,pressFlower,closeCard,closeLog,openShop},enter:i=>enterGarden(village.gardens[i]),snowNow:v=>{S.snow=v;},cat:()=>{S.catCool=0;catStart();},G,seen:()=>save.seen,identify:(id)=>{const b=S.birds.find(b=>b.sp.id===id);identify(id,b||null,0,0);},squirrel:()=>{S.sqCool=0;sqStart();return S.sq&&S.sq.target;},gale:()=>galeHit(),knock:k=>k==='roof'?blowRoof():knockDown(k),bugs:()=>S.bugs.map(b=>b.kind+':'+b.state),moths:()=>S.moths.length,bed:()=>bedArr(),water:()=>waterBed(),grow:h=>{for(const pl of bedArr())if(pl)pl.age+=h;},thirst:()=>{for(const pl of bedArr())if(pl)pl.w=.05;},pan:p=>{camT=pageCam(p);cam=camT;},cam:()=>({cam,camMax,NWW,W,SW,WX0}),S,ST,setSeason,save:()=>save,owned,fledge:()=>fledge(save.nest),setTime:h=>{S.time=h;},setWeather:k=>{if(WX[k]){S.wxKey=k;S.wxHold=S.T+600;}},spawn:id=>spawnBird(BYID[id],0),hawk:spawnHawk,refill,nw:{ringHost,ringDay,openAdv,advDo,advState,advWaiting,camOvernight,openCam,ybRoll,yb,shore:()=>S.shore,mudGeo,updShore,xmasPlace,parcelTap,camXY,advRect,MAG,save:()=>save,village:()=>village,shoreMag,shoreMagEnd,updMigSky,nwUpdate,ringTap,updSleigh,openLog,nwSeasonOn,openKeep,keepTab,giftCheck,checkUpdate,errAdd,errFlush,famSync,famFresh,drawPortrait,drawSketch,drawAdvIcon,camScene}};
+  veg:()=>vegArr(),grow:h=>{for(const p of vegArr())if(p)p.age+=h;},frogs:()=>{S.frogs=[];for(let i=0;i<10;i++){const a=rand(.3,2.8);S.frogs.push({x:PD.cx+Math.cos(a)*(PD.rx+4*SC),y:PD.cy+Math.sin(a)*(PD.ry+3*SC),dir:1,t:0,hop:0,stay:60});if(S.frogs.length>=2)break;}},drag:()=>{S.drag=[{x:PD.cx,y:PD.cy-40*SC,tx:PD.cx,ty:PD.cy-40*SC,t:0,hov:2,dir:1}];}},fam:{sync:()=>famSync(),invite:()=>famInvite(),state:()=>FAM,open:openFam},fn:{openHome,openLog,openFlowerCard,potXY,foodScore,plantFrac,pressFlower,closeCard,closeLog,openShop},sow:{bed:(i,id)=>{plantSlot=i;sow(id);},veg:(i,id)=>{vegSlot=i;sowVeg(id);},skip:p=>{SOW.sc=SOW.need;SOW.dig=SOW.digS=1;SOW.heap=SOW.heapS=1;sowPhase(p);},state:()=>({on:SOW.on,phase:SOW.phase,dig:SOW.dig,heap:SOW.heap,cov:SOW.cov,wet:SOW.wet,need:SOW.need,H:SOW.H,R:SOW.R,u:SOW.u,planted:SOW.planted,pack:SOW.sRest}),bedArr:()=>bedArr(),vegArr:()=>vegArr()},sky:{scope:d=>openScope(d),at:h=>{if(SPEEDS[S.speed].live)S.tOff=h-realHours();S.time=h;},moon:()=>Object.assign({},E.moon,moonNow()),bodies:ms=>skyBodies(ms),page:p=>goPage(p)},enter:i=>enterGarden(village.gardens[i]),snowNow:v=>{S.snow=v;},cat:()=>{S.catCool=0;catStart();},G,seen:()=>save.seen,identify:(id)=>{const b=S.birds.find(b=>b.sp.id===id);identify(id,b||null,0,0);},squirrel:()=>{S.sqCool=0;sqStart();return S.sq&&S.sq.target;},gale:()=>galeHit(),knock:k=>k==='roof'?blowRoof():knockDown(k),bugs:()=>S.bugs.map(b=>b.kind+':'+b.state),moths:()=>S.moths.length,bed:()=>bedArr(),water:()=>waterBed(),grow:h=>{for(const pl of bedArr())if(pl)pl.age+=h;},thirst:()=>{for(const pl of bedArr())if(pl)pl.w=.05;},pan:p=>{camT=pageCam(p);cam=camT;},cam:()=>({cam,camMax,NWW,W,SW,WX0}),S,ST,setSeason,save:()=>save,owned,fledge:()=>fledge(save.nest),setTime:h=>{S.time=h;},setWeather:k=>{if(WX[k]){S.wxKey=k;S.wxHold=S.T+600;}},spawn:id=>spawnBird(BYID[id],0),hawk:spawnHawk,refill,nw:{ringHost,ringDay,openAdv,advDo,advState,advWaiting,camOvernight,openCam,ybRoll,yb,shore:()=>S.shore,mudGeo,updShore,xmasPlace,parcelTap,camXY,advRect,MAG,save:()=>save,village:()=>village,shoreMag,shoreMagEnd,updMigSky,nwUpdate,ringTap,updSleigh,openLog,nwSeasonOn,openKeep,keepTab,giftCheck,checkUpdate,errAdd,errFlush,famSync,famFresh,drawPortrait,drawSketch,drawAdvIcon,camScene}};
 })();
 </script>
 </body>
