@@ -4222,13 +4222,13 @@ const DECO={bunting:{n:'Bunting',price:35,desc:'Cotton flags strung along the fe
  logs:{n:'Log pile',price:15,move:1,r:30,desc:'Damp, mossy logs for beetles, woodlice and toads. Lift them on a bug hunt.',on:'Put out',off:'Take in'},
  wild:{n:'Wildflower corner',price:70,move:1,r:36,desc:'A patch of meadow flowers that changes with the seasons. Common blues visit in summer.',on:'Sow it',off:'Dig it up'},
  ball:{n:'Ball',price:10,move:1,r:14,desc:'An old red ball for the lawn. Tap it to kick it. Foxes and badgers sometimes play with it at night.',on:'Put out',off:'Take in'},
- chimes:{n:'Wind chimes',price:20,move:1,r:14,desc:'Silver chimes on a garden crook. They ring in the breeze, and when you tap them.',on:'Put out',off:'Take in'},
+ chimes:{n:'Wind chimes',price:20,desc:'Silver chimes to hang under the shed roof. They ring in the breeze, and when you tap them.',on:'Hang up',off:'Take down'},
  scope:{n:'Telescope',price:140,move:1,r:16,desc:'A brass telescope on a tripod. Tap it after dark to look at tonight’s real Moon.',on:'Put out',off:'Take in'},
  hive:{n:'Beehive',price:220,move:1,r:20,desc:'A white hive of honeybees. From spring to autumn there’s a jar of honey to collect each day, worth 12 acorns.',on:'Put out',off:'Take in'},
  fountain:{n:'Pond fountain',price:350,desc:'A little stone fountain in the pond. It keeps the water moving, so part of the pond stays open when the rest freezes.',on:'Switch on',off:'Switch off'},
  glass:{n:'Greenhouse',price:500,move:1,r:36,desc:'Seedlings started under glass: the vegetable patch keeps growing in winter and out of season, and everything grows a little faster.',on:'Put up',off:'Take down'}};
 // cheapest first: something to buy straight away, and something to save up for
-const DORDER=['ball','logs','chimes','bunting','solar','hotel','wild','scope','hive','fountain','glass'],DMOVE=['hotel','logs','wild','ball','chimes','scope','hive','glass'];
+const DORDER=['ball','logs','chimes','bunting','solar','hotel','wild','scope','hive','fountain','glass'],DMOVE=['hotel','logs','wild','ball','scope','hive','glass'];
 const BATHP=20,HATP=10;
 function decoS(){if(!save.deco||typeof save.deco!=='object')save.deco={};const d=save.deco;if(!d.hm){d.hm=1;if(d.hotel&&typeof d.hotel==='object'&&d.hotel.u<2&&W>0)decoPlace('hotel');}return d;}
 const decoOwn=k=>save.mode!=='garden'||!!(decoS().own||{})[k];
@@ -4418,7 +4418,7 @@ function ballPlay(a,dt,sp,kind){const q=decoXY('ball');
   if(Math.abs(dx)<6*SC&&Math.abs(dy)<9*SC&&!moving&&P.wait<=0){P.n++;P.wait=rand(.5,1.4);a.nose=1;
     if(kind==='fox'&&Math.random()<.55)P.hop=0;
     ballKick(a.dir*rand(kind==='fox'?80:50,kind==='fox'?160:100)*SC,rand(-28,28)*SC,rand(kind==='fox'?40:10,kind==='fox'?120:50)*SC);AU.burst(.08,400,1,.03,panOf(q.x));
-    if(kind==='badger'&&Math.random()<.55)AU.song('badgerchurr',panOf(q.x),.9);else if(kind==='fox'&&Math.random()<.25)AU.song('gekker',panOf(q.x),.6);
+    if(kind==='badger'&&Math.random()<.55)AU.song('badgerchurr',panOf(q.x),.9);else if(kind==='fox'&&Math.random()<.3)AU.song('foxhuff',panOf(q.x),.8);
     if(!S.ballSeen&&inView(q.x,0)&&started){S.ballSeen=1;toast(kind==='fox'?'Fox':'Badger',kind==='fox'?'The fox has found the ball, and it’s playing':'The badger is nosing the ball around the lawn');}}
   return true;}
 /* ---------- the fairy: some nights, never every night, a tiny glowing figure flits over the wildflower corner.
@@ -4428,15 +4428,43 @@ function fairyNight(){const nk=S.time<12?(S.day||0)-1:(S.day||0);let h=0;for(con
 /* ---------- things for the garden that do something: wind chimes, a telescope, a beehive, a pond fountain and a greenhouse */
 const fountainOn=()=>decoOwn('fountain')&&!!(save.deco&&save.deco.fountain);
 function chimeSound(pan,v,n){if(!AU.live())return;const t=AU.ac.currentTime+.02,F=[1047,1175,1319,1568,1760,2093];for(let i=0;i<(n||3);i++){const f=pick(F),d=i*rand(.07,.22);AU.note(t+d,f,f*.997,2.6,v,pan,{type:'sine'});AU.note(t+d,f*2.76,f*2.75,1.1,v*.22,pan,{type:'sine'});}}
-function drawChimes(c,x,y,k,icon){c.save();c.translate(x,y);c.scale(k,k);if(!icon){c.fillStyle='rgba(18,26,12,0.25)';ell(c,1,.6,6,1.5,0);c.fill();}
-  c.strokeStyle='#2a2b2e';c.lineWidth=1.4;c.lineCap='round';c.beginPath();c.moveTo(0,0);c.lineTo(0,-54);c.quadraticCurveTo(0,-61,7,-61);c.quadraticCurveTo(13,-61,13,-55);c.stroke();
-  const wind=icon?.2:(S.wx.wind||0),hit=icon?0:(S.chimeHit||0),T=icon?0:S.T,sw=(Math.sin(T*1.7)*wind*.18+Math.sin(T*9)*hit*.3);
-  c.save();c.translate(13,-55);c.rotate(sw*.6);c.strokeStyle='rgba(60,60,60,0.8)';c.lineWidth=.4;c.beginPath();c.moveTo(0,0);c.lineTo(0,6);c.stroke();
-  c.fillStyle='#8a6a48';ell(c,0,6.6,5,1.4,0);c.fill();
-  const L=[9,12,14,11,8],X=[-3.6,-1.8,0,1.8,3.6];
-  for(let i=0;i<5;i++){c.save();c.translate(X[i],7.4);c.rotate(sw*(1.2+i*.25)+Math.sin(T*6+i*1.3)*hit*.25);c.strokeStyle='rgba(60,60,60,0.6)';c.lineWidth=.3;c.beginPath();c.moveTo(0,0);c.lineTo(0,2);c.stroke();
-    const g=c.createLinearGradient(-.7,0,.7,0);g.addColorStop(0,'#8e979c');g.addColorStop(.45,'#eef2f3');g.addColorStop(1,'#7b8489');c.fillStyle=g;c.fillRect(-.7,2,1.4,L[i]);c.restore();}
-  c.fillStyle='#8a6a48';c.beginPath();c.arc(Math.sin(T*3)*hit*2,15,1.2,0,TAU);c.fill();c.restore();c.restore();}
+// the chimes hang from a cup hook under the shed's bargeboard, by the front corner, where the breeze off the estuary catches them.
+// Saves from before keep their chimes: anything truthy in deco.chimes means they're up
+const chimesOut=()=>decoOwn('chimes')&&!!(save.deco&&save.deco.chimes);
+const chimesOn=()=>chimesOut()&&!!SH.k;
+// along the shed's left-hand roof slope: the underside of the bargeboard at x, or (top) the top of the roof edge
+function shedEdgeY(x,top){const k=SH.k,mx=(SH.x0+SH.x1)/2;if(top){const a=SH.x0-7*k,f=clamp((x-a)/(mx-a),0,1);return SH.w+3*k+f*(SH.r-2*k-(SH.w+3*k));}
+  const a=SH.x0-6*k,f=clamp((x-a)/(mx-a),0,1);return SH.w+5*k+f*(SH.r+1.5*k-(SH.w+5*k))+1.5*k;}
+function chimesXY(){if(!SH.k)return null;const x=SH.x0-4.4*SH.k;return{x,y:shedEdgeY(x)-.3*SH.k,k:SH.k*.78};}
+// x, y is the hook. A ring and three cords to a wooden top, six graduated tubes in a circle, the striker in the middle and a wind sail below.
+// The whole thing swings on its hook in the wind, the tubes and sail more than the top, and the sail turns as the breeze catches it
+function drawChimes(c,x,y,k,icon){const wind=icon?.25:clamp(S.wx.wind||0,0,1),hit=icon?0:(S.chimeHit||0),T=icon?0:S.T,
+    sw=icon?.04:Math.sin(T*1.3)*wind*.14+Math.sin(T*.53+1)*wind*.06+Math.sin(T*7)*hit*.07;
+  c.save();c.translate(x,y);c.scale(k,k);c.lineCap='round';
+  c.strokeStyle='#a88a46';c.lineWidth=.75;c.beginPath();c.moveTo(0,-1.2);c.lineTo(0,1);c.stroke();c.beginPath();c.arc(0,1.9,.85,-Math.PI/2+.5,Math.PI*1.5-.15);c.stroke();
+  c.translate(0,2.7);c.rotate(sw);
+  c.strokeStyle='#8e979c';c.lineWidth=.5;c.beginPath();c.arc(0,0,.8,0,TAU);c.stroke();
+  c.strokeStyle='rgba(70,62,52,0.85)';c.lineWidth=.32;c.beginPath();c.moveTo(0,.8);c.lineTo(-5.6,6.3);c.moveTo(0,.8);c.lineTo(5.6,6.3);c.moveTo(0,.8);c.lineTo(0,5);c.stroke();
+  // the wooden top
+  c.fillStyle='#6e4f33';ell(c,0,7.4,6,1.4,0);c.fill();c.fillRect(-6,6.2,12,1.2);c.fillStyle='#a07a52';ell(c,0,6.2,6,1.4,0);c.fill();
+  c.fillStyle='rgba(255,236,200,0.25)';ell(c,-1.6,5.9,2.6,.5,0);c.fill();
+  const L=[22,20,18,16,14,12],tubes=[];for(let i=0;i<6;i++){const a=i/6*TAU+.35;tubes.push({i,x:Math.sin(a)*4.3,z:Math.cos(a),L:L[i]});}
+  const tube=q=>{const w=1.42+.16*q.z,ay=7.4+q.z*1.05;c.save();c.translate(q.x,ay);c.rotate(sw*.55+Math.sin(T*6.3+q.i*1.7)*hit*.16+Math.sin(T*2.1+q.i)*wind*.035);
+    c.strokeStyle='rgba(70,62,52,0.8)';c.lineWidth=.28;c.beginPath();c.moveTo(0,0);c.lineTo(0,1.8);c.stroke();
+    const dk=q.z<0?.78:1,g=c.createLinearGradient(-w/2,0,w/2,0),sh=v=>`rgb(${Math.round(v[0]*dk)},${Math.round(v[1]*dk)},${Math.round(v[2]*dk)})`;
+    g.addColorStop(0,sh([120,130,136]));g.addColorStop(.4,sh([238,243,245]));g.addColorStop(.62,sh([196,204,208]));g.addColorStop(1,sh([104,113,119]));
+    c.fillStyle=g;c.fillRect(-w/2,1.8,w,q.L);c.fillStyle=sh([92,100,106]);ell(c,0,1.8+q.L,w/2,.32,0);c.fill();c.restore();};
+  for(const q of tubes)if(q.z<0)tube(q);
+  // the striker on the middle cord, and the wind sail below it
+  const sx=Math.sin(T*2.6)*hit*2.4+Math.sin(T*1.1+.5)*wind*1.1,sx2=sx*1.6+Math.sin(T*1.3+2)*wind*1.6,turn=icon?.75:.3+.7*Math.abs(Math.cos(T*(.5+wind*.9)+.8));
+  c.strokeStyle='rgba(70,62,52,0.85)';c.lineWidth=.3;c.beginPath();c.moveTo(0,7.6);c.lineTo(sx,19.4);c.moveTo(sx,20.4);c.lineTo(sx2,30.2);c.stroke();
+  c.fillStyle='#6e4f33';ell(c,sx,20.3,3.3,.9,0);c.fill();c.fillRect(sx-3.3,19.5,6.6,.8);c.fillStyle='#a07a52';ell(c,sx,19.5,3.3,.9,0);c.fill();
+  c.save();c.translate(sx2,30.2);c.rotate(sw*.8+(sx2-sx)*.04);c.scale(turn,1);
+  c.fillStyle='#9a7650';c.beginPath();c.moveTo(0,0);c.quadraticCurveTo(3.5,1.8,3.3,6);c.quadraticCurveTo(2.8,10.8,0,12.6);c.quadraticCurveTo(-2.8,10.8,-3.3,6);c.quadraticCurveTo(-3.5,1.8,0,0);c.fill();
+  c.strokeStyle='rgba(60,40,24,0.35)';c.lineWidth=.3;c.beginPath();c.moveTo(0,1.2);c.lineTo(0,11.4);c.moveTo(-1.6,4);c.quadraticCurveTo(-1.8,7,-.8,10);c.moveTo(1.6,4);c.quadraticCurveTo(1.8,7,.8,10);c.stroke();
+  c.fillStyle='rgba(255,236,200,0.22)';ell(c,-1.2,5,.9,3,0);c.fill();c.restore();
+  for(const q of tubes)if(q.z>=0)tube(q);
+  c.restore();}
 function drawScope(c,x,y,k,icon){c.save();c.translate(x,y);c.scale(k,k);if(!icon){c.fillStyle='rgba(18,26,12,0.25)';ell(c,1,.6,11,2,0);c.fill();}
   c.strokeStyle='#6b4a2a';c.lineWidth=1.6;c.lineCap='round';c.beginPath();c.moveTo(0,-24);c.lineTo(-10,0);c.moveTo(0,-24);c.lineTo(9,0);c.moveTo(0,-24);c.lineTo(2,1.6);c.stroke();
   c.fillStyle='#3a3028';c.fillRect(-1.6,-27,3.2,4);
@@ -4481,21 +4509,31 @@ function fountainTap(x,y){if(!fountainOn())return false;const q=fountainXY();if(
 const beeTime=()=>SEASON!=='winter'&&E&&E.night<.4&&S.wx.rain<.3&&(S.wx.cloud<.85);
 function honeyReady(){return SEASON!=='winter'&&(save.honey||'')!==nwKey()&&!!decoUV('hive');}
 function propItems(items,c,lift,sh){
-  for(const[id,fn,w]of[['chimes',drawChimes,6],['scope',drawScope,11],['hive',drawHive,16],['glass',drawGlass,34]]){const q=decoXY(id);if(!q||!inView(q.x,(w+30)*SC))continue;items.push({y:q.y,f:()=>{const up=lift(id);if(up)sh(q,w);fn(c,q.x,q.y-up,decoK(id));}});}
+  if(chimesOn()){const q=chimesXY();if(inView(q.x,40*SC))items.push({y:SH.b-.1,f:()=>drawChimes(c,q.x,q.y,q.k)});}
+  for(const[id,fn,w]of[['scope',drawScope,11],['hive',drawHive,16],['glass',drawGlass,34]]){const q=decoXY(id);if(!q||!inView(q.x,(w+30)*SC))continue;items.push({y:q.y,f:()=>{const up=lift(id);if(up)sh(q,w);fn(c,q.x,q.y-up,decoK(id));}});}
   if(fountainOn()&&inView(PD.cx,PD.rx))items.push({y:fountainXY().y,f:()=>drawFountain(c)});}
 function propTap(id,x,y){const q=decoXY(id);
-  if(id==='chimes'){S.chimeHit=1;chimeSound(panOf(x),.06,4);return true;}
   if(id==='scope'){if(E.night>.45)openScope();else if(E.moon.vis>.05&&E.moon.up>.3&&E.moon.ill>.15)openScope(true);else{const m=moonNow();toast('Telescope',`Come back after dark to look at the Moon. Tonight it’s ${m.name==='New moon'?'a new moon, so look at the stars instead':moonA(m)}.`);}AU.burst(.1,1800,1,.03,panOf(x));return true;}
   if(id==='hive'){if(honeyReady()){save.honey=nwKey();if(save.mode==='garden'){earn(12,q.x,q.y-40*SC);toast('Beehive','A jar of honey! The neighbours bought it for 12 acorns. There’ll be another tomorrow');}else toast('Beehive','A jar of honey for your toast. There’ll be another tomorrow');persist();}
     else toast('Beehive',SEASON==='winter'?'The bees are huddled together inside, keeping each other warm until spring':`Busy bees. ${(save.honey||'')===nwKey()?'Today’s honey is collected. More tomorrow.':'They’re visiting the flowers.'}`);AU.burst(.3,240,2,.04,panOf(x));return true;}
   if(id==='glass'){toast('Greenhouse',SEASON==='winter'?'Warm and steamy inside. Seedlings for the vegetable patch keep growing all winter':'Tomatoes on their canes and trays of seedlings. Vegetables grow a little faster with a greenhouse');AU.burst(.12,3000,1,.02,panOf(x));return true;}
   return false;}
-function propIcon(c,id,k){if(id==='chimes'){drawChimes(c,24*k,56*k,.85*k,true);return true;}if(id==='scope'){drawScope(c,30*k,54*k,1.25*k,true);return true;}if(id==='hive'){drawHive(c,30*k,55*k,1.1*k,true);return true;}if(id==='glass'){drawGlass(c,30*k,57*k,.82*k,true);return true;}
+function propIcon(c,id,k){if(id==='chimes'){chimesIcon(c,k);return true;}if(id==='scope'){drawScope(c,30*k,54*k,1.25*k,true);return true;}if(id==='hive'){drawHive(c,30*k,55*k,1.1*k,true);return true;}if(id==='glass'){drawGlass(c,30*k,57*k,.82*k,true);return true;}
   if(id==='fountain'){c.fillStyle='#5f8199';ell(c,30*k,48*k,24*k,7*k,0);c.fill();c.save();c.translate(0,0);const x=30*k,y=48*k,s=1.9*k;c.fillStyle='#bcb7a9';ell(c,x,y-9*s,9*s,2.6*s,0);c.fill();c.fillStyle='#a8a396';c.fillRect(x-2*s,y-9*s,4*s,9*s);c.fillStyle='#bcb7a9';ell(c,x,y-9*s,9*s,2.6*s,0);c.fill();c.fillStyle='#6f8a96';ell(c,x,y-9.2*s,7.2*s,1.8*s,0);c.fill();
     c.strokeStyle='rgba(225,240,248,0.95)';c.lineWidth=1.2*s;c.beginPath();c.moveTo(x,y-10*s);c.lineTo(x,y-22*s);c.stroke();c.fillStyle='rgba(225,240,248,0.95)';for(let i=0;i<6;i++){const s2=i%2?1:-1,ph=.3+i*.12;c.beginPath();c.arc(x+s2*(3+i)*ph*s,y-22*s+ph*ph*14*s,.7*s,0,TAU);c.fill();}c.restore();return true;}
   return false;}
+// the shop picture: the corner of your shed, in its paint, with the chimes hanging from the roof edge
+function chimesIcon(c,k){const PL=shedPal();c.save();c.scale(k,k);
+  c.fillStyle=PL.gable;c.beginPath();c.moveTo(37,5);c.lineTo(66,-10);c.lineTo(66,62);c.lineTo(37,62);c.closePath();c.fill();
+  c.fillStyle=PL.wall;c.fillRect(37,13,29,49);c.strokeStyle='rgba(20,28,18,0.3)';c.lineWidth=.6;c.beginPath();for(let y=17;y<62;y+=4.6){c.moveTo(37,y);c.lineTo(66,y);}c.stroke();
+  c.fillStyle='#e2dac2';c.fillRect(37,5,2.6,57);
+  c.fillStyle='#3a403d';c.beginPath();c.moveTo(13,13.4);c.lineTo(66,-13.6);c.lineTo(66,-9.4);c.lineTo(13,17.6);c.closePath();c.fill();
+  c.strokeStyle='#e2dac2';c.lineWidth=2.6;c.lineCap='round';c.beginPath();c.moveTo(14,16);c.lineTo(66,-10.5);c.stroke();c.restore();
+  drawChimes(c,26*k,11*k,1.02*k,true);}
+function chimesTap(x,y){if(!chimesOn())return false;const q=chimesXY(),k=q.k;if(Math.abs(x-q.x)>9*k||y<q.y-3*k||y>q.y+45*k)return false;
+  S.chimeHit=1;chimeSound(panOf(x),.06,4);return true;}
 // chimes ring by themselves in a breeze, if you're nearby
-function updProps(dt){S.chimeHit=Math.max(0,(S.chimeHit||0)-dt*.5);const q=decoXY('chimes');
+function updProps(dt){S.chimeHit=Math.max(0,(S.chimeHit||0)-dt*.5);const q=chimesOn()?chimesXY():null;
   if(q&&inView(q.x,0)&&!document.hidden){const w=S.wx.wind||0;if(w>.35&&Math.random()<dt*w*.35){S.chimeHit=Math.max(S.chimeHit,.35);chimeSound(panOf(q.x),.018+w*.02,2);}}
   if(beeTime()&&decoUV('hive')&&Math.random()<dt*.5){const h=decoXY('hive');if(inView(h.x,0))AU.burst(.25,230,3,.006,panOf(h.x));}}
 /* the Moon as it really is: worked out for Leigh-on-Sea from the date and the garden's clock */
@@ -4888,7 +4926,7 @@ function insItems(items,c){const H=decoXY('hotel');
 function insTap(x,y){let best=null,bd=20*SC;for(const q of S.ins||[]){if(q.x===undefined||q.gone)continue;const d=Math.hypot(q.x-x,q.y-y);if(d<bd){bd=d;best=q;}}
   if(!best)return false;identify(best.id,Object.assign(best,{place:INS_PLACE[best.id]}),x,y);if(best.id==='grasshopper'&&!best.j){best.j=.01;best.hop=rand(3,8);}return true;}
 // how decorated a garden is, for the show
-function decoCount(sv){const d=sv.deco||{},free=sv.mode!=='garden';let n=0;for(const k of['bunting','solar','fountain'])if(d[k])n++;for(const k of DMOVE)if(d[k]&&typeof d[k]==='object')n++;for(const k of SDFIX)if(d[k])n++;
+function decoCount(sv){const d=sv.deco||{},free=sv.mode!=='garden';let n=0;for(const k of['bunting','solar','fountain','chimes'])if(d[k])n++;for(const k of DMOVE)if(d[k]&&typeof d[k]==='object')n++;for(const k of SDFIX)if(d[k])n++;
   if(d.bath&&d.bath!=='stone')n++;if(free||(sv.owned&&sv.owned.gnome)){n++;if(sv.gnome&&sv.gnome.hat&&sv.gnome.hat!=='red')n++;}if(sv.shed&&sv.shed!=='green')n++;return n;}
 const bedFlowers=sv=>((sv.mode==='garden'?sv.bedG:sv.bedF)||[]).filter(Boolean).length;
 /* the Decorate sheet */
@@ -5560,7 +5598,7 @@ function noteShow(){const d=NOTE.q;if(!d||!started)return;if(GIFT.cur||GIFT.q.le
   $('noteText').textContent=d.text;$('noteFrom').textContent=`From ${d.from||'the village'}, ${new Date(d.at).toLocaleDateString('en-GB',{day:'numeric',month:'long'})}`;$('noteS').hidden=false;AU.burst(.18,1200,1,.08,0);}
 $('noteOk').onclick=()=>{if(NOTE.q){save.noteSeen=NOTE.q.id;persist();}NOTE.q=null;$('noteS').hidden=true;};
 /* new versions: look when the app is opened, every half hour, and at midnight; reload when nothing is in the middle of happening */
-const BUILD='2026-12-14.2225';
+const BUILD='2026-12-15.0725';
 const UPD={last:0,busy:0,ready:null};
 async function checkUpdate(manual){if(UPD.busy)return'busy';if(!/^https?:$/.test(location.protocol))return'local';if(!manual&&Date.now()-UPD.last<4*6e4)return'wait';UPD.last=Date.now();UPD.busy=1;
   try{const r=await tfetch(location.pathname+'?v='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;const m=(await r.text()).match(/const BUILD='([^']+)'/);
@@ -6541,6 +6579,7 @@ function render(){
     c.fillStyle='#d7a05a';ell(c,x-7*SC,y+1.4*SC,3.2*SC,3.8*SC,0);c.fill();c.fillStyle='#8a5a32';c.beginPath();c.ellipse(x-7*SC,y-1*SC,3.8*SC,2.2*SC,0,Math.PI,TAU);c.fill();
     c.font=`700 ${13*SC}px ui-rounded,-apple-system,system-ui,sans-serif`;c.textBaseline='middle';c.lineWidth=3*SC;c.strokeStyle='rgba(20,24,20,0.45)';c.strokeText('+'+f.n,x-1.5*SC,y+.5*SC);c.fillStyle='#fff8e6';c.fillText('+'+f.n,x-1.5*SC,y+.5*SC);}
   c.globalAlpha=1;
+  drawFairySay(c);
   // selected bird ring
   if(S.sel&&!S.sel.dead&&cardOpen){const b=S.sel,r=15*b.k/1.25+6*SC;c.strokeStyle='rgba(233,185,47,0.95)';c.lineWidth=1.6*SC;c.setLineDash([4*SC,3*SC]);c.lineDashOffset=-S.T*12*SC;ell(c,b.cx,b.cy,r,r,0);c.stroke();c.setLineDash([]);}
   stormOverlay(c);
@@ -6616,6 +6655,7 @@ function goPage(p){p=clamp(p,0,NPAGE-1);camT=pageCam(p);if(p!==goPage.last){goPa
 function tapAt(x,y){
   tapGuard=performance.now();
   if(huntPick(x,y))return;
+  if(fairyTap(x,y))return;
   const b=hitBird(x,y);if(b){if(b.ring)ringTap(b,x,y);else identify(b.sp.id,b,x,y);return;}
   if(pigTap(x,y))return;
   if(cakeTap(x,y))return;
@@ -7980,7 +8020,7 @@ $('tabY').onclick=()=>openLog('y');
    ================================================================ */
 // what the fairy has just been doing, for things around the garden to show: the ring's toadstools lit, the toadstool house's door and window, the fairy door, the glow-worms
 const F26={ring:[],th:0,thIn:0,fd:0,gwT:0};
-/* ---------- night calls: the fox barks and the vixen screams (most of all in the winter mating season), cubs whimper and gekker at play,
+/* ---------- night sounds: the fox sniffs quietly as it noses about (its real barks and screams were too harsh for a calm garden),
    the badger grunts, snuffles as it digs and churrs when it's happy, the hedgehog snorts, and a bat ticks on a bat detector. All synthesised, like the birdsong */
 // a burst of filtered noise at a set time: breath, sniffs and scrabbling
 AU.nz=function(t,d,f,q,v,pan,dest,type){const ac=this.ac,src=ac.createBufferSource();src.buffer=this.noise;
@@ -7998,30 +8038,12 @@ AU.vox=function(t,P,d,v,pan,dest,o){o=o||{};const ac=this.ac,osc=ac.createOscill
   const g=ac.createGain(),at=o.att||Math.min(.02,d*.25),hold=o.hold===undefined?.5:o.hold;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(Math.max(.0002,v),t+at);g.gain.setValueAtTime(Math.max(.0002,v),t+Math.max(at,d*hold));g.gain.exponentialRampToValueAtTime(.0001,t+d);
   node.connect(g);let out=g;if(pan&&ac.createStereoPanner){const p=ac.createStereoPanner();p.pan.value=clamp(pan,-1,1);g.connect(p);out=p;}
   out.connect(dest||this.bus);osc.start(t);osc.stop(t+d+.05);return t+d;};
-// a fox's voice: a buzzy source pushed about by noise (that irregular jitter is what makes a call hoarse rather than a clean whistle), an optional
-// subharmonic for the rasp, breath noise, and mouth resonances that can open and close (the 'w-o-w' of a bark is the mouth opening and shutting)
-AU.cry=function(t,P,d,v,pan,dest,o){o=o||{};const ac=this.ac,end=t+d+.06,mk=(type,mul)=>{const os=ac.createOscillator();os.type=type;os.frequency.setValueAtTime(P[0][1]*mul,t);for(let i=1;i<P.length;i++)os.frequency.exponentialRampToValueAtTime(Math.max(20,P[i][1]*mul),t+P[i][0]*d);os.start(t);os.stop(end);return os;};
-  const pre=ac.createGain(),osc=mk(o.wave||'sawtooth',1);osc.connect(pre);let jg=null;
-  if(o.jit){const n=ac.createBufferSource();n.buffer=this.noise;n.loop=true;const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=o.jitF||110;jg=ac.createGain();jg.gain.value=o.jit*9;n.connect(lp);lp.connect(jg);jg.connect(osc.frequency);n.start(t,Math.random()*3);n.stop(end);}
-  if(o.sub){const s2=mk('sawtooth',.5),sg=ac.createGain();sg.gain.value=o.sub;s2.connect(sg);sg.connect(pre);if(jg){const h=ac.createGain();h.gain.value=.5;jg.connect(h);h.connect(s2.frequency);}}
-  if(o.br){const n=ac.createBufferSource();n.buffer=this.noise;const ng=ac.createGain();ng.gain.value=o.br;n.connect(ng);ng.connect(pre);n.start(t,Math.random()*3);n.stop(end);}
-  const mx=ac.createGain();for(const[f,q,a]of o.form){const b=ac.createBiquadFilter();b.type='bandpass';b.Q.value=q;const op=o.open;b.frequency.setValueAtTime(f*(op?op[0]:1),t);if(op){b.frequency.linearRampToValueAtTime(f,t+d*op[1]);b.frequency.linearRampToValueAtTime(f*op[2],t+d);}const bg=ac.createGain();bg.gain.value=a;pre.connect(b);b.connect(bg);bg.connect(mx);}
-  const g=ac.createGain(),at=o.att||Math.min(.02,d*.25),hold=o.hold===undefined?.5:o.hold;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(Math.max(.0002,v),t+at);g.gain.setValueAtTime(Math.max(.0002,v),t+Math.max(at,d*hold));g.gain.exponentialRampToValueAtTime(.0001,t+d);
-  mx.connect(g);let out=g;if(pan&&ac.createStereoPanner){const p=ac.createStereoPanner();p.pan.value=clamp(pan,-1,1);g.connect(p);out=p;}out.connect(dest||this.bus);return t+d;};
 const MAMC={
- // the contact bark: a run of three to seven hoarse 'wow's in a steady rhythm, a little higher than a dog's. A vixen often lets the last one trail off
- // into a long 'woooow'; a dog fox stops short. Red fox voices sit between about 0.3 and 1.2 kHz, with a burst of noise at the start of each bark
- foxbark(t,pan,v,dest,nf){const n=nf||3+(Math.random()*5|0),p=rand(.88,1.12),gapT=rand(.62,.9),vix=Math.random()<.5;let e=t;
-   for(let i=0;i<n;i++){const s=t+i*gapT*rand(.95,1.05),last=i===n-1&&vix,d=last?rand(.5,.7):rand(.2,.28),f=640*p;
-     this.nz(s,.035,2600,.7,.02*v,pan,dest);
-     e=this.cry(s,last?[[0,f*.8],[.15,f],[.5,f*.85],[1,f*.55]]:[[0,f*.8],[.2,f],[.7,f*.9],[1,f*.7]],d,.19*v,pan,dest,{form:[[950,2.4,1],[1900,3,.6],[3100,3.5,.3]],open:[.55,.35,.6],jit:16,sub:.12,br:.1,att:.012,hold:.35});}return e-t;},
- // the scream: one long, shrill, hoarse note, again and again every few seconds on winter nights. Its harshness is irregular, not a wobble
- foxscream(t,pan,v,dest,nf){const n=nf||1+(Math.random()*3|0),p=rand(.92,1.06);let e=t;for(let i=0;i<n;i++){const s=t+i*rand(2.6,3.8),d=rand(.7,1.05),f=1120*p;
-   e=this.cry(s,[[0,f*.72],[.12,f],[.6,f*.96],[.85,f*.88],[1,f*.6]],d,.17*v,pan,dest,{form:[[1400,1.6,1],[2800,2,.85],[4300,2.6,.5]],open:[.8,.15,.85],jit:75,jitF:140,sub:.45,br:.32,att:.03,hold:.7});}return e-t;},
- // cubs: whining care calls, tonal and within the adult's range
- foxcub(t,pan,v,dest){const n=2+(Math.random()*3|0);let o=0;for(let i=0;i<n;i++){const d=rand(.25,.45),f=rand(700,1100);this.cry(t+o,[[0,f*.85],[.35,f*1.1],[1,f*.8]],d,.08*v,pan,dest,{wave:'triangle',form:[[f*1.3,1.1,1],[f*2.6,2,.35]],jit:5,br:.04,att:.03,hold:.6});o+=d+rand(.12,.3);}return o;},
- // gekkering: a stuttering, throaty chatter when foxes squabble or play rough
- gekker(t,pan,v,dest){const n=9+(Math.random()*9|0);let o=0;for(let i=0;i<n;i++){const f=rand(380,520);this.cry(t+o,[[0,f],[1,f*.85]],.05,.33*v,pan,dest,{form:[[800,2,1],[1800,2.5,.6]],jit:40,sub:.5,br:.3,att:.005,hold:.25});o+=rand(.06,.08);}return o;},
+ // the fox is a quiet visitor: a few quick, soft sniffs as it noses about for spilt seed, a little huff of breath when it lifts
+ // its head to look round, and the cubs' smaller, higher sniffs as they follow along
+ foxsniff(t,pan,v,dest){const n=2+(Math.random()*3|0);let o=0;for(let i=0;i<n;i++){this.nz(t+o,rand(.05,.075),rand(2000,2600),1.6,.16*v,pan,dest);o+=rand(.11,.16);}return o;},
+ foxhuff(t,pan,v,dest){const d=rand(.16,.22);this.nz(t,d,rand(650,850),1,.09*v,pan,dest);return d;},
+ foxcub(t,pan,v,dest){const n=2+(Math.random()*2|0);let o=0;for(let i=0;i<n;i++){this.nz(t+o,rand(.035,.05),rand(2900,3500),1.8,.1*v,pan,dest);o+=rand(.08,.12);}return o;},
  // the badger: low grunts, deep snuffles as it digs for worms, and a contented churr
  badgergrunt(t,pan,v,dest){const n=1+(Math.random()*3|0);let o=0;for(let i=0;i<n;i++){const f=rand(115,150);this.vox(t+o,[[0,f*1.15],[1,f*.85]],rand(.09,.14),.43*v,pan,dest,{form:[[380,2,1],[900,3,.4]],rough:32,roughD:.4,att:.01,hold:.3});this.nz(t+o,.1,500,1.5,.1*v,pan,dest);o+=rand(.18,.3);}return o;},
  badgersniff(t,pan,v,dest){const n=3+(Math.random()*4|0);let o=0;for(let i=0;i<n;i++){this.nz(t+o,rand(.06,.1),rand(650,950),1.6,.5*v,pan,dest);o+=rand(.09,.15);}this.nz(t+o+.1,.3,420,1.1,.36*v,pan,dest);return o+.4;},
@@ -8033,35 +8055,28 @@ const MAMC={
  bat(t,pan,v,dest){let o=0;const tick=(d,f)=>this.vox(t+o,[[0,f],[1,f*.4]],d,.4*v,pan,dest,{wave:'sine',form:[[2400,.7,1]],att:.002,hold:.1});
    for(let i=0;i<12;i++){tick(.012,3600);o+=.09;}for(let i=0;i<26;i++){tick(.007,3000);o+=.011;}o+=.22;for(let i=0;i<6;i++){tick(.012,3600);o+=.1;}return o;}};
 // what plays from the journal card: the calls one after another
-MAMC.fox=function(t,pan,v,dest){const a=MAMC.foxbark.call(this,t,pan,v,dest,4)+1.2;return a+MAMC.foxscream.call(this,t+a,pan,v,dest,1);};
+MAMC.fox=function(t,pan,v,dest){let o=MAMC.foxsniff.call(this,t,pan,v,dest)+.35;o+=MAMC.foxhuff.call(this,t+o,pan,v,dest)+.55;return o+MAMC.foxsniff.call(this,t+o,pan,v,dest);};
 MAMC.badger=function(t,pan,v,dest){let o=MAMC.badgersniff.call(this,t,pan,v,dest)+.2;o+=MAMC.badgergrunt.call(this,t+o,pan,v,dest)+.4;return o+MAMC.badgerchurr.call(this,t+o,pan,v,dest);};
 {const base=AU.song;AU.song=function(id,pan,vol,far,solo){const f=MAMC[id];if(!f)return base.call(this,id,pan,vol,far,solo);if(!this.live())return 0;
   const t0=this.ac.currentTime+.03,dest=solo?this.solo:far?this.farBus:this.bus;try{return f.call(this,t0,pan||0,vol===undefined?1:vol,dest)||0;}catch(e){return 0;}};}
 delete NOSONG.fox;
-const CALLNAME={bat:'Hear it on a bat detector',fox:'Play its calls',badger:'Play its sounds',hedgehog:'Play its snuffles'};
-// the fox calls now and then while it's about: barks all year, the vixen's scream mostly in winter, and the cubs at play
-function foxVoice(f,dt){if(!started)return;if(f.callT===undefined)f.callT=rand(3,10);f.callT-=dt;
-  const pan=panOf(f.x),vol=inView(f.x,40*SC)?1:Math.abs(f.x-(cam+W/2))<W*1.5?.7:.45;
-  if(f.callT<=0){f.callT=rand(22,48);const scream=Math.random()<(SEASON==='winter'?.55:SEASON==='autumn'?.15:.05);AU.song(scream?'foxscream':'foxbark',pan,vol);foxTold(scream);}
-  if(f.state==='look'){if(!f.lookCall){f.lookCall=1;if(Math.random()<.3)AU.song('foxbark',pan,vol);}}else f.lookCall=0;
-  if(f.cubs&&f.cubs.length){f.cubT=(f.cubT===undefined?rand(3,8):f.cubT)-dt;if(f.cubT<=0){f.cubT=rand(6,14);const cb=pick(f.cubs);AU.song(f.state==='play'&&Math.random()<.6?'gekker':'foxcub',panOf(cb.x),vol*.8);}}}
-function foxTold(scream){if(save.foxCallTold&&(!scream||save.vixTold))return;if(!AU.live())return;
-  if(scream&&!save.vixTold){save.vixTold=save.foxCallTold=1;setTimeout(()=>toast('Night sounds','That eerie scream is a vixen, a female fox, calling. Foxes are noisiest in December and January, when they pair up'),2200);}
-  else if(!scream&&!save.foxCallTold){save.foxCallTold=1;setTimeout(()=>toast('Night sounds','Wow, wow, wow: a fox barking. It’s how foxes keep in touch in the dark'),2200);}}
-// and a fox further off, beyond the hedge, on nights when none comes into the garden
-function farFox(dt){if(!started||document.hidden||!E||E.night<.8||S.fox||!watching())return;S.ffT=(S.ffT===undefined?rand(40,120):S.ffT)-dt;if(S.ffT>0)return;
-  const rate=SEASON==='winter'?1:SEASON==='autumn'?.45:.25;S.ffT=rand(150,330)/rate;const scream=SEASON==='winter'&&Math.random()<.6;AU.song(scream?'foxscream':'foxbark',rand(-.8,.8),.55,true);foxTold(scream);}
+const CALLNAME={bat:'Hear it on a bat detector',fox:'Hear it sniffing',badger:'Play its sounds',hedgehog:'Play its snuffles'};
+// the fox sniffs when it stops to nose for seed, huffs now and then as it looks up, and the cubs sniff along behind. Too quiet to hear off screen
+function foxVoice(f,dt){if(!started||!inView(f.x,60*SC))return;const pan=panOf(f.x);
+  if(f.state==='eat'){if(!f.sniffed){f.sniffed=1;AU.song('foxsniff',pan,1);}else if(Math.random()<dt*.35)AU.song('foxsniff',pan,.8);}else f.sniffed=0;
+  if(f.state==='look'){if(!f.lookCall){f.lookCall=1;if(Math.random()<.5)AU.song('foxhuff',pan,1);}}else f.lookCall=0;
+  if(f.cubs&&f.cubs.length){f.cubT=(f.cubT===undefined?rand(4,9):f.cubT)-dt;if(f.cubT<=0){f.cubT=rand(8,16);const cb=pick(f.cubs);AU.song('foxcub',panOf(cb.x),.9);}}}
 // the badger grunts as it goes, snuffles and scrabbles while it digs
 function badgerVoice(b,dt){if(!started)return;const pan=panOf(b.x),vol=inView(b.x,40*SC)?1:.55;
   if(b.state==='walk'&&Math.random()<dt/9)AU.song('badgergrunt',pan,vol);
   if(b.state==='dig'){if(!b.sniffed){b.sniffed=1;AU.song('badgersniff',pan,vol);}if(Math.random()<dt*.3)AU.song('badgersniff',pan,vol*.8);if(Math.random()<dt*5)AU.burst(.04,rand(1700,2600),1.4,.014*vol,pan);}else b.sniffed=0;}
 /* ---------- glue for this release, called from nwUpdate */
-function p26Update(dt){farFox(dt);
+function p26Update(dt){
   if(started&&!save.flyTold&&!document.hidden){S.flyTT=(S.flyTT||0)+dt;if(S.flyTT>7){save.flyTold=1;persist();toast('Something new','Fairy flight! Tap the little fairy door at the foot of the oak, then tap to help the fairy fly through your garden');}}}
 // for testing in a desktop browser: render a call offline and measure it
 function p26Test(){return{where:id=>{const q=id==='fdoor'?fdoorXY():decoXY(id);return q&&{x:q.x-cam,y:q.y};},openDeco,AU,F26,FACT,FLY,flyBoard,fungi:()=>fungiToday(),fungusXY,forceFungi:ids=>{fungiToday();S.fg=ids.map((id,i)=>({id,u:.12+i*.22,v:fixV(.12+i*.22,.86),seed:i+1}));},fly:{tap:flyTap,frame:flyFrame,col:flyCol},place:(id,u,v)=>{decoS()[id]={u,v};},fairy:act=>{S.fairyForce=1;if(!decoUV('wild'))decoPlace('wild');if(!S.fairy){updFairy(.016);}const f=S.fairy;if(f){f.a=1;if(act)fairyStart(f,act);}return f&&f.act;},spawn:{owl:()=>{S.owlCool=0;S.owl=null;for(let i=0;i<600&&!S.owl;i++)updOwl(.5);for(let i=0;i<20;i++)updOwl(.2);return S.owl&&S.owl.state;},hog:()=>{S.hogCool=0;S.hog=null;for(let i=0;i<600&&!S.hog;i++)updHog(.5);if(S.hog){S.hog.x=cam+W*.3;S.hog.life=200;}return !!S.hog;},badger:()=>{S.badgerCool=0;S.badger=null;for(let i=0;i<900&&!S.badger;i++)updBadger(.5);return !!S.badger;},fox:()=>{S.foxCool=0;S.fox=null;for(let i=0;i<900&&!S.fox;i++)updFox(.5);return !!S.fox;}},fstate:()=>S.fairy&&{act:S.fairy.act,st:S.fairy.st,x:S.fairy.x,y:S.fairy.y,pose:S.fairy.pose,vis:S.fairy.vis},render:async(id,sec)=>{const sr=22050,oc=new OfflineAudioContext(1,Math.round(sr*(sec||6)),sr),g=oc.createGain();g.connect(oc.destination);
   const len=sr*4,nb=oc.createBuffer(1,len,sr),d=nb.getChannelData(0);for(let i=0;i<len;i++)d[i]=Math.random()*2-1;
-  const sh={ac:oc,noise:nb,bus:g,solo:g,farBus:g,live:()=>true,note:AU.note,vox:AU.vox,nz:AU.nz,cry:AU.cry};const dur=AU.song.call(sh,id,0,1);
+  const sh={ac:oc,noise:nb,bus:g,solo:g,farBus:g,live:()=>true,note:AU.note,vox:AU.vox,nz:AU.nz};const dur=AU.song.call(sh,id,0,1);
   const buf=await oc.startRendering(),x=buf.getChannelData(0);let pk=0,ss=0,n=0,win=Math.round(sr*.05),best=0;
   for(let i=0;i<x.length;i++){const a=Math.abs(x[i]);if(a>pk)pk=a;}
   for(let i=0;i+win<x.length;i+=win){let s=0;for(let j=i;j<i+win;j++)s+=x[j]*x[j];s=Math.sqrt(s/win);if(s>best)best=s;if(s>.002){ss+=s*s;n++;}}
@@ -8182,7 +8197,7 @@ function p26Glow(c,on){const glow=(x,y,r,col,a)=>{if(a<.005)return;const g=c.cre
   const fd=fdoorXY();if(fd&&(F26.fd||0)>.01&&inView(fd.x,30*SC)){const k=SC*1.3;glow(fd.x,fd.y-9.6*k,22*k,'255,214,130',.45*F26.fd);}
   if((F26.gwT||0)>0){for(const g of glowSpots())if(inView(g.x,10*SC))glow(g.x,g.y,12*SC,'205,255,110',.5*F26.gwT);}
   c.restore();}
-function p26Tap(x,y){if(fungiTap(x,y))return true;const id=decoAt(x,y);if(!id||D26.indexOf(id)<0)return false;const q=decoXY(id);
+function p26Tap(x,y){if(chimesTap(x,y))return true;if(fungiTap(x,y))return true;const id=decoAt(x,y);if(!id||D26.indexOf(id)<0)return false;const q=decoXY(id);
   if(id==='toadring'){openFly('ring');return true;}
   if(id==='mushlog'){if(mlogReady()){save.mlog=nwKey();if(save.mode==='garden'){earn(10,q.x,q.y-24*SC);toast('Mushroom log','A basket of oyster mushrooms! The greengrocer in Leigh paid 10 acorns for them');}else toast('Mushroom log','A basket of oyster mushrooms, fried in butter for breakfast');persist();AU.burst(.2,900,1.2,.05,panOf(x));}
     else toast('Mushroom log',SEASON==='winter'?'Too cold for mushrooms. The log is resting until spring':(save.mlog||'')===nwKey()?'All picked for today. More will push through tomorrow':'Tiny mushrooms are just starting to push through the bark. Come back after a wet day');return true;}
@@ -8195,7 +8210,7 @@ function p26Icon(c,id,k){if(id==='toadring'){drawToadRing(c,30*k,40*k,1.05*k);re
   if(id==='toadhouse'){drawToadHouse(c,30*k,57*k,1.02*k,0,0,0);return true;}if(id==='mushlog'){drawMushLog(c,29*k,42*k,1.05*k,true);return true;}return false;}
 /* ---------- the fairy's nights. They're as rare as ever (about one night in four, and only with a wildflower corner), but she gets up to much more:
    she dances round the toadstool ring, pops into the toadstool house and the fairy door, rides on the hedgehog, sits on the gnome's hat and beside the owl,
-   rings the wind chimes, wakes the glow-worms, skims the birdbath (or skates on it), loops the loop, draws a heart in the air, twirls in the snow,
+   rings the wind chimes on the shed, wakes the glow-worms, skims the birdbath (or skates on it), loops the loop, draws a heart in the air, twirls in the snow,
    sprinkles dust over the flower bed, gazes at the Moon, falls asleep on a toadstool, and waves if she sees you watching. She still can't be caught */
 const FK=1.4,SEAT=()=>5.2*FK*SC;
 function fGo(f,tx,ty,dt,sp){const dx=tx-f.x,dy=ty-f.y,d=Math.hypot(dx,dy),v=(sp||110)*SC*Math.min(1,.25+d/(30*SC)),m=v*dt;f.pose='fly';if(Math.abs(dx)>1)f.dir=dx>0?1:-1;
@@ -8213,10 +8228,11 @@ function fSpark(f,kind,n){for(let i=0;i<(n||1);i++){if(f.tr.length>=80)return;co
 // a tiny bell for her magic, from a pentatonic scale so a run of them makes a tune
 function fTink(f,i,v){if(!AU.live()||!inView(f.x,80*SC))return;const F=[1568,1760,2093,2349,2637,3136,3520,4186],fr=F[((i||0)%8+8)%8],t=AU.ac.currentTime+.01,pan=panOf(f.x);
   AU.note(t,fr,fr*.998,1.1,v||.02,pan,{type:'sine'});AU.note(t,fr*2.76,fr*2.75,.4,(v||.02)*.25,pan,{type:'sine'});}
-// places she likes to sit: the top of a toadstool, the stone toadstool, the toadstool house's roof, the mushroom log, the chimes' crook, or a flower
+// places she likes to sit: the top of a toadstool, the stone toadstool, the toadstool house's roof, the mushroom log, the shed roof above the chimes, or a flower
+const chimePerch=()=>{if(!chimesOn())return null;const x=chimesXY().x+6*SH.k;return[x,shedEdgeY(x,true)-SEAT()];};
 function fPerches(){const o=[],add=(id,f)=>{const q=decoXY(id);if(q)o.push(()=>{const p=decoXY(id);return p&&f(p,decoK(id));});};
   const top=RINGP.reduce((m,p)=>p.h>m.h?p:m);add('toadring',(p,k)=>[p.x+top.x*k,p.y+ringTop(top)*k-SEAT()]);
-  add('staddle',(p,k)=>[p.x+2.6*k,p.y-35.9*k-SEAT()]);add('toadhouse',(p,k)=>[p.x-4*k,p.y-44*k-SEAT()]);add('mushlog',(p,k)=>[p.x-4*k,p.y-14.8*k-SEAT()]);add('chimes',(p,k)=>[p.x+8*k,p.y-61.6*k-SEAT()]);
+  add('staddle',(p,k)=>[p.x+2.6*k,p.y-35.9*k-SEAT()]);add('toadhouse',(p,k)=>[p.x-4*k,p.y-44*k-SEAT()]);add('mushlog',(p,k)=>[p.x-4*k,p.y-14.8*k-SEAT()]);if(chimesOn())o.push(chimePerch);
   add('wild',(p,k)=>[p.x+6*k,p.y-30*k-SEAT()*.6]);return o;}
 const FACT={
  ring:{w:()=>decoXY('toadring')?5:0,steps(){const R=()=>decoXY('toadring'),k=()=>decoK('toadring'),top=RINGP.reduce((m,p)=>p.h>m.h?p:m),seat=()=>{const q=R();return q&&[q.x+top.x*k(),q.y+ringTop(top)*k()-SEAT()];};
@@ -8233,7 +8249,7 @@ const FACT={
     {sit:rand(6,11),pose:'in',at:door,each:()=>{F26.fdT=1;}},{fx:(f,dt,t)=>{F26.fdT=1;f.vis=Math.min(1,t*2);return t>.6;}},{go:()=>{const q=fdoorXY();return q&&[q.x+20*SC,q.y-34*SC];}}];}},
  gnome:{w:()=>gnomeOn()&&!S.mrs?3:0,steps(){const hat=()=>{if(!gnomeOn()||S.mrs)return null;const q=gnomeXY(),g=gnomeState(),k=gnomeK(),b=GBOX[g.pose]||[15,48,0];return[q.x+b[2]*k*(g.dir||1),q.y-(b[1]-3)*k-SEAT()];};
    return[{go:hat},{sit:rand(6,10),at:hat,each:(f,dt)=>{if(Math.random()<dt*2)fSpark(f,'hang');}}];}},
- chimes:{w:()=>decoXY('chimes')?3:0,steps(){const C=()=>{const q=decoXY('chimes'),k=decoK('chimes');return q&&[q.x+13*k,q.y-42*k];},crook=()=>{const q=decoXY('chimes'),k=decoK('chimes');return q&&[q.x+8*k,q.y-61.6*k-SEAT()];};let rang=0;
+ chimes:{w:()=>chimesOn()?3:0,steps(){const C=()=>{if(!chimesOn())return null;const q=chimesXY();return[q.x+8*q.k,q.y+21*q.k];},crook=chimePerch;let rang=0;
    return[{go:C},{fx:(f,dt,t)=>{const p=C();if(!p)return true;f.x=p[0]+Math.sin(t*5)*5*SC;f.y=p[1];f.pose='fly';if(t>.3&&rang<1){rang=1;S.chimeHit=1;chimeSound(panOf(f.x),.045,5);}if(t>2.4&&rang<2){rang=2;S.chimeHit=1;chimeSound(panOf(f.x),.035,3);}return t>3.6;}},
     {go:crook},{sit:4,at:crook}];}},
  glow:{w:()=>glowSpots().length?4:0,steps(){const st=[];glowSpots().forEach((g,i)=>{const at=()=>{const s=glowSpots()[i];return s&&[s.x,s.y-7*SC];};
@@ -8261,7 +8277,7 @@ function fairyPick(f){let tot=0;const L=[];for(const k in FACT){if(k===f.last)co
   let r=Math.random()*tot;for(const[k,w]of L){r-=w;if(r<=0)return k;}return L.length?L[0][0]:null;}
 function fairyStart(f,k){if(!k||!FACT[k])return;const st=FACT[k].steps(f);if(!st||!st.length)return;f.act=k;f.steps=st;f.st=0;f.at=0;f.rest=0;f.vis=1;f.spin=0;F26.thT=0;}
 function fairyEnd(f){f.last=f.act;f.act='flit';f.steps=null;f.pose='fly';f.vis=1;f.spin=0;f.next=rand(7,16);F26.thT=0;}
-function updFairy(dt){const wq=decoXY('wild'),on=!!wq&&E&&E.night>.6&&fairyNight()&&S.wx.rain<.5;
+function updFairy(dt){fsayTick(dt);const wq=decoXY('wild'),on=!!wq&&E&&E.night>.6&&fairyNight()&&S.wx.rain<.5;
   // what she leaves behind fades: the ring's lights, the toadstool house door and window, the fairy door, the glow-worms
   for(const i in F26.ring)F26.ring[i]=Math.max(0,F26.ring[i]-dt*.45);F26.th+=((F26.thT||0)-F26.th)*Math.min(1,dt*4);F26.thIn+=((F26.thInT?1:0)-F26.thIn)*Math.min(1,dt*2);F26.thInT=0;
   F26.fd+=((F26.fdT?1:0)-F26.fd)*Math.min(1,dt*2);F26.fdT=0;F26.gwT=Math.max(0,(F26.gwT||0)-dt*.5);
@@ -8278,6 +8294,7 @@ function updFairy(dt){const wq=decoXY('wild'),on=!!wq&&E&&E.night>.6&&fairyNight
     f.pose=f.rest>0?'sit':'fly';f.next-=dt;if(f.next<=0&&on&&f.a>.9){f.next=rand(4,8);fairyStart(f,fairyPick(f));}}
   if(f.pose==='fly'&&f.vis>.5&&f.tr.length<60&&Math.random()<dt*18)fSpark(f,'dust');
   if(on&&f.a>.6&&!save.fairyTold&&inView(f.x,-20*SC)&&started&&!document.hidden){save.fairyTold=1;setTimeout(()=>toast('Wildflower corner','Something small is glowing over the flowers…'),1200);}
+  if(on&&f.a>.6&&save.fairyTold&&!save.fsayTip&&inView(f.x,-20*SC)&&started&&!document.hidden){save.fsayTip=1;persist();setTimeout(()=>toast('The fairy','Tap her and see what she says'),5000);}
   if(on&&f.a>.6&&f.act!=='flit'&&save.fairyTold&&!save.fairyBusy&&inView(f.x,-20*SC)&&started&&!document.hidden){save.fairyBusy=1;setTimeout(()=>toast('The fairy','She’s up to something tonight. Keep watching!'),1500);}}
 // drawn after dark has fallen over the garden, so she shines
 function drawFairy(c){const f=S.fairy;if(!f||f.a<.01)return;const T=f.t;
@@ -8311,8 +8328,70 @@ function drawFairy(c){const f=S.fairy;if(!f||f.a<.01)return;const T=f.t;
   if(P!=='sleep'){c.globalCompositeOperation='lighter';c.fillStyle=`rgba(255,250,220,${(a*fl).toFixed(3)})`;c.beginPath();c.arc(sx,sy,.7,0,TAU);c.fill();
     c.strokeStyle=`rgba(255,245,200,${(.8*a*fl).toFixed(3)})`;c.lineWidth=.35;c.beginPath();c.moveTo(sx-1.8,sy);c.lineTo(sx+1.8,sy);c.moveTo(sx,sy-1.8);c.lineTo(sx,sy+1.8);c.stroke();}
   c.restore();}
+/* ---------- tap the fairy and she says something: something silly, mostly, and sometimes about what she's up to. She still can't be caught */
+const FSAY={
+ any:['Hello! Don’t tell the gnome you saw me.','Have you got a biscuit? A fairy-sized one. A crumb will do.','Shh! I’m counting the stars. Oh no, now I’ve lost count.',
+  'That tickles! Fairies are very ticklish.','I’m practising being invisible. Can you see me? Oh.','Do you like my dress? I made it from a rose petal.',
+  'Excuse me, I’m very busy being magic.','I’m not small. Everything else is just very big.','My favourite colour is sparkly.',
+  'Tap me again and I’ll turn you into a… oh, I’ve forgotten the spell.','I sneezed and turned a slug into a slightly bigger slug.','Hic! Sorry. Too much nectar.',
+  'Have you seen my other shoe? It’s a buttercup.','Boo! Ha, made you jump. A little bit?','Moths keep thinking I’m a lamp. It’s very annoying.',
+  'Glow-worms are just fairy night lights. Don’t tell them.','If grown-ups see me, they’ll say I’m a moth. Grown-ups are silly.',
+  'What do fairies learn at school? The fairy-bet!','What do fairies have for breakfast? Pixie flakes!','What’s a fairy’s favourite pudding? Fairy cakes, of course!',
+  'Knock knock! Who’s there? Fairy. Fairy who? Fairy nice to meet you!','I’m three hundred and twelve. That’s quite young for a fairy.',
+  'Mr Gnome snores. Really, really loudly.','I tried to ride a snail once. We’re still going.','The squirrel owes me three acorns. He says he buried them. Somewhere.',
+  'The robin says your seed is the best in Leigh. Don’t tell the other gardens.','Wish on a star! Or on a sausage roll. Both work.',
+  'I’d magic the washing-up, but magic doesn’t do plates.','I can see your house from up here!','My wings flap two hundred times a second. Not showing off. Well, a bit.',
+  'Bedtime? Fairies only go to bed when the sun gets up!','Tee hee! Can’t catch me!','The worms are having a party. It’s an underground party.',
+  'Dandelion clocks never tell the right time. I’m always late.','Ladybirds are my best friends. Say hello if you see one.','Ooh, you found me! Gold star for you.',
+  'Shh! I’m on a secret mission. It’s to find a biscuit.','Your garden smells of flowers and mud. My favourite!','I left you a note by the fairy door. In very tiny writing, sorry.',
+  'I asked a frog to be my horse. He said “ribbit”. I think that means no.','Pardon? You’ll have to speak up. My ears are very small.'],
+ sleep:['Zzz… five more minutes…','Zzz… I’m not asleep. I’m resting my eyes…','Mmm… marshmallow toadstools… zzz…','Zzz… no, Mr Owl, it’s my turn on the swing… zzz…','Snore… whistle… snore…'],
+ hog:['Giddy up, hedgehog!','Faster! Faster! Oh. He only does slow.','Hedgehogs give the best hugs. Prickly, but the best.'],
+ gnome:['Shh! Don’t tell the gnome I’m sitting on his hat.','This is the comfiest hat in Leigh.','Mr Gnome hasn’t noticed I’m up here. Tee hee!'],
+ owl:['The owl and I are having a staring competition. I’m losing.','He keeps saying “Who? Who?” It’s ME!'],
+ chimes:['Ding ding! Oops, did I wake you?','I’m in a band. I play the chimes. Very loudly.'],
+ ring:['Come and dance! Mind the toadstools.','Round and round and round… I’m dizzy!'],
+ bath:['Splish splosh! Fairies don’t need towels.','I’m having a bath. Please knock next time!'],
+ skate:['Wheee! Look, no skates!','I’m not falling over! I’m… dancing on ice.'],
+ moon:['The Moon is made of cheese, you know. Wensleydale, I think.','If you wave at the Moon, it waves back. Sort of.'],
+ glow:['I’m waking up the glow-worms. They’re very sleepy.'],heart:['That heart was for you!'],loop:['Wheee! Oh, I’m all wobbly.'],
+ twirl:['Snowflakes taste of nothing. I checked.'],sprinkle:['A sprinkle of fairy dust makes the flowers grow. So does rain, to be fair.'],wave:['Hello! Yes, you! Hello!'],
+ snow:['Brrr! Has anyone got a tiny scarf?','I made a snow fairy. She’s very cold.','Every snowflake is different. I’ve checked about a hundred so far.'],
+ xmas:['Is Father Christmas coming? I’ve been very good. Mostly.','I’m helping the elves. Well, I’m watching them.','I’m going to be the fairy on top of your tree. Is that allowed?','I asked for a sledge pulled by snails. It might take a while.'],
+ fox:['The fox is my friend. He’s very fluffy and very quiet.','Shh, the fox is looking for his supper. Don’t tell him where the cheese is.'],
+ badger:['The badger’s digging again. He never finds any treasure.']};
+function fsayPick(f){const act=f.pose==='sleep'?'sleep':f.act==='bath'&&ST.bath.frozen?'skate':f.act,last=S.fsayLast||'',fresh=L=>{const m=L.filter(t=>t!==last);return pick(m.length?m:L);};
+  if(act==='sleep')return fresh(FSAY.sleep);
+  if(FSAY[act]&&Math.random()<.65)return fresh(FSAY[act]);
+  const r=Math.random();
+  if(S.snowP.length&&r<.2)return fresh(FSAY.snow);
+  if(nwDec()&&r<.15)return fresh(FSAY.xmas);
+  if(S.fox&&r<.3)return fresh(FSAY.fox);
+  if(S.badger&&r<.3)return fresh(FSAY.badger);
+  // the rest in turn: nothing comes round again until nearly all the others have been said
+  const N=FSAY.any.length,said=Array.isArray(save.fsaid)?save.fsaid.filter(i=>i>=0&&i<N):[],left=[];for(let i=0;i<N;i++)if(said.indexOf(i)<0)left.push(i);
+  const i=left.length?pick(left):(Math.random()*N|0);said.push(i);while(said.length>N-6)said.shift();save.fsaid=said;persist();return FSAY.any[i];}
+function fairyTap(x,y){const f=S.fairy;if(!f||!started||f.a<.4||f.vis<.5||!inView(f.x,0))return false;if(Math.hypot(x-f.x,y-(f.y+1*SC))>30*SC)return false;
+  const txt=fsayPick(f);S.fsayLast=txt;S.fsay={txt,t:0,dur:clamp(2.2+txt.length*.055,3.2,7)};
+  if(f.pose==='sleep'){if(f.tr.length<80)f.tr.push({x:f.x+3*SC,y:f.y-6*SC,l:1,vx:4*SC,vy:-9*SC,d:.45,g:0,k:'z'});}
+  else{for(let i=0;i<7;i++)fSpark(f,'hang');fTink(f,4);setTimeout(()=>fTink(f,6),110);setTimeout(()=>fTink(f,5),220);}
+  return true;}
+function fsayTick(dt){const s=S.fsay;if(!s)return;s.t+=dt;if(s.t>s.dur||!S.fairy)S.fsay=null;}
+// her words in a speech bubble above her (or below, near the top of the screen), following her about, in the journal's handwriting
+function drawFairySay(c){const s=S.fsay,f=S.fairy;if(!s||!f)return;const a=clamp(Math.min(s.t*6,(s.dur-s.t)*2.5),0,1)*clamp(f.a*f.vis*1.5,0,1);if(a<.01)return;
+  const z=clamp(SC,.95,1.25),fs=Math.round(18*z),lh=fs*1.08,px=11,py=7,tl=9;c.save();c.font=`700 ${fs}px ${HANDF}`;
+  if(s.fs!==fs){const mw=Math.min(240*z,W*.66),L=[];let cur='';for(const w of s.txt.split(' ')){const t=cur?cur+' '+w:w;if(cur&&c.measureText(t).width>mw){L.push(cur);cur=w;}else cur=t;}if(cur)L.push(cur);
+    s.lines=L;s.fs=fs;s.w=Math.max(...L.map(l=>c.measureText(l).width));}
+  const bw=s.w+px*2,bh=s.lines.length*lh+py*2,top=f.y-10*SC-tl-bh,up=top>58,by=up?top:f.y+10*SC+tl,bx=clamp(f.x-bw/2,cam+8,cam+W-8-bw),
+    tx=clamp(f.x,bx+16,bx+bw-16),ty=up?by+bh-.5:by+.5,tipX=lerp(tx,f.x,.6),tipY=up?by+bh+tl:by-tl,pop=1-.12*Math.max(0,1-s.t*7);
+  const shape=()=>{rr(c,bx,by,bw,bh,Math.min(14,bh/2));c.moveTo(tx-7,ty);c.lineTo(tipX,tipY);c.lineTo(tx+7,ty);c.closePath();};
+  c.translate(tipX,tipY);c.scale(pop,pop);c.translate(-tipX,-tipY);c.globalAlpha=a;
+  c.save();c.translate(1.5,2.5);c.fillStyle='rgba(20,18,36,0.28)';shape();c.fill();c.restore();
+  c.lineJoin='round';c.strokeStyle='rgba(120,100,150,0.6)';c.lineWidth=2;shape();c.stroke();c.fillStyle='#fffaf0';shape();c.fill();
+  c.fillStyle='#3d3550';c.textAlign='center';c.textBaseline='middle';s.lines.forEach((l,i)=>c.fillText(l,bx+bw/2,by+py+lh*(i+.5)+1));
+  c.restore();}
 // a few more notes she might leave on the step
-FNOTES.push('Thank you for the toadstools. We danced in the ring until the owl said shush.','The hedgehog gave me a ride all the way round the lawn. He is prickly but very kind.','I rang your wind chimes. I hope I didn’t wake you.','The Moon was so bright last night I could read by it.','I fell asleep on a toadstool and woke up covered in dew.','I drew you a heart in the sky. Did you see it?','The fox screams sometimes in winter. Don’t worry, she’s only calling to her friends.','I flew all the way through your garden last night without touching a single thing. Well, nearly. Sorry about the bird table.');
+FNOTES.push('Thank you for the toadstools. We danced in the ring until the owl said shush.','The hedgehog gave me a ride all the way round the lawn. He is prickly but very kind.','I rang your wind chimes. I hope I didn’t wake you.','The Moon was so bright last night I could read by it.','I fell asleep on a toadstool and woke up covered in dew.','I drew you a heart in the sky. Did you see it?','The fox sniffed at my toadstool house. I told him it isn’t for eating.','I flew all the way through your garden last night without touching a single thing. Well, nearly. Sorry about the bird table.');
 
 /* ---------- Fairy flight. Tap to flutter: the fairy flies on through your own garden at night, between the things you have in it.
    Your feeders, chimes and bird cake hang from the oak's bough above; your bird table, birdbath, gnome, pots, decorations and the tallest
@@ -8333,7 +8412,7 @@ function flySize(){const cv=$('flyCv'),w=Math.max(240,Math.round(cv.clientWidth|
   Object.assign(FLY,{cv,c,oc:FLY.off.getContext('2d'),r,w,h,u:h/430,gy:h-38*(h/430),fx0:w*.28});}
 // the things in this garden, with how often each turns up: your own things more often than the plain ones
 function flyKit(){const B=[['toad',3],['hedge',2],['post',2]],T=[['ivy',2],['bough',2],['lantern',2],['tube',4]],ad=(L,k,w)=>L.push([k,w]);
-  if(owned('suet'))ad(T,'suet',3);if(owned('nyjer'))ad(T,'nyjer',3);if(owned('peanut'))ad(T,'peanut',3);if(decoUV('chimes'))ad(T,'chimes',3);if(cakeUp())ad(T,'cake',3);if(owned('nestbox'))ad(T,'nestbox',2);
+  if(owned('suet'))ad(T,'suet',3);if(owned('nyjer'))ad(T,'nyjer',3);if(owned('peanut'))ad(T,'peanut',3);if(chimesOut())ad(T,'chimes',3);if(cakeUp())ad(T,'cake',3);if(owned('nestbox'))ad(T,'nestbox',2);
   if(owned('table'))ad(B,'table',4);ad(B,'bath',3);if(potCount()>0)ad(B,'pots',3);if(gnomeOn())ad(B,'gnome',4);
   for(const id in FBOX)if(id==='scarecrow'?sdOn(id):!!decoUV(id))ad(B,'d:'+id,3);
   const fl=new Set();for(const pl of bedArr())if(pl&&FLY_TALL[pl.p])fl.add(FLY_TALL[pl.p]);for(const f of fl)ad(B,'f:'+f,3);if(!fl.size)ad(B,'f:sunflower',1);
