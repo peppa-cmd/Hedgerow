@@ -316,6 +316,11 @@ svg{display:block}
 .switch[aria-checked=true]{background:var(--gold)}
 .switch[aria-checked=true] i{transform:translateX(20px)}
 .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.jobs{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:7px}
+.jobs li{display:flex;align-items:center;gap:10px;font:500 15.5px/1.3 var(--round);color:var(--ink)}
+.jobs li i{flex:none;width:22px;height:22px;border-radius:50%;border:1.5px solid var(--ink-faint);display:grid;place-items:center;font:700 13px/1 var(--round);color:#27304a}
+.jobs li.done span{color:var(--ink-faint);text-decoration:line-through}
+.jobs li.done i{background:var(--gold);border-color:var(--gold)}
 .shoplist{display:flex;flex-direction:column;gap:12px;max-height:60vh;overflow-y:auto;-webkit-overflow-scrolling:touch;padding-bottom:6px}
 .item{display:flex;align-items:center;gap:12px}
 .item .well2{width:46px;height:46px;border-radius:14px;background:rgba(255,255,255,.08);display:grid;place-items:center;flex:none}
@@ -527,6 +532,8 @@ input{-webkit-user-select:text;user-select:text}
 <section id="menu" class="sheet" aria-hidden="true" aria-label="Settings">
   <button class="x" data-close="menu" aria-label="Close"><svg viewBox="0 0 16 16"><path d="M3 3l10 10M13 3 3 13"/></svg></button>
   <h2 class="sheet-title">Your garden</h2>
+  <div class="setting" id="jobsBox"><span>Little jobs today</span><ul class="jobs" id="jobsList"></ul><p class="note" id="jobsNote"></p></div>
+  <div class="actions" id="menuSnowRow" hidden><button class="btn gold" id="menuSnow">Build a snowman</button></div>
   <div class="setting"><span>Way to play</span><div class="segc" id="modeSeg"><button data-v="garden">Grow a garden</button><button data-v="free">Free play</button></div><p class="note" id="modeNote"></p></div>
   <div class="setting"><span>Pace</span><div class="segc" id="paceSeg"><button data-v="0">Calm</button><button data-v="1">Brisk</button><button data-v="2">Live</button></div></div>
   <div class="setting"><span>Season</span><div class="segc" id="seasonSeg"><button data-v="spring">Spring</button><button data-v="summer">Summer</button><button data-v="autumn">Autumn</button><button data-v="winter">Winter</button></div><p class="note" id="seasonNote"></p></div>
@@ -1450,7 +1457,15 @@ function buildStatic(){
   try{for(const x of[c,s]){x.setTransform(ND,0,0,ND,0,0);x.clearRect(0,0,NWW,H);}
   drawHedge(c,s,R);drawFence(c,s,R);drawBunting(c);drawLawn(c,s,R);drawBorder(c,s,R);drawHolly(c,s,R);drawTree(c,s,R);if(typeof drawYard==='function')drawYard(c,s,R);drawPage3(c,s,R);}
   finally{W=W0;}
+  nearCutFind();
 }
+// how far down the garden layer has see-through gaps (sky, the far view between things). Below this line it's solid all the way across,
+// so the far view can't show there and the light's alpha fix-up isn't needed. Read from the layer itself, from the bottom up, whenever it's rebuilt
+let NEARCUT=1e4;
+function nearCutFind(){try{const w=nearCv.width,h=nearCv.height,step=256;let y=h,found=-1;
+    while(y>0&&found<0){const y0=Math.max(0,y-step),d=nctx.getImageData(0,y0,w,y-y0).data;
+      for(let r=y-y0-1;r>=0&&found<0;r--){const o=r*w*4+3;for(let x=0;x<w;x++)if(d[o+x*4]<255){found=y0+r;break;}}y=y0;}
+    NEARCUT=found<0?0:(found+1)/ND+2;}catch(e){NEARCUT=1e4;}}
 function drawHedge(c,s,R){
   const bot=L.fTop+24*SC;
   c.fillStyle=SN.hedgeBase;c.beginPath();c.moveTo(-5,bot);for(let x=-5;x<=W+6;x+=6)c.lineTo(x,hedgeTopAt(x)+5*SC);c.lineTo(W+6,bot);c.closePath();c.fill();
@@ -1887,7 +1902,9 @@ function renderFar(E){
      if(b.ch&&b.kind!=='shed')c.fillRect(x+w*.7,yb-h-rh-2*SC,1.6*SC,2.4*SC);
      if(b.kind==='shed'){c.fillStyle=fc('#2a2622',hz2);c.fillRect(x+w*.35,yb-h*.8,w*.3,h*.8);}
      const nw=b.kind==='shed'?1:Math.max(1,Math.round(w/(3.6*SC)));
-     for(let i=0;i<nw;i++){const wx=x+(i+.5)*w/nw-.8*SC,wy=b.kind==='shed'?yb-h*.9:yb-h*.62,lit=lightsA>.01&&b.win[i%3]>.35;c.fillStyle=lit?`rgba(255,206,128,${.4+.6*lightsA})`:fc('#2e3034',hz2);c.fillRect(wx,wy,1.6*SC,1.6*SC);}}}
+     for(let i=0;i<nw;i++){const wx=x+(i+.5)*w/nw-.8*SC,wy=b.kind==='shed'?yb-h*.9:yb-h*.62,lit=lightsA>.01&&b.win[i%3]>.35;c.fillStyle=lit?`rgba(255,206,128,${.4+.6*lightsA})`:fc('#2e3034',hz2);c.fillRect(wx,wy,1.6*SC,1.6*SC);}
+     oldLeighLights(c,b,x,yb,w,h,lightsA,T);}
+   oldLeighTree(c,yb,lightsA,T,fc);}
   // the railway along the foot of the cliff, and the c2c train
   {const ry=lt+.012*H;c.fillStyle=fc('#8a8274',.3);c.fillRect(V0,ry-.5*SC,W,1.2*SC);
    c.strokeStyle=fc('#5a5650',.4);c.lineWidth=.35*SC;c.beginPath();c.moveTo(V0,ry-.4*SC);c.lineTo(V1,ry-.4*SC);for(let x=8*SC;x<FW;x+=26*SC){if(x<V0-2||x>V1+2)continue;c.moveTo(x,ry);c.lineTo(x,ry-6*SC);}c.moveTo(V0,ry-5.6*SC);c.lineTo(V1,ry-5.6*SC);c.stroke();
@@ -2397,7 +2414,7 @@ function waterBed(){
   if(S.can)return;const B=bedArr();
   if(!B.some(p=>p)){toast('Flower bed','Nothing to water yet. Tap Plant to sow something');return;}
   if(page()===0&&camMax>0)goPage(1);
-  const tap=(save.butt||0)<.06;S.can={t:0,tap,done:{},x:YD.canHome.x,y:YD.canHome.y,tilt:0,dur:.7+bedPlots()*.34+.7};
+  const tap=(save.butt||0)<.06;S.can={t:0,tap,done:{},x:YD.canHome.x,y:YD.canHome.y,tilt:0,dur:.7+bedPlots()*.34+.7};jobHit('water');
   if(tap&&!S.tapToast){S.tapToast=true;toast('Water butt','Empty, so it’s tap water this time. Rain fills it again');}
   AU.burst(.5,1400,.7,.04,panOf(YD.bx));
 }
@@ -2908,7 +2925,7 @@ function feedFish(x,y){if(!(save.fish||[]).length){toast('Pond','No fish yet. Ta
   if(heronOver()){toast('Pond','The fish are hiding from the heron. Tap it to send it off');return;}
   const cx=x===undefined?PD.cx:x,cy=y===undefined?PD.cy:y;
   for(let i=0;i<10;i++){const a=rand(0,TAU),d=Math.sqrt(Math.random())*22*SC;let px=cx+Math.cos(a)*d,py=cy+Math.sin(a)*d*.45;if(!inPond(px,py,-6*SC)){px=lerp(px,PD.cx,.4);py=lerp(py,PD.cy,.4);}PELLETS.push({x:px,y:py,t:0});}
-  save.ffull=Math.min(1,(save.ffull||0)+.35);AU.burst(.25,2600,.8,.03,panOf(cx));ripple2(cx,cy,1);updateDock(true);}
+  save.ffull=Math.min(1,(save.ffull||0)+.35);AU.burst(.25,2600,.8,.03,panOf(cx));ripple2(cx,cy,1);updateDock(true);jobHit('fish');}
 const RIP=[];function ripple2(x,y,s){if(RIP.length<24)RIP.push({x,y,t:0,s:s||1});}
 function heronOver(){const h=S.heron;return h&&(h.state==='stand'||h.state==='strike')?h:null;}
 function updFish(dt){
@@ -4252,7 +4269,7 @@ function decoPlace(id){if(id==='hotel'){for(const band of[74,40]){let best=null,
     for(let i=0;i<=n;i++){const u=lerp(lo,hi,i/n);for(const v0 of[.84,.64,.46,.92,.32]){const v=fixV(u,v0);if(!decoClear(u,v,id,band))continue;const d=Math.abs(u-(vlo+vhi)/2)+Math.abs(v-.72)*.4;if(d<bd){bd=d;best={u,v};}}}
     if(best){decoS()[id]=best;return;}}
   decoS()[id]={u:(vlo+vhi)/2,v:.9};}
-function moveDeco(id,x,y){const lo=Math.max(.04,(cam+26*SC-WX0)/SW),hi=Math.min(2.96,(cam+W-26*SC-WX0)/SW),u=clamp((x-WX0)/SW,lo,hi),v=fixV(u,clamp((y-L.gTop)/(L.gBot-L.gTop),.16,.94));decoS()[id]={u,v};}
+function moveDeco(id,x,y){const lo=Math.max(.04,(cam+26*SC-WX0)/SW),hi=Math.min(2.96,(cam+W-26*SC-WX0)/SW),u=clamp((x-WX0)/SW,lo,hi),v=fixV(u,clamp((y-L.gTop)/(L.gBot-L.gTop),.16,.94));const o=decoS()[id];decoS()[id]=Object.assign(o&&typeof o==='object'?o:{},{u,v});}
 // bunting: drawn once into the still layer, along the fence
 function drawBunting(c){const st=save.deco&&BUNT[save.deco.bunting];if(!st||POSTS.length<2)return;const t=L.fTop,fh=L.fBot-L.fTop,y0=t+fh*.3,k=SC;let n=0;
   for(let i=0;i<POSTS.length-1;i++){const a=POSTS[i],b=POSTS[i+1],sag=9*k,yy=u=>y0+Math.sin(u*Math.PI)*sag;
@@ -4691,12 +4708,12 @@ function eggTap(x,y){const E2=eggS();for(const e of eggSpots()){if(E2.f.includes
     if(n>=8){toast('Easter egg hunt','You found all eight eggs! Happy Easter'+(save.mode==='garden'?'. Here are 15 acorns as well':''));if(save.mode==='garden')earn(15,x,y-30*SC);}
     else toast('Easter egg hunt',`Egg ${n} of 8`+(save.mode==='garden'?', and 3 acorns':''));if(save.mode==='garden')earn(3,x,y);persist();return true;}}return false;}
 const bonfireOn=()=>{const d=nwNow();return d.getMonth()===10&&d.getDate()>=4&&d.getDate()<=6;};
-function updFireworks(dt){S.fw=S.fw||[];const F=S.fw,on=(bonfireOn()||S.fwForce)&&E&&E.night>.5&&S.wx.rain<.6;
+function updFireworks(dt){S.fw=S.fw||[];const nye=nyeOn(),big=nye&&nyeMidnight(),F=S.fw,on=(bonfireOn()||nye||S.fwForce)&&E&&E.night>.5&&S.wx.rain<.6;
   for(let i=F.length-1;i>=0;i--){const f=F[i];f.t+=dt;if(f.ph==='up'){if(f.t>=f.up){f.ph='burst';f.t=0;f.parts=[];const n=36+(Math.random()*18|0);for(let j=0;j<n;j++){const a=j/n*TAU+Math.random()*.2,v=rand(.6,1)*f.r;f.parts.push({vx:Math.cos(a)*v,vy:Math.sin(a)*v});}setTimeout(()=>AU.burst(.5,130+Math.random()*60,.8,.05,(f.x/W-.5)*1.4),700+Math.random()*500);}}
     else if(f.t>2)F.splice(i,1);}
   if(F.length)render.dirty=1;if(!on||!watching())return;
-  S.fwT=(S.fwT||0)-dt;if(S.fwT<=0&&F.length<6){S.fwT=rand(.6,2.2);const cols=[[255,90,80],[120,200,255],[255,220,90],[180,120,255],[120,255,150],[255,150,210]];F.push({x:rand(.1,.9)*W,ph:'up',t:0,up:rand(.9,1.5),y1:L.horizon-rand(50,130)*SC,r:rand(34,58)*SC,col:pick(cols)});
-    if(S.fwTold!==nwKey()){S.fwTold=nwKey();toast('Bonfire Night','Fireworks over the estuary. Remember, remember the fifth of November!');}}}
+  S.fwT=(S.fwT||0)-dt;if(S.fwT<=0&&F.length<(big?12:6)){S.fwT=big?rand(.2,.7):rand(.6,2.2);const cols=[[255,90,80],[120,200,255],[255,220,90],[180,120,255],[120,255,150],[255,150,210]];F.push({x:rand(.1,.9)*W,ph:'up',t:0,up:rand(.9,1.5),y1:L.horizon-rand(50,130)*SC,r:rand(34,58)*SC,col:pick(cols)});
+    if(S.fwTold!==nwKey()+big){S.fwTold=nwKey()+big;if(big)toast('Happy New Year','Midnight! Fireworks all along the estuary to see the new year in');else if(nye)toast('New Year’s Eve','Fireworks over the estuary to see the old year out');else toast('Bonfire Night','Fireworks over the estuary. Remember, remember the fifth of November!');}}}
 function drawFireworks(c,V0){const F=S.fw;if(!F||!F.length)return;c.save();c.globalCompositeOperation='lighter';
   for(const f of F){const y0=L.horizon-2*SC;if(f.ph==='up'){const p=f.t/f.up,y=lerp(y0,f.y1,1-(1-p)*(1-p));c.fillStyle='rgba(255,220,160,0.9)';c.beginPath();c.arc(V0+f.x,y,1*SC,0,TAU);c.fill();c.fillStyle='rgba(255,200,120,0.35)';for(let j=1;j<5;j++){c.beginPath();c.arc(V0+f.x+Math.sin(j*3+f.t*20)*.6*SC,y+j*3*SC,.6*SC,0,TAU);c.fill();}continue;}
     const a=Math.max(0,1-f.t/2),[r,g,b]=f.col;for(const q of f.parts){const e=1-Math.exp(-f.t*2.4),px=V0+f.x+q.vx*e,py=f.y1+q.vy*e+f.t*f.t*6*SC;c.fillStyle=`rgba(${r},${g},${b},${(a*.95).toFixed(3)})`;c.beginPath();c.arc(px,py,1.5*SC,0,TAU);c.fill();}
@@ -4837,7 +4854,8 @@ function sdecoItems(items,c,lift){
   if(SH.k&&inView((SH.x0+SH.x1)/2,90*SC)){const y=SH.b-1;if(sdOn('windowbox'))items.push({y,f:()=>drawWindowBox(c)});{const wr=wreathOn();if(wr)items.push({y,f:()=>wr==='wreath'?drawWreath(c):drawWreathS(c,null,wr)});}if(sdOn('xlights'))items.push({y,f:()=>drawXlights(c)});}
   if(sdOn('scarecrow')&&VG.x1!==undefined){const q=scarecrowXY();if(inView(q.x,40*SC))items.push({y:q.y,f:()=>drawScarecrow(c,q.x,q.y,SC*.95)});}
   const D={pinwheel:drawPinwheel,deckchair:drawDeckchair,bucket:drawBucket,pumpkins:drawPumpkins,xtree:drawXtree};
-  for(const id in D){const q=decoXY(id);if(!q||!inView(q.x,50*SC))continue;items.push({y:q.y,f:()=>D[id](c,q.x,q.y-lift(id),decoK(id))});}}
+  for(const id in D){const q=decoXY(id);if(!q||!inView(q.x,50*SC))continue;items.push({y:q.y,f:()=>D[id](c,q.x,q.y-lift(id),decoK(id))});}
+  {const q=decoXY('snowman');if(q&&inView(q.x,50*SC))items.push({y:q.y,f:()=>drawSnowman(c,q.x,q.y-lift('snowman'),decoK('snowman'),decoUV('snowman'))});}}
 function sdecoGlow(c,on){if(on<.01)return;c.globalCompositeOperation='lighter';
   const glow=(x,y,r,col,a)=>{const g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,`rgba(${col},${a})`);g.addColorStop(1,`rgba(${col},0)`);c.fillStyle=g;c.fillRect(x-r,y-r,r*2,r*2);};
   const rgbOf=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)).join(',');
@@ -4845,7 +4863,7 @@ function sdecoGlow(c,on){if(on<.01)return;c.globalCompositeOperation='lighter';
   const t=decoXY('xtree');if(t&&inView(t.x,40*SC)){const k=decoK('xtree');for(const q of xtreeBulbs())glow(t.x+q.x*k,t.y+q.y*k,5*SC,rgbOf(XCOL[q.i%5]),.45*on*(.6+.4*Math.sin(S.T*3+q.i)));glow(t.x,t.y-57*k,10*SC,'255,220,120',.5*on);}
   const p=decoXY('pumpkins');if(p&&inView(p.x,40*SC)){const k=decoK('pumpkins');for(const[px,r]of[[-11,7.5],[10,6],[0,10]])glow(p.x+px*k,p.y-r*.8*k,r*2.6*k,'255,170,70',.4*on*(.85+.15*Math.sin(S.T*7+px)));}
   c.globalCompositeOperation='source-over';}
-function sdecoTap(x,y){const id=decoAt(x,y);if(id&&SDECO[id]){toast(SDECO[id].n,{pinwheel:'Spinning in the breeze',deckchair:'The perfect spot for a cup of tea',bucket:'A sandcastle all the way from the seafront',pumpkins:'They glow after dark. Come back in the evening',xtree:'The lights twinkle after dark'}[id]||SDECO[id].desc);AU.burst(.12,1600,1,.04,panOf(x));return true;}
+function sdecoTap(x,y){const id=decoAt(x,y);if(id==='snowman')return snowmanTap(x,y);if(id&&SDECO[id]){toast(SDECO[id].n,{pinwheel:'Spinning in the breeze',deckchair:'The perfect spot for a cup of tea',bucket:'A sandcastle all the way from the seafront',pumpkins:'They glow after dark. Come back in the evening',xtree:'The lights twinkle after dark'}[id]||SDECO[id].desc);AU.burst(.12,1600,1,.04,panOf(x));return true;}
   if(sdOn('scarecrow')&&VG.x1!==undefined){const q=scarecrowXY();if(Math.abs(x-q.x)<16*SC&&y>q.y-62*SC&&y<q.y+4*SC){toast('Scarecrow','Keeping the pigeons off the vegetables. Mostly');AU.burst(.12,1600,1,.04,panOf(x));return true;}}
   return false;}
 function sdecoSeasonNote(){if(!started)return;
@@ -4995,7 +5013,7 @@ function critName(id){return(BYID[id]||{}).name||id;}
 function discover(id,place){const s=save.seen[id];let fresh=false;
   if(!s){save.seen[id]={n:1,first:Date.now(),rec:fieldRec(id,{place})};fresh=true;earn(BYID[id]&&BYID[id].rare?20:5);}else s.n++;
   if(fresh)certCheck();persist();updateHud();return fresh;}
-function actFind(el,id,fresh,where){const box=$(el);box.hidden=false;const cv=box.querySelector('canvas');drawPortrait(cv,id,true);const e=BYID[id];
+function actFind(el,id,fresh,where){jobHit(el==='huntFind'?'bug':'dip');const box=$(el);box.hidden=false;const cv=box.querySelector('canvas');drawPortrait(cv,id,true);const e=BYID[id];
   box.querySelector('b').textContent=e.name;box.querySelector('i').textContent=e.latin;box.querySelector('small').textContent=(fresh?(save.mode==='garden'?`New in your journal! +${e.rare?20:5} acorns. `:'New in your journal! '):'Already in your journal. ')+(e.desc.split('. ')[0])+'.';
   for(let j=0;j<4;j++)setTimeout(()=>AU.burst(.14,[1319,1568,2093,2637][j],1.2,.1,0),j*90);}
 /* the hunt */
@@ -5172,7 +5190,7 @@ function sowPush(){const H=SOW.H,u=SOW.u,hp=SOW.heapP;SOW.cp++;SOW.heap=Math.max
   if(SOW.cp>=SOW.need){SOW.cov=1;SOW.wait=.6;SOW.next='water';$('sowSub').textContent=SOW.sk==='plant'?'Snug as anything.':'All tucked in.';}}
 function sowDrop(){const s=SOW.seed;if(!s||s.in)return;s.in=1;s.dt=0;s.tx=SOW.H.x;s.ty=SOW.H.y;SOW.held=false;
   for(let j=0;j<3;j++)setTimeout(()=>AU.burst(.05,2200+j*500,1.4,.03,0),120+j*70);SOW.wait=.8;SOW.next='cover';}
-function sowFinish(){if(!SOW.on||SOW.phase==='done')return;SOW.phase='done';SOW.pt=0;const i=SOW.i,id=SOW.id,P=SOW.P,ok=SOW.veg?sowVegNow(i,id):sowBedNow(i,id);SOW.planted=ok;
+function sowFinish(){if(!SOW.on||SOW.phase==='done')return;SOW.phase='done';SOW.pt=0;const i=SOW.i,id=SOW.id,P=SOW.P,ok=SOW.veg?sowVegNow(i,id):sowBedNow(i,id);SOW.planted=ok;if(ok)jobHit('plant');
   $('sowSteps').querySelectorAll('span').forEach(sp=>sp.className='done');$('sowCv').setAttribute('aria-label','Planted.');
   const where=SOW.kind==='veg'?'the vegetable patch':SOW.kind==='pot'?'the pot':'the flower bed',V=SOW.veg?VB[id]:null;
   $('sowSub').textContent=!ok?'Something is already growing here, so it’s gone back in the packet.':`All done! ${SOW.sk==='small'||SOW.sk==='big'?'Sown':'Planted'} in ${where}. Remember to water it in dry spells.`+(V&&V.seasons.indexOf(SEASON)<0?` They grow best in ${V.seasons.join(' and ')}.`:'');
@@ -5598,7 +5616,7 @@ function noteShow(){const d=NOTE.q;if(!d||!started)return;if(GIFT.cur||GIFT.q.le
   $('noteText').textContent=d.text;$('noteFrom').textContent=`From ${d.from||'the village'}, ${new Date(d.at).toLocaleDateString('en-GB',{day:'numeric',month:'long'})}`;$('noteS').hidden=false;AU.burst(.18,1200,1,.08,0);}
 $('noteOk').onclick=()=>{if(NOTE.q){save.noteSeen=NOTE.q.id;persist();}NOTE.q=null;$('noteS').hidden=true;};
 /* new versions: look when the app is opened, every half hour, and at midnight; reload when nothing is in the middle of happening */
-const BUILD='2026-12-18.1655';
+const BUILD='2026-12-18.1843';
 const UPD={last:0,busy:0,ready:null};
 async function checkUpdate(manual){if(UPD.busy)return'busy';if(!/^https?:$/.test(location.protocol))return'local';if(!manual&&Date.now()-UPD.last<4*6e4)return'wait';UPD.last=Date.now();UPD.busy=1;
   try{const r=await tfetch(location.pathname+'?v='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;const m=(await r.text()).match(/const BUILD='([^']+)'/);
@@ -5690,7 +5708,7 @@ function renderCakeList(){const list=$('plantList');list.innerHTML='';$('plantS'
     const on=cakePick.indexOf(X0.id)>=0,bt=document.createElement('button');bt.className='buy';bt.textContent=on?'Added':'Add';bt.setAttribute('aria-pressed',String(on));bt.disabled=!on&&cakePick.length>=2;
     bt.onclick=()=>{const i=cakePick.indexOf(X0.id);if(i>=0)cakePick.splice(i,1);else if(cakePick.length<2)cakePick.push(X0.id);renderCakeList();};row.appendChild(bt);list.appendChild(row);}
   const go=document.createElement('button');go.className='btn hbtn';go.id='cakeGo';go.textContent=cakePick.length<2?`Pick ${2-cakePick.length} more`:'Hang it in the tree';go.disabled=cakePick.length<2;go.onclick=makeCake;list.appendChild(go);}
-function makeCake(){if(cakePick.length<2)return;save.cake={mix:cakePick.slice(),level:1,made:Date.now()};save.cakes=(save.cakes||0)+1;cakePrefs();closePlant();
+function makeCake(){if(cakePick.length<2)return;save.cake={mix:cakePick.slice(),level:1,made:Date.now()};save.cakes=(save.cakes||0)+1;cakePrefs();closePlant();jobHit('cake');
   for(const sl of SL.cake||[])if(sl.occ)leave(sl.occ);AU.burst(.3,900,.7,.05,panOf(G.cake.cx));for(let j=0;j<10;j++)S.parts.push({t:'fall',x:G.cake.cx+rand(-8,8)*SC,y:G.cake.cy,vy:rand(5,30)*SC,life:rand(.4,.8)});
   toast('Bird cake','Hung in the tree. Birds need fat to keep warm on cold winter nights');updateDock(true);persist();}
 function cakeSeason(){if(save.cake&&SEASON!=='winter'){save.cake=null;cakePrefs();if(started)toast('Bird cake','The bird cake has been taken down. Fat goes soft in warm weather, so cakes are a winter treat');}}
@@ -6534,19 +6552,22 @@ function render(){
   // light: multiply the near layer, then restore its alpha
   if(typeof renderWorldExtra==='function')renderWorldExtra(c);
   SCR();
-  const lightOn=E.M[0]+E.M[1]+E.M[2]<760||E.night>.02;
+  const lightOn=E.night>.02||Math.min(E.M[0],E.M[1],E.M[2])<250,cutH=Math.min(cv.height,Math.ceil(NEARCUT*DPR)+2);
   if(lightOn){
-    mctx.setTransform(1,0,0,1,0,0);mctx.globalCompositeOperation='copy';mctx.drawImage(cv,0,0);
+    if(cutH>0){mctx.setTransform(1,0,0,1,0,0);mctx.globalCompositeOperation='copy';mctx.drawImage(cv,0,0,cv.width,cutH,0,0,cv.width,cutH);}
     c.globalCompositeOperation='multiply';
     if(E.night>.02){const g=c.createRadialGradient(W*.5,H*1.04,0,W*.5,H*1.04,H*.7);g.addColorStop(0,rgb(mix(E.M,[226,176,128],E.night*.85)));g.addColorStop(.55,rgb(mix(E.M,[150,130,130],E.night*.25)));g.addColorStop(1,rgb(E.M));c.fillStyle=g;}
     else c.fillStyle=rgb(E.M);
     c.fillRect(0,0,W,H);
-    c.globalCompositeOperation='destination-in';c.setTransform(1,0,0,1,0,0);c.drawImage(maskCv,0,0);c.setTransform(DPR,0,0,DPR,0,0);
+    // multiply fills the gaps too, so put back the see-through parts, which are all above the cut (clipped: destination-in would clear the rest)
+    if(cutH>0){c.globalCompositeOperation='destination-in';c.setTransform(1,0,0,1,0,0);c.save();c.beginPath();c.rect(0,0,cv.width,cutH);c.clip();c.drawImage(maskCv,0,0,cv.width,cutH,0,0,cv.width,cutH);c.restore();}
+    c.setTransform(DPR,0,0,DPR,0,0);
   }
   c.globalCompositeOperation='source-atop';
   if(E.wta>.005){c.fillStyle=rgb(E.wtc,E.wta);c.fillRect(0,0,W,H);}
   if(E.golden>.02){const g=c.createLinearGradient(E.sun.x,0,W-E.sun.x,H);g.addColorStop(0,rgb([255,170,90],.16*E.golden));g.addColorStop(1,rgb([255,170,90],0));c.fillStyle=g;c.fillRect(0,0,W,H);}
-  c.globalCompositeOperation='destination-over';c.drawImage(farCv,0,0,W,H);
+  // the far view only shows through above the cut
+  if(cutH>0){const fh=Math.min(H,cutH/DPR);c.globalCompositeOperation='destination-over';c.drawImage(farCv,0,0,farCv.width,fh*farCv.height/H,0,0,W,fh);}
   c.globalCompositeOperation='source-over';
   // glowing things
   const lightsOn=Math.max(sstep(SUNSET-1,SUNSET-.2,S.time),1-sstep(SUNRISE-.3,SUNRISE+.5,S.time));
@@ -6564,7 +6585,6 @@ function render(){
   drawOwlets(c);
   if(S.mouse&&E.night>.15&&inView(S.mouse.x,20*SC)){const m=S.mouse;drawMouse(c,Object.assign({},m,{moon:Math.min(1,E.night*1.2)}));c.fillStyle=`rgba(255,240,210,${.8*E.night})`;c.beginPath();c.arc(m.x+(m.dir||1)*7*SC*1.2,m.y-5*SC*1.2,.9*SC,0,TAU);c.fill();}
   for(const bt of S.bats)drawBat(c,bt);
-  if(false){c.fillStyle=`rgba(255,226,170,${.55*S.owl.alpha})`;for(const e of S.owl.eyes){c.beginPath();c.arc(e.x+.6*SC,e.y-.4*SC,.9*SC,0,TAU);c.fill();}}
   if(S.fox&&S.fox.eye&&S.fox.head<-.3){c.fillStyle='rgba(190,255,200,0.75)';c.beginPath();c.arc(S.fox.eye.x,S.fox.eye.y,1.2*SC,0,TAU);c.fill();}
   SCR();
   if(E.golden>.05&&E.sun.vis>.1){c.globalCompositeOperation='lighter';const sx=E.sun.x,sy=E.sun.y;for(let i=0;i<5;i++){const a=Math.PI*.5+(i-2)*.16+Math.sin(S.T*.05+i)*.03+(sx<W/2?-.35:.35),len=H*1.1;const g=c.createLinearGradient(sx,sy,sx+Math.cos(a)*len,sy+Math.sin(a)*len);g.addColorStop(0,rgb(E.sun.col,.07*E.golden));g.addColorStop(1,rgb(E.sun.col,0));c.fillStyle=g;c.beginPath();c.moveTo(sx,sy);c.lineTo(sx+Math.cos(a-.04)*len,sy+Math.sin(a-.04)*len);c.lineTo(sx+Math.cos(a+.04)*len,sy+Math.sin(a+.04)*len);c.closePath();c.fill();}c.globalCompositeOperation='source-over';}
@@ -6593,6 +6613,7 @@ function render(){
 function refill(k,quiet){
   dockEl.querySelectorAll(`[data-st="${k}"]`).forEach(btn=>{btn.classList.remove('pop');void btn.offsetWidth;btn.classList.add('pop');});
   if(fixUp(k))return;
+  if(k==='tube'||k==='bath'||k==='ground'||k==='suet'||k==='nyjer'||k==='peanut'||k==='table')jobHit(k);
   if(k==='tube'){ST.tube.target=1;for(let i=0;i<26;i++)S.parts.push({t:'pour',x:G.tube.px+rand(-6,6)*SC,y:G.tube.py+rand(-30,10)*SC,vy:rand(0,60)*SC,life:rand(.3,.6)});AU.burst(.6,2600,.7,.06,panOf(G.tube.px));ST.tube.omega+=.4;}
   else if(k==='suet'){ST.suet.level=1;ST.suet.pop=0;AU.burst(.25,1200,.8,.05,panOf(G.suet.px));ST.suet.omega-=.3;}
   else if(k==='table'){addItems(tableCap());AU.burst(.35,1800,.8,.05,panOf(G.table.x));}
@@ -6911,7 +6932,7 @@ function firstNote(s){const r=s.rec;if(!r)return`First noted ${fmtFirst(s.first)
   return`First seen: ${when}, ${clockWords(r.time)}, ${r.place}. ${wxWords(r.wx,r.time)}`;}
 // tapping something identifies it. Only then does it go in the journal.
 function identify(id,o,x,y){
-  let fresh=false;const s=save.seen[id];
+  jobHit('spot',id);let fresh=false;const s=save.seen[id];
   if(!s){save.seen[id]={n:1,first:Date.now(),rec:fieldRec(id,o)};fresh=true;earn(BYID[id]&&BYID[id].rare?20:5,x,y);}
   else if(o&&!o.noted)s.n++;
   if(o)o.noted=true;ybNote(id);if(fresh){ybNew(id);certCheck();}persist();
@@ -6922,7 +6943,7 @@ function identify(id,o,x,y){
 const scrim=$('scrim'),card=$('card'),logS=$('log'),menuS=$('menu'),shopS=$('shop'),plantS=$('plantS');let cardOpen=false,logOpen=false,menuOpen=false,shopOpen=false,cardId=null;
 function syncScrim(){scrim.classList.toggle('on',cardOpen||logOpen||menuOpen||shopOpen||plantOpen||decoOpen||!!famOpen);}
 function showSheet(el,on){el.classList.toggle('open',on);el.setAttribute('aria-hidden',on?'false':'true');}
-function openMenu(){$('menuGift').hidden=!FAM.cfg;$('menuAlbum').hidden=!FAM.cfg||!(ALB.n>0);syncMenu();advMenuSync();menuOpen=true;showSheet(menuS,true);syncScrim();}
+function openMenu(){$('menuGift').hidden=!FAM.cfg;$('menuAlbum').hidden=!FAM.cfg||!(ALB.n>0);syncMenu();advMenuSync();jobsRender();$('menuSnowRow').hidden=!(S.snow>.4&&!decoUV('snowman')&&SEASON==='winter');menuOpen=true;showSheet(menuS,true);syncScrim();}
 function closeMenu(){menuOpen=false;showSheet(menuS,false);syncScrim();}
 function syncMenu(){
   const g=save.mode==='garden';
@@ -7126,7 +7147,7 @@ scrim.onclick=()=>{if(performance.now()-tapGuard<500)return;if(famOpen)closeFam(
 // photo
 let photoBlob=null,photoURL=null,photoCv=null;
 $('camBtn').onclick=()=>{
-  const fl=$('flash');fl.classList.remove('go');void fl.offsetWidth;fl.classList.add('go');AU.burst(.06,3000,1.5,.08,0);
+  jobHit('photo');const fl=$('flash');fl.classList.remove('go');void fl.offsetWidth;fl.classList.add('go');AU.burst(.06,3000,1.5,.08,0);
   const pw=cv.width,ph=cv.height,pad2=Math.round(pw*.045),bot=Math.round(pw*.17);
   const out=document.createElement('canvas');out.width=pw+pad2*2;out.height=ph+pad2+bot;const c=out.getContext('2d');
   c.fillStyle='#f3f1ea';c.fillRect(0,0,out.width,out.height);c.drawImage(cv,pad2,pad2);
@@ -7211,6 +7232,7 @@ function vRows(){const n=village.gardens.length,hi=village.gardens.reduce((m,g)=
 function gardenInfo(g){try{const d=JSON.parse(localStorage.getItem('hedgerow.garden.'+g.id)||'{}');return{n:Object.keys(d.seen||{}).length,p:Object.keys(d.pressed||{}).length};}catch(e){return{n:0,p:0};}}
 function drawVillage(){
   if(villageSane())saveVillage();
+  let FBW=null;try{FBW=flyWeekBest();}catch(e){}
   const cv=$('vCv'),sc=$('vScroll');if(!cv||!sc)return;const vw=innerWidth,vh=innerHeight;
   const hd=$('vHead'),foot=$('vFoot'),top=hd?Math.round(hd.getBoundingClientRect().bottom+6):110,bot=foot&&foot.offsetParent?Math.round(vh-foot.getBoundingClientRect().top+4):6;
   sc.style.top=top+'px';sc.style.bottom=bot+'px';const avH=Math.max(120,vh-top-bot);
@@ -7268,7 +7290,7 @@ function drawVillage(){
       c.strokeStyle=pen;c.lineWidth=1;c.beginPath();c.moveTo(w*.02,-h*.28);c.lineTo(w*.02,h*.05);c.stroke();c.fillStyle='#d8b04a';c.fillRect(w*.02-2*u,-h*.28,4*u,5*u);
       for(let q=0;q<=28;q++){const t=q/28;for(const[px,py]of[[-w/2+t*w,-h/2],[-w/2+t*w,h/2],[-w/2,-h/2+t*h],[w/2,-h/2+t*h]]){c.fillStyle=gr()<.5?'#3f6a3a':'#4d7a42';c.beginPath();c.arc(px,py,1.7*u,0,TAU);c.fill();}}
       c.strokeStyle=pencil;c.lineWidth=.8;c.strokeRect(-w/2,-h/2,w,h);
-      lab.push({x:cx,y:cy+h/2+5*u,t:g.name,b:1,r:g.id===ringHost(),s:inf.n?`${inf.n} species found`+(inf.p?`, ${inf.p} pressed`:''):'Just started'});}
+      lab.push({x:cx,y:cy+h/2+5*u,t:g.name,b:1,r:g.id===ringHost(),f:FBW&&FBW.id===g.id?FBW.b:0,s:inf.n?`${inf.n} species found`+(inf.p?`, ${inf.p} pressed`:''):'Just started'});}
     else{c.fillStyle='rgba(255,252,240,0.25)';c.fillRect(-w/2,-h/2,w,h);c.strokeStyle='rgba(70,66,60,0.5)';c.lineWidth=1.1;c.setLineDash([4,4]);c.strokeRect(-w/2,-h/2,w,h);c.setLineDash([]);
       c.strokeStyle='rgba(39,48,74,0.55)';c.lineWidth=1.6;c.lineCap='round';c.beginPath();c.moveTo(-7*u,0);c.lineTo(7*u,0);c.moveTo(0,-7*u);c.lineTo(0,7*u);c.stroke();
       lab.push({x:cx,y:cy+h/2+5*u,t:'Empty plot',b:0});}
@@ -7299,7 +7321,7 @@ function drawVillage(){
   // garden names
   c.textAlign='center';c.textBaseline='top';const nf=Math.round(Math.min(24,20.5*u)),sf=Math.round(Math.min(17,15.4*u));
   for(const l of lab){if(l.b){c.fillStyle=pen;c.font=`700 ${nf}px ${HAND}`;let nm=l.t;while(c.measureText(nm).width>mw*.42&&nm.length>3)nm=nm.slice(0,-2)+'…';c.fillText(nm,l.x,l.y);
-      c.fillStyle='rgba(80,76,68,0.95)';c.font=`400 ${sf}px ${HAND}`;c.fillText(l.s,l.x,l.y+nf+1);if(l.r){c.fillStyle='#b0402e';c.font=`700 ${sf}px ${HAND}`;c.fillText('The village robin is here today',l.x,l.y+nf+sf+3);}}
+      c.fillStyle='rgba(80,76,68,0.95)';c.font=`400 ${sf}px ${HAND}`;c.fillText(l.s,l.x,l.y+nf+1);if(l.r||l.f){c.fillStyle=l.r?'#b0402e':'#6a3f9a';c.font=`700 ${sf}px ${HAND}`;c.fillText(l.r&&l.f?`Robin here today, best flier (${l.f})`:l.r?'The village robin is here today':`Best fairy flier this week: ${l.f}`,l.x,l.y+nf+sf+3);}}
     else{c.fillStyle='rgba(80,76,68,0.85)';c.font=`400 ${Math.round(Math.min(18,16.5*u))}px ${HAND}`;c.fillText(l.t,l.x,l.y);}}
   // place names, road names and a compass
   c.textAlign='left';c.textBaseline='alphabetic';c.fillStyle='rgba(39,48,74,0.8)';c.font=`400 ${Math.round(Math.min(21,17.5*u))}px ${HAND}`;
@@ -7371,6 +7393,7 @@ let last=performance.now(),uiT=0,saveT=0,lastIn=performance.now();
 for(const t of['pointerdown','pointermove','keydown','wheel'])window.addEventListener(t,()=>{lastIn=performance.now();},{passive:true,capture:true});
 function frameGap(now){
   if(ACT.on||logOpen||FLY.on)return 1/15;
+  if(shopOpen||decoOpen||menuOpen||famOpen)return 1/20;
   if(drag.id!==null||potLift||MAG.on||Math.abs(camT-cam)>.4||S.can||S.vcan||now-lastIn<2500)return 0;
   return now-lastIn>45000?1/20:1/30;}
 function frame(now){
@@ -7380,11 +7403,11 @@ function frame(now){
   let dt=(now-last)/1000;last=now;if(!(dt>0))dt=.016;if(dt>.1)dt=.1;
   if(!(drag.id!==null&&drag.moved)){const d=camT-cam;cam=Math.abs(d)<.4?camT:cam+d*Math.min(1,dt*7.5);}
   updateNav(false);
-  // while Fairy flight is open the garden is hidden behind it: its clock and visitors carry on, but it isn't redrawn, which left the flight stuttering
-  const flying=FLY.on;
-  try{update(dt);if(flying)E=computeEnv();else render();}catch(e){// the game carries on; each different fault goes once to the keeper's Problems list
+  // while Fairy flight or an activity is open the garden is hidden behind it: its clock and visitors carry on, but it isn't redrawn, which left them stuttering
+  const flying=FLY.on,hidden=flying||ACT.on;
+  try{update(dt);if(hidden)E=computeEnv();else render();}catch(e){// the game carries on; each different fault goes once to the keeper's Problems list
     const k=String(e&&e.message||e);frame.err=frame.err||new Set();if(!frame.err.has(k)&&frame.err.size<10){frame.err.add(k);console.error(e);errAdd(k,'game loop',e&&e.stack);}}
-  uiT+=dt;if(uiT>.25&&!flying){uiT=0;updateHud();}
+  uiT+=dt;if(uiT>.25&&!hidden){uiT=0;updateHud();}
   saveT+=dt;if(saveT>6&&!(flying&&FLY.st==='fly')){saveT=0;persist();}
 }
 updateHud();requestAnimationFrame(frame);
@@ -7977,7 +8000,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden){S.nwHid=Da
   if(nwSeasonOn()){fairStart();updateHud();}const n=camOvernight();if(n)toast('Trail camera',`It took ${n} pictures in the night. Tap the camera on the oak`);persist();});
 
 /* ---------- glue: called from the main loop, taps, drawing and saves */
-function nwUpdate(dt){p26Update(dt);S.dkT=(S.dkT||0)+dt;if(S.dkT>30){S.dkT=0;S.dk=null;}if(CURG&&!document.hidden){S.seenT=(S.seenT||0)+dt;if(S.seenT>4){S.seenT=0;save.seenAt=Date.now();}}updRing(dt);updMigSky(dt);updShore(dt);shoreMag(dt);updSleigh(dt);updBall(dt);updFairy(dt);updProps(dt);updStars(dt);updFireworks(dt);S.lwT=(S.lwT||0)+dt;if(S.lwT>8){S.lwT=0;liveWxFetch();liveWxApply();}if(S.fairy&&S.fairy.a>.5)S.fairyWas=1;if(S.fairyWas&&E.night<.25){S.fairyWas=0;fairyGift();}if(S.camFlash>0)S.camFlash=Math.max(0,S.camFlash-dt*2.5);}
+function nwUpdate(dt){p26Update(dt);S.dkT=(S.dkT||0)+dt;if(S.dkT>30){S.dkT=0;S.dk=null;}if(CURG&&!document.hidden){S.seenT=(S.seenT||0)+dt;if(S.seenT>4){S.seenT=0;save.seenAt=Date.now();}}updRing(dt);updMigSky(dt);updShore(dt);shoreMag(dt);updSleigh(dt);updBall(dt);updFairy(dt);updProps(dt);updStars(dt);updFireworks(dt);updP30(dt);S.lwT=(S.lwT||0)+dt;if(S.lwT>8){S.lwT=0;liveWxFetch();liveWxApply();}if(S.fairy&&S.fairy.a>.5)S.fairyWas=1;if(S.fairyWas&&E.night<.25){S.fairyWas=0;fairyGift();}if(S.camFlash>0)S.camFlash=Math.max(0,S.camFlash-dt*2.5);}
 function nwTap(x,y){return p26Tap(x,y)||starTap(x,y)||glowTap(x,y)||fdoorTap(x,y)||eggTap(x,y)||bdayTap(x,y)||letterTap(x,y)||parcelTap(x,y)||advTap(x,y)||camTap(x,y)||migTap(x,y)||shoreTap(x,y);}
 function nwItems(items,c){p26Items(items,c);items.push({y:Y(.785),f:()=>drawTrailCam(c)});items.push({y:Y(.782),f:()=>drawFdoor(c)});calItems(items,c);if(SH.k)items.push({y:SH.b-.5,f:()=>drawAdvBoard(c)});if(S.parcel)items.push({y:lerp(L.gTop,L.gBot,S.parcel.v),f:()=>drawParcelLawn(c)});}
 function nwFar(c,V0,V1){drawShore(c,V0,V1);}
@@ -8485,7 +8508,8 @@ function flyBottom(k,yb){const F=FLY,u=F.u,gy=F.gy,lit=1;
   const id=k.slice(2),bx=FBOX[id],kk=u*.9,iw=bx[0]*kk,ih=bx[1]*kk,sw=clamp(iw*1.1,22*u,40*u),fy=yb+ih,T=S.T;
   const D={hotel:c=>drawBugHotel(c,0,fy,kk),hive:c=>drawHive(c,0,fy,kk),scope:c=>drawScope(c,0,fy,kk),toadhouse:c=>drawToadHouse(c,0,fy,kk,lit,0,T),staddle:c=>drawStaddle(c,0,fy,kk),mushlights:c=>drawMushLights(c,0,fy,kk,lit,T),
     mushlog:c=>drawMushLog(c,0,fy,kk,mlogReady()),logs:c=>drawLogPile(c,0,fy,kk),wild:c=>drawMeadow(c,0,fy,kk,S.T),toadring:c=>drawToadRing(c,0,fy-3*u,kk),xtree:c=>drawXtree(c,0,fy,kk),pumpkins:c=>drawPumpkins(c,0,fy,kk),
-    bucket:c=>drawBucket(c,0,fy,kk),deckchair:c=>drawDeckchair(c,0,fy,kk),pinwheel:c=>drawPinwheel(c,0,fy,kk),scarecrow:c=>drawScarecrow(c,0,fy,kk)};
+    bucket:c=>drawBucket(c,0,fy,kk),deckchair:c=>drawDeckchair(c,0,fy,kk),pinwheel:c=>drawPinwheel(c,0,fy,kk),scarecrow:c=>drawScarecrow(c,0,fy,kk),
+    snowman:c=>{const q=decoUV('snowman');drawSnowman(c,0,fy,kk,{hat:q?q.hat:1,sc:q?q.sc:0,m:0});}};
   const gl=id==='toadhouse'?[[-7.8*kk,fy-16.5*kk,'255,200,110'],[7.4*kk,fy-19*kk,'255,200,110']]:id==='mushlights'?MLP.map(q=>[q.x*kk,fy-(q.h+q.r*.4)*kk,mlCol(q.ci,S.T).map(v=>v|0).join(',')]):id==='pumpkins'?[[0,fy-8*kk,'255,170,70']]:id==='xtree'?[[0,fy-57*kk,'255,220,120']]:null;
   return{w:Math.max(iw,sw/2),d:c=>{flyStump(c,fy,FLY.gy,sw,u);(D[id]||D.logs)(c);},r:[R4(-iw*.85,yb+ih*.15,iw*.85,fy),R4(-sw/2,fy,sw/2,gy)],p:id==='staddle'?[2*u,yb+.5*u]:null,g:gl};}
 // above the gap, hanging from the oak's bough. yt is the bottom of it
@@ -8571,7 +8595,7 @@ function flyFrame(dt){const F=FLY,u=F.u;F.t+=dt;F.flapT=Math.max(0,F.flapT-dt);
   if(F.fx.length>120)F.fx.splice(0,F.fx.length-120);}
 function flyOver(){const F=FLY,h=flyS();F.st='over';F.st0=F.t;h.games=(h.games|0)+1;if(F.score>h.best){h.best=F.score;h.bestAt=Date.now();F.newBest=F.best0>0||F.score>=5;}h.wk.b=Math.max(h.wk.b|0,F.score);
   if(save.mode==='garden'&&F.score>=10){const n=Math.min(Math.floor(F.score/10),FLY_DAY-h.day.n);if(n>0){h.day.n+=n;F.acorns+=n;earn(n);}}
-  flyPay();stOf();persist();if(F.newBest)for(let j=0;j<5;j++)setTimeout(()=>flyBell(5+j,.045),j*110);
+  if(F.score>=5)jobHit('fly');flyPay();stOf();persist();if(F.newBest)for(let j=0;j<5;j++)setTimeout(()=>flyBell(5+j,.045),j*110);
   F.hs={best:h.best,dayN:h.day.n};$('flyGo').hidden=false;const B=F.board=flyBoard(),top=B[0];$('flySub').textContent=top&&!top.me&&top.best>F.score?`The village best is ${top.best}, by ${top.name}.`:F.newBest?'A new best!':'Tap Fly again, or the garden, to have another go.';}
 // the Moon as it is tonight, with its glow: made once and kept, as it doesn't change during a flight
 function flyMoon(){const F=FLY,u=F.u,r=F.r,mr=13*u,R=mr*3.2,m=F.moon||{ill:1,ang:0},key=[r,u,m.ill,m.ang].join('|');if(F.mk===key&&F.mcv)return F.mcv;
@@ -8661,6 +8685,7 @@ $('flyGo').onclick=()=>{flyStart(false);if(!FLY.on&&!$('flyS').hidden)flyRun();}
 addEventListener('resize',()=>{if(!FLY.on)return;clearTimeout(FLY.rsT);FLY.rsT=setTimeout(()=>{if(!FLY.on||Math.abs(($('flyCv').clientWidth||0)-FLY.w)<2)return;flySize();flyStart(false);},250);});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&FLY.on){if(FLY.st==='fly'){FLY.st='fall';FLY.st0=FLY.t;}flyPay();persist();}});
 $('menuFly').onclick=()=>{closeMenu();openFly('menu');};
+$('menuSnow').onclick=()=>{closeMenu();setTimeout(buildSnowman,350);};
 // two phones playing the same garden: keep the better score
 function p26Merge(into,from){const a=from.fly;if(!a||typeof a!=='object'||!(a.best>0))return false;const b=into.fly&&typeof into.fly==='object'?into.fly:null;
   if(!b){into.fly=JSON.parse(JSON.stringify(a));return true;}if((a.best|0)>(b.best|0)){b.best=a.best|0;b.bestAt=a.bestAt;return true;}return false;}
@@ -8772,6 +8797,113 @@ function drawWreathS(c,g,id){g=g||shedGeo();const k=g.k,x=(g.d0+g.d1)/2,y=g.dt+1
   // the bow at the bottom, in the ribbon colour set above
   c.beginPath();c.moveTo(x,y+r);c.lineTo(x-3.4*k,y+r-2*k);c.lineTo(x-3.4*k,y+r+2*k);c.closePath();c.moveTo(x,y+r);c.lineTo(x+3.4*k,y+r-2*k);c.lineTo(x+3.4*k,y+r+2*k);c.closePath();c.fill();
   c.fillRect(x-1.4*k,y+r,1*k,4*k);c.fillRect(x+.4*k,y+r,1*k,4*k);}
+/* ================================================================
+   Phase 2.30: little jobs, snowmen, New Year's Eve, Old Leigh lit for Christmas, and the week's best flier
+   ================================================================ */
+/* ---------- little jobs: three small things to do each day, one from each list: something to look after, something to spot and something to do.
+   Done in any order. In Grow a garden 5 acorns each and 10 more for all three; in Free play a gold star for the day. They change at midnight */
+const JOBS={
+ tube:{c:'care',t:'Fill up the seed feeder',ok:()=>true},
+ bath:{c:'care',t:'Fresh water in the birdbath',ok:()=>true},
+ ground:{c:'care',t:'Scatter seed on the lawn',ok:()=>true},
+ suet:{c:'care',t:'Put out new suet',ok:()=>owned('suet')},
+ nyjer:{c:'care',t:'Fill the nyjer feeder',ok:()=>owned('nyjer')},
+ peanut:{c:'care',t:'Fill the peanut feeder',ok:()=>owned('peanut')},
+ table:{c:'care',t:'Put food out on the bird table',ok:()=>owned('table')},
+ water:{c:'care',t:'Water the flower bed',ok:()=>SEASON!=='winter'&&bedArr().some(Boolean)},
+ fish:{c:'care',t:'Feed the fish in the pond',ok:()=>(save.fish||[]).length>0&&SEASON!=='winter'},
+ cake:{c:'care',t:'Make a bird cake and hang it up',ok:()=>SEASON==='winter'&&!(cakeUp()&&save.cake&&save.cake.level>.3)},
+ spot:{c:'spot',t:j=>`Spot a ${(BYID[j.id]||{name:'bird'}).name.toLowerCase()} and tap it`,ok:()=>true},
+ plant:{c:'do',t:'Plant something new',ok:()=>(save.mode!=='garden'||(save.acorns||0)>=8||Object.keys(save.packets||{}).length>0)&&(bedArr().some((p,i)=>!p&&plotOpen(i))||vegArr().some((p,i)=>!p&&i<vegPlots()))},
+ bug:{c:'do',t:'Find a minibeast on a bug hunt',ok:()=>SEASON!=='winter'},
+ dip:{c:'do',t:'Find something pond dipping',ok:()=>SEASON!=='winter'},
+ photo:{c:'do',t:'Take a photo of the garden',ok:()=>true},
+ fly:{c:'do',t:'Fly the fairy past 5 things',ok:()=>true},
+ snowman:{c:'do',t:'Build a snowman',ok:()=>S.snow>.4&&!decoUV('snowman')}};
+// birds anyone can see on an ordinary day, in the right season
+const JOB_SPOT=['robin','blackbird','bluetit','greattit','sparrow','starling','dunnock','woodpigeon','magpie','chaffinch','collareddove','wren'];
+const jobDay=()=>nwKey();
+function jobsToday(){let J=save.jobs;const d=jobDay();if(J&&typeof J==='object'&&J.d===d&&Array.isArray(J.list))return J;
+  const old=J&&typeof J==='object'?J:{},R=mulberry32(((hashStr((CURG?CURG.id:'g')+'|'+d))>>>0)||7),pick1=L=>L[(R()*L.length)|0];
+  const list=[];for(const cat of['care','spot','do']){const L=Object.keys(JOBS).filter(k=>JOBS[k].c===cat&&JOBS[k].ok());if(!L.length)continue;const k=pick1(L),j={k,done:0};
+    if(k==='spot'){const sp=JOB_SPOT.filter(id=>BYID[id]&&(!BYID[id].seasons||BYID[id].seasons.includes(SEASON)));j.id=pick1(sp.length?sp:['robin']);}list.push(j);}
+  J=save.jobs={d,list,all:old.all|0,stars:old.stars|0,paid:0};return J;}
+const hashStr=s=>{let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return h>>>0;};
+const jobText=j=>{const J=JOBS[j.k];return J?typeof J.t==='function'?J.t(j):J.t:'';};
+function jobHit(k,id){if(!started||!CURG)return;let J;try{J=jobsToday();}catch(e){return;}
+  const j=J.list.find(q=>!q.done&&q.k===k&&(k!=='spot'||q.id===id));if(!j)return;j.done=1;const g=save.mode==='garden';
+  if(g)earn(5);setTimeout(()=>chimeSound(0,.03,3),200);toast('Little job done',jobText(j)+(g?'. Here are 5 acorns':'. Well done!'));
+  if(J.list.every(q=>q.done)&&!J.paid){J.paid=1;J.all=(J.all|0)+1;if(g)earn(10);
+    setTimeout(()=>{for(let i=0;i<5;i++)setTimeout(()=>chimeSound(0,.035,2),i*120);toast('Little jobs',`All three done today!${g?' Here are 10 more acorns.':' A gold star for the day.'} That’s ${J.all} day${J.all===1?'':'s'} so far`);},900);}
+  if(menuOpen)jobsRender();persist();}
+function jobsRender(){const L=$('jobsList');if(!L||!started)return;let J;try{J=jobsToday();}catch(e){return;}L.innerHTML='';
+  for(const j of J.list){const li=document.createElement('li');if(j.done)li.className='done';const i=document.createElement('i');i.textContent=j.done?'✓':'';i.setAttribute('aria-hidden','true');li.appendChild(i);
+    const t=document.createElement('span');t.textContent=jobText(j);li.appendChild(t);li.setAttribute('aria-label',jobText(j)+(j.done?', done':', not done yet'));L.appendChild(li);}
+  const n=J.list.filter(q=>q.done).length,g=save.mode==='garden';
+  $('jobsNote').textContent=(n===J.list.length?'All done for today. New jobs tomorrow.':g?'5 acorns for each, and 10 more for all three.':'Do all three for a gold star.')+(J.all?` Gold stars so far: ${J.all}.`:'');}
+/* ---------- snowmen: when snow lies on the lawn, build one from the menu. Tap him for a new hat; press and hold to move him.
+   When the snow goes he slowly melts away. A robin drops by now and then, and he turns up in Fairy flight too */
+DMOVE.push('snowman');DBOX.snowman=[17,60];FBOX.snowman=[17,60];
+const SM_SCARF=['#c8302a','#2f6ea5','#3f8a4a','#d8a82a','#8a4ab0'],SM_HAT=['none','top hat','woolly hat','flowerpot'];
+function buildSnowman(){if(decoUV('snowman')){toast('Snowman','He’s out on the lawn already. Tap him to give him a new hat');return;}
+  if(S.snow<.4){toast('Snowman','There isn’t enough snow on the lawn. Wait for a proper snowfall');return;}
+  decoPlace('snowman');const q=decoS().snowman;if(!q)return;Object.assign(q,{b:Date.now(),hat:1+(Math.random()*3|0),sc:(Math.random()*SM_SCARF.length)|0,m:0});S.smGrow=0;
+  for(let i=0;i<5;i++)setTimeout(()=>AU.burst(.22,500+i*90,.6,.06,0),i*220);toast('Snowman','Rolled, stacked and finished off with a carrot. Tap him to change his hat');jobHit('snowman');persist();}
+function snowmanTap(x,y){const q=decoUV('snowman');if(!q)return false;const p=decoXY('snowman'),k=decoK('snowman');
+  if(smRobin()&&Math.hypot(x-p.x,y-(p.y-smTop(q,k)-4*k))<14*k){identify('robin',{place:'on the snowman’s '+(q.hat===0?'head':SM_HAT[q.hat])},x,y);return true;}
+  q.hat=((q.hat|0)+1)%SM_HAT.length;AU.burst(.12,1300,1,.04,panOf(x));
+  toast('Snowman',q.m>.4?'He’s melting! Better enjoy him while he lasts':q.hat===0?'No hat. Just a bit of snow on top':`A ${SM_HAT[q.hat]}. Very smart`);persist();return true;}
+// the top of his head (or hat) above his feet, for the robin
+const smTop=(q,k)=>{const m=q.m||0,s=k*(1-.35*m),sq=1-.3*m,R1=16*s,R2=11*s,head=R1*sq*1.85+R2*sq*.9+R2*sq*.82;return head+(q.hat===1?13*s:q.hat===2?9.5*s:q.hat===3?10*s:R2*sq*.18);};
+// a robin perches on him now and then by day, as robins do
+const smRobin=()=>{const q=decoUV('snowman');return !!q&&(q.m||0)<.5&&E&&E.night<.3&&Math.sin(S.T*.045+(q.b||0)%100)>.5;};
+function drawSnowman(c,x,y,k,q){const m=Math.min(1,(q&&q.m)||0),g=S.smGrow===undefined?1:S.smGrow,s=k*(1-.35*m),sq=1-.3*m;c.save();c.translate(x,y);
+  c.fillStyle='rgba(30,40,60,0.18)';ell(c,0,1*k,22*k*(1+.4*m),4*k,0);c.fill();
+  const ball=(cy,r)=>{const gr=c.createRadialGradient(-r*.35,cy-r*.35,r*.1,0,cy,r);gr.addColorStop(0,'#ffffff');gr.addColorStop(.7,'#eef2f6');gr.addColorStop(1,'#c9d3de');c.fillStyle=gr;ell(c,0,cy,r*(1+.25*m),r*sq,0);c.fill();};
+  const R1=16*s*Math.min(1,g*1.6),R2=11*s*clamp(g*1.6-.6,0,1),by=-R1*sq,hy=by-R1*sq*.85-R2*sq*.9;
+  ball(by,R1);if(g>.4)ball(hy,R2);
+  if(g>.9){const a=(1-m*.6);c.globalAlpha=a;
+    // coal buttons and eyes, a carrot nose, twig arms
+    c.fillStyle='#22262a';for(let i=0;i<3;i++){c.beginPath();c.arc(0,by-R1*.45+i*R1*.38,1.4*s,0,TAU);c.fill();}
+    c.beginPath();c.arc(-3.6*s,hy-2*s,1.3*s,0,TAU);c.arc(3.6*s,hy-2*s,1.3*s,0,TAU);c.fill();
+    c.fillStyle='#e8822a';c.beginPath();c.moveTo(0,hy+.4*s);c.lineTo(9*s,hy+2*s);c.lineTo(0,hy+2.6*s);c.closePath();c.fill();
+    c.strokeStyle='#5a3f28';c.lineWidth=1.3*k;c.lineCap='round';c.beginPath();for(const d of[-1,1]){const ax=d*R1*.8,ay=by-R1*.35;c.moveTo(ax,ay);c.lineTo(ax+d*15*s,ay-9*s+m*8*k);c.moveTo(ax+d*10*s,ay-6*s+m*5*k);c.lineTo(ax+d*13*s,ay-12*s+m*5*k);}c.stroke();
+    // a scarf, its ends hanging down
+    const sc=SM_SCARF[(q&&q.sc)|0]||SM_SCARF[0],ny=by-R1*sq*.85;c.fillStyle=sc;rr(c,-R2*1.02,ny-2.4*s,R2*2.04,4.8*s,2.2*s);c.fill();c.fillRect(R2*.25,ny,3.6*s,10*s);
+    c.fillStyle='rgba(255,255,255,0.35)';for(let i=0;i<3;i++)c.fillRect(R2*.25,ny+3*s+i*2.6*s,3.6*s,.9*s);
+    // the hat
+    const ht=(q&&q.hat)|0,hy0=hy-R2*sq*.82;
+    if(ht===1){c.fillStyle='#1e2226';c.fillRect(-9*s,hy0-1.6*s,18*s,2.6*s);c.fillRect(-6*s,hy0-13*s,12*s,12*s);c.fillStyle='#a8302a';c.fillRect(-6*s,hy0-4*s,12*s,2*s);}
+    else if(ht===2){c.fillStyle=sc;c.beginPath();c.moveTo(-8.5*s,hy0+1*s);c.quadraticCurveTo(-8*s,hy0-8*s,0,hy0-8.5*s);c.quadraticCurveTo(8*s,hy0-8*s,8.5*s,hy0+1*s);c.closePath();c.fill();
+      c.fillStyle='rgba(255,255,255,0.85)';rr(c,-9*s,hy0-1*s,18*s,3*s,1.4*s);c.fill();c.beginPath();c.arc(0,hy0-9.5*s,2.8*s,0,TAU);c.fill();}
+    else if(ht===3){c.fillStyle='#b4633c';c.beginPath();c.moveTo(-8*s,hy0);c.lineTo(8*s,hy0);c.lineTo(5.6*s,hy0-10*s);c.lineTo(-5.6*s,hy0-10*s);c.closePath();c.fill();c.fillStyle='#d08458';c.fillRect(-8.6*s,hy0-2.4*s,17.2*s,2.6*s);}
+    c.globalAlpha=1;}
+  // melting: a puddle spreading at his feet
+  if(m>.05){c.fillStyle=`rgba(170,195,215,${(.35*m).toFixed(3)})`;ell(c,0,1*k,24*k*(.6+m),5*k*(.6+m),0);c.fill();}
+  c.restore();
+  if(smRobin()&&g>=1)homeBird(c,'robin',x+1*k,y-smTop(q,k),48*k,Math.sin(S.T*.3)>0?1:-1);}
+function updSnowman(dt){if(S.smGrow!==undefined&&S.smGrow<1)S.smGrow=Math.min(1,S.smGrow+dt/1.6);const q=decoUV('snowman');
+  if(!q){if(S.snow>.5&&started&&!S.smTip&&save.smTip!==nwKey()&&CURG){S.smTip=1;save.smTip=nwKey();setTimeout(()=>{if(!decoUV('snowman')&&S.snow>.4)toast('Snow','Snow’s lying on the lawn. You could build a snowman: it’s in the menu');},2500);}return;}
+  if(SEASON!=='winter'){delete decoS().snowman;return;}
+  const was=q.m||0;if(S.snow<.25)q.m=Math.min(1,was+dt/240);else if(S.snow>.5)q.m=Math.max(0,was-dt/600);
+  if(q.m>=1){delete decoS().snowman;toast('Snowman','The snowman has melted away. Just a carrot, two pebbles and a scarf left on the lawn');persist();}}
+/* ---------- New Year's Eve: fireworks over the estuary all evening on the 31st, and a big show as the year turns (real time, after dark in the garden) */
+const nyeOn=()=>{const d=nwNow(),mo=d.getMonth(),dt=d.getDate();return (mo===11&&dt===31)||(mo===0&&dt===1&&d.getHours()<2);};
+const nyeMidnight=()=>{const d=nwNow();return (d.getMonth()===11&&d.getDate()===31&&d.getHours()===23&&d.getMinutes()>=58)||(d.getMonth()===0&&d.getDate()===1&&d.getHours()===0&&d.getMinutes()<20);};
+function nyeCheck(){if(!started||!CURG)return;const d=nwNow();if(!(d.getMonth()===0&&d.getDate()===1&&d.getHours()<20))return;const y=d.getFullYear();if(save.nyY===y)return;save.nyY=y;
+  setTimeout(()=>{toast('Happy New Year',`Happy New Year from the garden! Welcome to ${y}.`+(save.mode==='garden'?' Here are 20 acorns to start the year':''));if(save.mode==='garden')earn(20);for(let i=0;i<6;i++)setTimeout(()=>chimeSound(0,.035,3),i*150);persist();},2200);}
+/* ---------- Old Leigh lit up for Christmas: strings of coloured lights under the eaves of the cottages and pubs, and a tree on Bell Wharf, through December */
+const XLC=['255,96,86','96,220,124','112,164,255','255,212,96'];
+function oldLeighLights(c,b,x,yb,w,h,lightsA,T){if(!nwDec()||lightsA<=.01||b.kind==='quay')return;const ey=yb-h-.2*SC,n=Math.max(2,Math.round(w/(1.7*SC))),o=(b.x*97)|0;
+  for(let i=0;i<=n;i++){const tw=.55+.45*Math.sin(T*2.3+i*1.9+o);c.fillStyle=`rgba(${XLC[(i+o)%4]},${(lightsA*tw).toFixed(3)})`;c.fillRect(x+w*i/n-.5,ey+Math.sin(i/n*Math.PI)*.5*SC,1.1,1.1);}}
+function oldLeighTree(c,yb,lightsA,T,fc){if(!nwDec())return;const q=OLD.find(b=>b.kind==='quay');if(!q)return;const x=q.x*W+q.w*SC*.5,y=yb-q.h*SC,hh=6*SC;
+  c.fillStyle=fc('#24402a',.2);c.beginPath();c.moveTo(x-2.6*SC,y);c.lineTo(x,y-hh);c.lineTo(x+2.6*SC,y);c.closePath();c.fill();
+  if(lightsA>.01){for(let i=0;i<7;i++){const t=(i+.5)/7,px=x+(hash(i*2.7)-.5)*5*SC*(1-t*.8),py=y-hh*t*.9,tw=.5+.5*Math.sin(T*3+i*2.1);c.fillStyle=`rgba(${XLC[i%4]},${(lightsA*tw).toFixed(3)})`;c.fillRect(px-.5,py,1.1,1.1);}
+    c.fillStyle=`rgba(255,230,140,${lightsA})`;c.fillRect(x-.8,y-hh-1.2,1.6,1.6);}}
+/* ---------- the week's best flier in Fairy flight gets a little fairy over their plot on the village map */
+function flyWeekBest(){const wk=flyWeek();let best=null;for(const g of village.gardens){const sv=CURG&&g.id===CURG.id?save:slotGet(g.id),h=sv&&sv.fly;if(!h||!h.wk||h.wk.w!==wk)continue;const b=h.wk.b|0;if(b>=5&&(!best||b>best.b))best={id:g.id,b};}return best;}
+/* ---------- glue */
+function updP30(dt){updSnowman(dt);if(!save.jobsTold&&started&&CURG&&S.T>14){save.jobsTold=1;toast('Something new','Little jobs! Three small things to do in the garden each day. They’re at the top of the menu');persist();}if((S.p30T=(S.p30T||0)+dt)>20){S.p30T=0;nyeCheck();}}
 // small hook for testing in a desktop browser console
 window.HEDGEROW={p26:p26Test(),newGarden:(name,mode)=>{vNewSpot=freeSpot();$('gName').value=name;vMode=mode||'garden';createGarden();},village:()=>village,vmap:()=>VMAP,merge:famMerge,pond:{feed:()=>feedFish(),fish:()=>FR.length,ducks:()=>{S.duckCool=0;S.ducks=null;for(let i=0;i<400&&!S.ducks;i++)updPondLife(.5);return !!S.ducks;},heron:()=>{save.fish=save.fish&&save.fish.length?save.fish:['goldfish'];S.heronCool=0;for(let i=0;i<400&&!S.heron;i++)updPondLife(.5);return !!S.heron;},
   slug:()=>{const B=vegArr();if(!B.some(Boolean))B[0]=newVeg('lettuce',.5);S.slugs=S.slugs||[];S.slugs.push({kind:Math.random()<.5?'snail':'slug',x:VG.x0+20*SC,y:VG.yf+4*SC,i:B.findIndex(Boolean),dir:1,t:0,state:'crawl'});return S.slugs.length;},

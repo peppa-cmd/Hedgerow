@@ -46,7 +46,17 @@ Hedgerow is a calm garden on the cliffs above Old Leigh. You look after the feed
 - **Snow.** It snows more often in winter and lies longer, and the hills, fields and rooftops of Leigh turn white with the garden.
 - **Rainbows.** A new weather, sunny showers, brings a rainbow over the estuary when the sun is low.
 
-## Phase 2.29: Fairy flight runs smoothly (this release)
+## Phase 2.30: little jobs, snowmen, and the turn of the year (this release)
+
+- **Little jobs.** Three small things to do each day, at the top of the menu: one to look after the garden (fill a feeder, fresh water in the birdbath, scatter seed, water the bed, feed the fish, a bird cake in winter), one bird to spot and tap (from the everyday garden birds of the season), and one thing to do (plant something, a bug hunt, pond dipping, a photo, Fairy flight past five things, a snowman when there's snow). Only jobs the garden can do are picked: no nyjer feeder job without the nyjer feeder. In Grow a garden each is worth 5 acorns, with 10 more for all three; in Free play, all three earn a gold star, and the menu counts them up. New jobs at midnight, different for each garden.
+- **Snowmen.** When snow lies on the lawn, Build a snowman appears in the menu, and a note says so the first time each day. He comes with a carrot, coal eyes and buttons, twig arms, a scarf in one of five colours and a hat. Tap him to change it: a top hat, a woolly hat with a bobble, a flowerpot, or no hat at all. Press and hold to move him. By day a robin perches on his hat now and then (tap it to count it). When the snow goes he slowly melts, slumping into a puddle, until just a carrot, two pebbles and a scarf are left; fresh snow tops him up. He's in Fairy flight too, up on a stump.
+- **New Year's Eve.** Fireworks over the estuary all evening on the 31st, as on Bonfire Night, and a much bigger show for the twenty minutes around midnight. On New Year's Day the garden wishes you a happy new year, with 20 acorns in Grow a garden.
+- **Old Leigh lit up for Christmas.** Through December, strings of coloured lights twinkle under the eaves of the cottages and pubs along the shore, and a little Christmas tree stands on Bell Wharf.
+- **The week's best flier.** The village map names the garden with the best Fairy flight score this week, under its plot, like the village robin.
+- **Kinder to batteries and quicker to answer.** Bug hunts, pond dipping and planting hide the garden, so it no longer redraws behind them (as Fairy flight already doesn't). Behind the shop, the shed, the menu and the family sheet the garden runs at 20 frames a second, so the frosted glass isn't worked out again sixty times a second while you scroll. The light over the garden is skipped in the brightest part of the day, when it would change less than 2 percent, which halves the work of a midday frame, and at other times the light's fix-up and the far view are only worked out above the line where the garden is solid.
+- **A full check.** Every line looked over for mistakes, and every family garden played through simulated days and seasons with thousands of random taps, presses and swipes, every menu, the shop, the journal, the trail camera, the advent calendar, Fairy flight, the new jobs and snowmen, and New Year's Eve, on the smallest iPhone, an ordinary one and an iPad. Nothing went wrong.
+
+## Phase 2.29: Fairy flight runs smoothly (shipped)
 
 - **No more stutter.** While Fairy flight was open, the whole garden behind it kept redrawing fifteen times a second, hidden under the dark card, and each of those took five or six times as long as a whole frame of the flight. Now the garden's clock and visitors carry on, but it isn't redrawn until the flight closes.
 - **She flies the same on every phone.** Her flight is worked out in fixed steps of 1/120 of a second whatever the screen manages, so a slow moment can't change how high a flutter takes her.
@@ -282,11 +292,11 @@ A full code check and stress test: every family garden played through simulated 
 - **More homes.** An open-fronted box for robins, a sparrow terrace and a house martin cup.
 - **More to grow and feed.** Honeysuckle up the shed for moths, a ground-feeding tray, and a squirrel-proof cage around the seed feeder.
 - **The year book, part two.** Notes on each season with your best photos and last dates. (The year list, firsts and broods shipped in 2.18.)
-- **Old Leigh comes alive.** Boats go out on the high tide and come back with the catch. The train runs to a timetable. There are Christmas lights in winter and a regatta in summer.
+- **Old Leigh comes alive.** Boats go out on the high tide and come back with the catch. The train runs to a timetable. (Christmas lights shipped in 2.30, the regatta in 2.13.)
 
 ## Phase 4: polish and sharing
 
 - Smooth save and restore across devices, with an export code you can copy.
-- Gentle daily goals, such as "see a goldfinch" or "fill the bath", with small rewards.
+- Gentle daily goals, such as "see a goldfinch" or "fill the bath", with small rewards. (Shipped as Little jobs in 2.30.)
 - Accessibility pass: larger text option, reduced motion, VoiceOver labels for every creature.
 - A quiet mode for falling asleep: night only, soft sounds, no notifications.
