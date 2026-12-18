@@ -46,7 +46,17 @@ Hedgerow is a calm garden on the cliffs above Old Leigh. You look after the feed
 - **Snow.** It snows more often in winter and lies longer, and the hills, fields and rooftops of Leigh turn white with the garden.
 - **Rainbows.** A new weather, sunny showers, brings a rainbow over the estuary when the sun is low.
 
-## Phase 2.28: the fairy talks, a quieter fox, chimes on the shed (this release)
+## Phase 2.29: Fairy flight runs smoothly (this release)
+
+- **No more stutter.** While Fairy flight was open, the whole garden behind it kept redrawing fifteen times a second, hidden under the dark card, and each of those took five or six times as long as a whole frame of the flight. Now the garden's clock and visitors carry on, but it isn't redrawn until the flight closes.
+- **She flies the same on every phone.** Her flight is worked out in fixed steps of 1/120 of a second whatever the screen manages, so a slow moment can't change how high a flutter takes her.
+- **A softer picture on a phone that can't keep up.** If the flight runs slower than about 48 frames a second, the picture gets a little less sharp, a step at a time, and starts there next time (a step sharper again, in case the phone was only busy).
+- **Lighter drawing.** The night tint no longer needs a second full-size picture copied over the sky every frame, the Moon is drawn once per flight, and the lights use one stored glow per colour instead of a new one for every light every frame.
+- **The result card** works out the village's best fliers once when she lands, instead of reading every garden's save every frame.
+- **Acorns found in flight** go in the jar when she lands, so the acorn button doesn't make the page stop and re-measure itself mid-flight.
+- **If something goes wrong** in the flight, it goes to the keeper's Problems list and a fresh flight starts, instead of the picture freezing. If it keeps happening, the flight closes.
+
+## Phase 2.28: the fairy talks, a quieter fox, chimes on the shed (shipped)
 
 - **Tap the fairy.** She says something in a speech bubble, in the journal's handwriting, that follows her about: mostly silly (jokes, a lost buttercup shoe, the squirrel who owes her three acorns), sometimes about what she's doing (riding the hedgehog, sitting on the gnome's hat, skating on the frozen birdbath), with a few for snowy nights, December and when the fox or badger is about. Asleep, she only mumbles. The general lines go round in turn, so nothing comes up again until nearly all the others have. She gives a little tinkle and a sparkle each time, and the first fairy night after this update says she can be tapped.
 - **A quieter fox.** The barks, the vixen's scream, the cubs' whines and gekkering were too harsh for a calm garden, and the distant fox beyond the hedge has gone too. Now the fox sniffs softly when it stops to nose for spilt seed, gives a little huff of breath as it looks up, and the cubs sniff along behind, all only when it's on screen and well below the badger. Playing with the ball it huffs instead of gekkering. The journal's fox card plays its sniffs.
