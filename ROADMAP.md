@@ -46,7 +46,13 @@ Hedgerow is a calm garden on the cliffs above Old Leigh. You look after the feed
 - **Snow.** It snows more often in winter and lies longer, and the hills, fields and rooftops of Leigh turn white with the garden.
 - **Rainbows.** A new weather, sunny showers, brings a rainbow over the estuary when the sun is low.
 
-## Phase 2.31: 78 more birds, and a smoother garden (this release)
+## Phase 2.32: Fairy flight fills the screen (this release)
+
+- **Full screen.** Fairy flight fills the whole screen, below the phone's clock and camera, with the words and buttons laid over the foot of the picture before and after a flight. Where the browser allows it (Android phones, computers) its own bars go too. On a phone held upright things are sized to the width, so she sees as far ahead as before; the gaps stay in the lower part of a tall screen, so things on the ground are no taller than a garden's and the feeders hang on longer chains.
+- **Pause and leave.** The cross in the top corner pauses mid-flight: *Keep flying* waits for a tap to carry on, *Back to the garden* leaves and the flight still counts. Escape does the same on a computer. Switching apps mid-flight holds her in the air instead of ending the flight. Turning the phone mid-flight ends it there, counted, with the result card still up.
+- **Quieter Problems tab.** The weather service being down for a while, or a phone with no signal, is no longer reported; only if it's still failing after two hours, or if the service sends something the game can't use.
+
+## Phase 2.31: 78 more birds, and a smoother garden (shipped)
 
 - **The birds of Essex.** Every bird on Essex Wildlife Trust's list of Essex birds that you could see or hear from a garden above Old Leigh, 78 more in all, each with its own call, picture and notes. Three new parts of the journal, each with its own certificate: *More garden birds* (crows, jackdaws and rooks, warblers, wagtails, the green woodpecker, the moorhen and, very rarely, a nightingale), *Birds over the garden* (birds of prey, gulls, terns, geese, swans and cormorants fly over now and then, owls and the woodcock at dusk, a little owl on the fence, the skylark singing high up) and *Estuary birds* (more waders and saltmarsh birds on the mud at low tide, ducks and grebes on the water at any tide). On spring nights you may hear a nightingale, and on spring days a cuckoo.
 - **Smoother drawing.** The far view has a canvas of its own behind the garden, so the browser lays the two together instead of the game copying it in every frame. At the resting pace the far view is drawn every frame, so birds over the estuary move smoothly. If a phone can't keep up, the game steps its resolution down and turns off the frosted-glass blur, and remembers that on the phone. The journal draws its sketches a few at a time, the ones in view first.
