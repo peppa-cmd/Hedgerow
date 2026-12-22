@@ -220,6 +220,11 @@ svg{display:block}
 .ov-card.act{gap:10px}
 .ov-card.act h2{font-size:32px}
 .ov-card .sub.small{font-size:17px}
+.newsBirds{display:flex;gap:5px;justify-content:center;flex-wrap:wrap}
+.newsBirds canvas{width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.55);box-shadow:0 1px 4px rgba(39,48,74,.18)}
+.newsList{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;font:400 19px/1.25 var(--hand);color:var(--pen);text-align:left}
+.newsList b{font-weight:700}
+.ov-card.news>*{flex-shrink:0}
 .ov-card .sub.note{font-style:italic;color:var(--pen)}
 .ov-card .sub.lettxt{text-align:left;white-space:pre-line;font-style:normal;font-size:22px;line-height:1.3;padding:4px 6px}
 .actcv{width:100%;border-radius:14px;touch-action:none;display:block;box-shadow:inset 0 0 0 1px rgba(39,48,74,.2)}
@@ -507,6 +512,7 @@ input{-webkit-user-select:text;user-select:text}
 <div id="advS" class="overlay" hidden role="dialog" aria-label="Advent calendar"><div class="ov-card show act adv"><h2>Advent calendar</h2><p class="sub small" id="advName"></p><p class="sub" id="advSub"></p><div class="advgrid" id="advGrid"></div><div class="advopen" id="advOpen" hidden><canvas id="advCv" width="240" height="240"></canvas><div><b id="advT"></b><p id="advTx"></p></div></div><div class="ov-btns"><button class="btn" id="advClose">Close the calendar</button></div></div></div>
 <div id="camS" class="overlay" hidden role="dialog" aria-label="Trail camera"><div class="ov-card show act wide"><h2>Trail camera</h2><p class="sub" id="camSub"></p><div id="camList" class="camlist"></div><div class="ov-btns"><button class="btn" id="camClose">Done</button></div></div></div>
 <div id="xmasS" class="overlay" hidden role="dialog" aria-label="A present from the gnome"><div class="ov-card"><canvas id="xmasCv" width="900" height="1200" aria-label="A Christmas card from the gnome"></canvas><p class="xmaswhat" id="xmasWhat"></p><div class="ov-btns"><button class="btn gold" id="xmasSave">Save picture</button><button class="btn" id="xmasClose">Lovely</button></div></div></div>
+<div id="newsS" class="overlay" hidden role="dialog" aria-label="New in Hedgerow"><div class="ov-card show act news"><h2>New in Hedgerow</h2><p class="sub">78 more birds have found the garden</p><div class="newsBirds" id="newsBirds" aria-hidden="true"></div><ul class="newsList"><li><b>On the lawn and the feeders.</b> Crows, jackdaws, warblers, wagtails, a green woodpecker, a moorhen up from the pond and, if you’re very lucky, a nightingale.</li><li><b>Over the garden.</b> Every so often something flies over: a buzzard, a kestrel hovering, gulls, geese, swans. Tap it to find out what it is. Owls come at dusk, and a little owl sometimes sits on the fence.</li><li><b>On the estuary.</b> More waders on the mud at low tide, and ducks and grebes out on the water at any tide. Look closer with the magnifying glass.</li><li><b>Three new pages in the journal,</b> each with its own certificate to earn.</li><li><b>Smoother.</b> The garden runs more smoothly, and Fairy flight fits a phone turned sideways.</li></ul><p class="sub small">Every one is on Essex Wildlife Trust’s list of the birds of Essex.</p><div class="ov-btns"><button class="btn" id="newsLog">See the journal</button><button class="btn gold2" id="newsGo">Into the garden</button></div></div></div>
 <div id="flyS" class="overlay" hidden role="dialog" aria-label="Fairy flight"><div class="ov-card show act"><h2>Fairy flight</h2><p class="sub" id="flySub"></p><canvas id="flyCv" class="actcv" aria-label="The fairy flying through your garden at night. Tap to make her flutter up."></canvas><div class="ov-btns"><button class="btn gold2" id="flyGo" hidden>Fly again</button><button class="btn" id="flyDone">Back to the garden</button></div></div></div>
 <div id="lookS" class="overlay" hidden role="dialog" aria-label="Through the telescope"><div class="ov-card show act"><h2 id="lookTitle"></h2><canvas id="lookCv" class="actcv" width="640" height="440"></canvas><p class="sub" id="lookText"></p><p class="sub small" id="lookNote"></p><div class="ov-btns"><button class="btn gold2" id="lookOk">Lovely</button></div></div></div>
 <div id="letS" class="overlay" hidden role="dialog" aria-label="A letter"><div class="ov-card show act letter"><h2 id="letTitle"></h2><p class="sub note lettxt" id="letText"></p><p class="sub small" id="letFrom"></p><div class="ov-btns"><button class="btn gold2" id="letOk">Lovely</button></div></div></div>
@@ -6212,7 +6218,7 @@ async function giftCheck(){if(!giftReady())return;const id=CURG.id;albumList().t
     try{const d=JSON.parse(b64d((await fr.json()).content));if(d&&(d.kind==='seeds'&&PL[d.item]||d.kind==='hat'&&HATS[d.item]||d.kind==='acorns'&&d.item>0&&d.item<=500||d.kind==='deco'&&(DECO[d.item]||SDECO[d.item])||d.kind==='visitor'&&GVIS[d.item]))GIFT.q.push({f,d,g:id});}catch(e){}}
   giftNext();}catch(e){}
   noteCheck();}
-function giftNext(){if(GIFT.cur||!GIFT.q.length||!started||!CURG)return;if(cardOpen||plantOpen||shopOpen||menuOpen||decoOpen||!$('certS').hidden||!$('showS').hidden||!$('huntS').hidden||!$('dipS').hidden||!$('albumS').hidden){setTimeout(giftNext,2000);return;}
+function giftNext(){if(GIFT.cur||!GIFT.q.length||!started||!CURG)return;if(cardOpen||plantOpen||shopOpen||menuOpen||decoOpen||!$('certS').hidden||!$('showS').hidden||!$('huntS').hidden||!$('dipS').hidden||!$('albumS').hidden||!$('newsS').hidden){setTimeout(giftNext,2000);return;}
   const q=GIFT.q.shift();if(q.g!==CURG.id)return giftNext();GIFT.cur=q;GIFT.open=0;const d=q.d;$('gOpenSub').textContent=`${d.fromName||gname(d.from)} left something in your garden.`;$('gOpenWhat').textContent='';$('gOpenNote').textContent='';
   $('gOpenGo').textContent='Unwrap it';drawParcel(0);$('gOpenS').hidden=false;AU.burst(.2,1200,1,.08,0);}
 function drawParcel(open){const cv=$('gOpenCv'),c=cv.getContext('2d'),S0=cv.width,q=GIFT.cur;c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,S0,S0);const k=S0/200;
@@ -6456,7 +6462,7 @@ function noteShow(){const d=NOTE.q;if(!d||!started)return;if(GIFT.cur||GIFT.q.le
   $('noteText').textContent=d.text;$('noteFrom').textContent=`From ${d.from||'the village'}, ${new Date(d.at).toLocaleDateString('en-GB',{day:'numeric',month:'long'})}`;$('noteS').hidden=false;AU.burst(.18,1200,1,.08,0);}
 $('noteOk').onclick=()=>{if(NOTE.q){save.noteSeen=NOTE.q.id;persist();}NOTE.q=null;$('noteS').hidden=true;};
 /* new versions: look when the app is opened, every half hour, and at midnight; reload when nothing is in the middle of happening */
-const BUILD='2026-12-22.1920';
+const BUILD='2026-12-22.2010';
 const UPD={last:0,busy:0,ready:null};
 async function checkUpdate(manual){if(UPD.busy)return'busy';if(!/^https?:$/.test(location.protocol))return'local';if(!manual&&Date.now()-UPD.last<4*6e4)return'wait';UPD.last=Date.now();UPD.busy=1;
   try{const r=await tfetch(location.pathname+'?v='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;const m=(await r.text()).match(/const BUILD='([^']+)'/);
@@ -7945,7 +7951,7 @@ function partHead(P){const[n,t]=partCount(P),h=document.createElement('div');h.c
   if(save.certs&&save.certs[P.id]&&!(CURG&&CURG.id===SHOWBOSS)){const b=document.createElement('button');b.textContent='Certificate';b.setAttribute('aria-label',`${P.name} certificate`);b.onclick=e=>{e.stopPropagation();openCert(P.id);};h.appendChild(b);}return h;}
 const CERTQ=[];
 function certCheck(){if(CURG&&CURG.id===SHOWBOSS)return;for(const P of JPARTS){if(P.noCert||(save.certs&&save.certs[P.id]))continue;const[n,t]=partCount(P);if(n>=t){save.certs=save.certs||{};save.certs[P.id]=Date.now();CERTQ.push(P.id);}}}
-function certSoon(ms){if(!CERTQ.length)return;setTimeout(()=>{if(CERTQ.length&&!cardOpen&&!plantOpen&&!shopOpen&&!menuOpen&&$('certS').hidden&&$('showS').hidden&&$('askS').hidden&&started)openCert(CERTQ.shift(),true);},ms);}
+function certSoon(ms){if(!CERTQ.length)return;setTimeout(()=>{if(CERTQ.length&&!cardOpen&&!plantOpen&&!shopOpen&&!menuOpen&&$('certS').hidden&&$('showS').hidden&&$('askS').hidden&&$('newsS').hidden&&started)openCert(CERTQ.shift(),true);},ms);}
 const SERIF='"Iowan Old Style",Palatino,Georgia,"Times New Roman",serif',HANDF='"Hedgerow Hand","Bradley Hand",cursive';
 function drawRosette(c,x,y,r,col,txt,ribbon){c.save();c.translate(x,y);
   if(ribbon!==false){for(const sg of[-1,1]){c.fillStyle=col;c.beginPath();c.moveTo(sg*r*.18,r*.2);c.lineTo(sg*r*.62,r*1.85);c.lineTo(sg*r*.4,r*1.66);c.lineTo(sg*r*.26,r*1.92);c.lineTo(-sg*r*.08,r*.3);c.closePath();c.fill();
@@ -8032,6 +8038,16 @@ function enterMode(mode){
   layoutYard();layoutPole();layoutPond();buildStatic();cakePrefs();cakeSeason();
   updateHud();updateDock(true);if(started)updateNav(true);
 }
+// what's new: a card shown once to each garden that was already here before an update. A garden started afterwards has it all from the start, so it isn't told
+const NEWS_ID='2026-12-birds',NEWS_BIRDS=['greenwoodpecker','littleowl','lapwing','redshank','wigeon','yellowhammer'];
+function newsCheck(old){if(!started||!CURG||save.news===NEWS_ID)return;
+  if(!old){save.news=NEWS_ID;persist();return;}
+  if(document.querySelector('.overlay:not([hidden])')||cardOpen||logOpen||shopOpen||plantOpen||menuOpen||decoOpen||ACT.on||FLY.on||MAG.on){setTimeout(()=>newsCheck(old),3000);return;}
+  const box=$('newsBirds');if(!box.childElementCount)for(const id of NEWS_BIRDS){const cv=document.createElement('canvas');cv.width=cv.height=112;try{drawPortrait(cv,id,true);}catch(e){}box.appendChild(cv);}
+  $('newsS').hidden=false;setTimeout(()=>{try{$('newsGo').focus({preventScroll:true});}catch(e){}},50);}
+function newsClose(){$('newsS').hidden=true;save.news=NEWS_ID;persist();certSoon(700);}
+$('newsGo').onclick=newsClose;
+$('newsLog').onclick=()=>{newsClose();openLog('v');setTimeout(()=>{const h=[...document.querySelectorAll('.jsec h3')].find(x=>x.textContent==='More garden birds');if(h)h.scrollIntoView({block:'start'});},80);};
 function startGame(mode){
   started=true;AU.init();AU.unlock();S.acLast=null;{const st=stOf(),d=todayStr();st.ses++;if(st.dl!==d){st.dl=d;st.dn++;}}
   const prev=S.nwPrev;enterMode(mode);nwVisitSeason();iceRestore();mrsVisit(prev);fdoorVisit();calVisit();mrsLetterVisit();updateNav(true);fairStart();seedBirds();certCheck();certSoon(2600);nwStart();if(gnomeOn()&&Math.random()<.8)gnomeShuffle();if(mode==='garden')$('acornCount').textContent=save.acorns||0;
@@ -8039,6 +8055,7 @@ function startGame(mode){
   document.body.classList.remove('pre');{const it=$('intro');if(it)it.classList.add('gone');}setTimeout(()=>{const f=$('famS');if(f&&f.parentNode!==document.body){famOpen=false;showSheet(f,false);document.body.appendChild(f);}const i=$('intro');if(i)i.remove();},1000);
   if(TQ.length&&!toastBusy)setTimeout(nextToast,700);
   if(!save.swiped&&camMax>0)setTimeout(()=>{if(!save.swiped&&page()===0)toast('Tip','Swipe left to visit the flower bed');},9000);
+  {const old=!!(prev&&prev.old),g=CURG;setTimeout(()=>{if(CURG===g)newsCheck(old);},1600);}
 }
 // a garden opened without a tap (after starting it again) wakes its sound on the first touch
 {const wake=()=>{if(!started)return;if(!AU.ac){AU.init();AU.unlock();}AU.resume();};document.addEventListener('touchend',wake,{passive:true});document.addEventListener('click',wake);}
