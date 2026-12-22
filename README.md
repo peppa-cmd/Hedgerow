@@ -17,6 +17,10 @@ The garden is three screens wide: swipe sideways to go between the feeders, the 
 
 **Little jobs.** Each day the top of the menu has three small things to do: one to look after the garden (fill a feeder, fresh water in the birdbath, a bird cake in winter), one to spot (a robin, a dunnock, a starling) and one to do (plant something, a bug hunt, a photo, Fairy flight). In Grow a garden each is worth 5 acorns, with 10 more for all three; in Free play, all three earn a gold star for the day. New jobs come at midnight.
 
+**The birds of Essex.** As well as the garden birds, the garden gets every bird on Essex Wildlife Trust's list of Essex birds that you could see or hear from a garden above Old Leigh. Some come to the feeders, lawn and hedge (*More garden birds*). Others fly over now and then, and a tap names them: birds of prey, gulls, terns, geese, swans and cormorants by day, owls and the woodcock at dusk, and sometimes a little owl on the fence (*Birds over the garden*). More waders and saltmarsh birds feed on the mud at low tide, and ducks and grebes sit out on the water at any tide; look closer with the magnifying glass (*Estuary birds*). Each part of the journal has its own certificate.
+
+**Running smoothly.** If a phone can't keep up, the game draws at a lower resolution and turns off the frosted glass behind the buttons, a step at a time, and remembers that on the phone.
+
 **Snowmen.** When snow lies on the lawn, build one from the menu. Tap him to change his hat (a top hat, a woolly hat or a flowerpot), and press and hold to move him. A robin perches on him now and then, he turns up in Fairy flight, and when the snow goes he slowly melts away.
 
 **Days of the year.** As well as Easter, Bonfire Night, birthdays and the advent calendar, Old Leigh is lit up for Christmas through December, with coloured lights under the eaves and a tree on Bell Wharf, and New Year's Eve has fireworks over the estuary all evening, with a big show at midnight.
